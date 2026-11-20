@@ -1,18 +1,19 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
+	import '../app.css';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" href="/favicon.png" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta name="theme-color" content="oklch(0.955 0.024 88)" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<!-- shortcut: les polices des 4 thèmes candidats ; ne garder que celles du thème retenu -->
 	<link
 		rel="stylesheet"
-		href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Big+Shoulders+Display:wght@700;800&family=Bowlby+One&family=Figtree:wght@500;600;700;800&family=Saira+Condensed:wght@500;700&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700;1,800&display=swap"
 	/>
 </svelte:head>
 

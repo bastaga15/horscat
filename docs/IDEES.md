@@ -39,20 +39,27 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
 
     L'écart de l'Alpe d'Huez vient du point de départ placé trop tôt (1,6 km de plat), d'où la règle « garder les N derniers km ».
   - Pièges : l'API IGN refuse `"zonly": true` en booléen JSON, il faut la chaîne `"true"`. L'altitude SRTM fournie par BRouter surestime le D+ de 5 à 15 %, on utilise l'IGN.
-- [ ] **Front (SvelteKit)**
-  - [~] Profil altimétrique en SVG, coloré selon la pente comme les profils du Tour. Le nom et l'altitude exacte sont masqués. Composant `src/lib/ProfilCol.svelte`, 4 ambiances à comparer sur `/labo` (carte topo, affiche rétro, habillage télé, épuré). **Choix de l'ambiance en attente.**
-  - [ ] Recherche de col avec autocomplétion floue (Fuse.js)
-  - [ ] Indices à chaque essai raté : distance en km, direction (flèche), écart d'altitude
-  - [ ] 6 essais maximum
-  - [ ] Stats et streak dans le localStorage
-  - [ ] Bouton « Partager », ex. `🏔️ HorsCat #42 – 3/6 🟥🟨🟩`
-- [ ] **Données & API** : pas de Postgres en V1. `cols.json` est généré par le pipeline et embarqué côté serveur. L'API, ce sont les routes serveur SvelteKit : `/api/cols` (noms pour l'autocomplétion), `/api/today` (profil du jour sans le nom), `/api/guess` (indices). Postgres arrivera dès que des joueurs écriront des données (résultats anonymes au lancement public, comptes en V3), pas en fonction du nombre de cols : le JSON tient sans problème jusqu'à environ 3000 cols.
+- [x] **Front (SvelteKit)** : page de jeu `/` jouable (20/11/2026)
+  - [x] Profil SVG, ambiance **carte topo** retenue (`src/lib/ProfilCol.svelte`, `src/lib/theme.ts`). Mode jeu : altitudes relatives au pied, sommet masqué. Tronçons de 500 m, 1 km ou 2 km selon la largeur de l'écran.
+  - [x] Logo (`docs/marque/logohorscat.jpg`, version web `static/logo.webp`), favicon, fond en courbes de niveau
+  - [x] Recherche avec suggestions, sans accents ni tirets (`src/lib/Recherche.svelte`, combobox accessible). Pas de Fuse.js : 30 lignes suffisent.
+  - [x] Indices : distance, boussole vers le bon col, écart d'altitude, pastille « Bon massif »
+  - [x] 6 essais, révélation (nom, massif, départ, altitude, profil en altitudes réelles, lien Wikipédia)
+  - [x] Stats, série, record, partie en cours : localStorage (résiste au rechargement)
+  - [x] Partage : `HorsCat n°3 · 3/6 🏔️` + une ligne par essai (carré de proximité, flèche, km). Feuille de partage native sur mobile, presse-papier sinon.
+  - [x] Compte à rebours jusqu'au col suivant (minuit, heure de Paris)
+  - [ ] Bouton de statistiques consultable pendant la partie (aujourd'hui : visible en fin de partie seulement)
+  - [ ] Image de partage (Open Graph) avec le profil du jour
+- [x] **Données & API** : pas de Postgres en V1. `cols.json` reste côté serveur. Le profil du jour (relatif) et la liste des noms passent par le `load` de la page, les essais par `POST /api/essai`. Postgres arrivera dès que des joueurs écriront des données (résultats anonymes au lancement public, comptes en V3), pas en fonction du nombre de cols : le JSON tient sans problème jusqu'à environ 3000 cols.
+- [x] **Col du jour** : n°1 = 20/11/2026, un col par jour à minuit heure de Paris, ordre mélangé de façon déterministe
+  - [ ] Figer un calendrier (`data/calendrier.json`) avant le lancement public : aujourd'hui, ajouter un col change tout l'ordre
 - [ ] **Déploiement sur Vercel** (`adapter-vercel`), en projet séparé du site principal
   - Phase de test : sous-domaine `horscat.lectech.fr` (un enregistrement DNS, aucune modification du site lectech.fr)
   - Lancement : on ajoute `horscat.fr` au même projet Vercel, avec une redirection 301 depuis le sous-domaine
 - [ ] **Données joueurs, V1** : rien de personnel. Vercel Web Analytics pour les visites, et retours directs des testeurs.
 - [ ] **Données joueurs, au lancement public** : route `/api/result` qui enregistre de façon anonyme (date, col, nb d'essais, trouvé ou non). Ça alimente « X % des joueurs ont trouvé aujourd'hui » et la mesure de rétention. C'est la première vraie base de données : Postgres via Neon, branché depuis Vercel.
-- [ ] **Anti-triche léger** : la réponse du jour n'apparaît pas dans le bundle client (validation par une route API, ou un hash)
+- [x] **Anti-triche léger** : la réponse n'apparaît ni dans le bundle ni dans les données de la page ; correction côté serveur. Limite assumée : annoncer « 6e essai » d'emblée révèle le col (équivaut à abandonner).
+  - [ ] Retirer ou protéger `/labo` avant le lancement public (envoie tous les profils)
 - [ ] **Lancement** : r/pedale, r/peloton, X vélo FR, groupes WhatsApp de club, forums vélo
 
 ## V2 : rétention (si la V1 prend)

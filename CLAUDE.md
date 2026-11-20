@@ -19,7 +19,9 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 ## Anti-triche (règle de sécurité)
 
 - La liste complète des cols avec leurs profils ne doit **jamais** partir au client hors du labo. Elle reste dans `src/lib/server/`.
-- Le client reçoit le profil du jour sans nom ni altitude absolue, plus la liste des noms pour l'autocomplétion. Les indices sont calculés côté serveur.
+- Le client reçoit le profil du jour **relatif au pied** (pied = 0), ses stats et la liste `{id, nom, massif}` pour la recherche. Rien d'autre : pas de coordonnées, pas d'altitude absolue.
+- Les essais sont corrigés par `POST /api/essai`. La révélation (`revelation()` dans `lib/server/jeu.ts`) n'est renvoyée que si le col est trouvé ou au 6e essai.
+- Toute nouvelle donnée envoyée au client se vérifie avec : « un joueur peut-il en déduire le col du jour ? »
 - En mode `jeu`, le profil n'affiche que des altitudes relatives au pied. Une graduation absolue trahirait l'altitude du col.
 - La route `/labo` envoie tout au client : elle doit être retirée ou protégée avant le lancement public (marquée `shortcut:`).
 
@@ -32,6 +34,14 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 - Tout raccourci assumé porte un commentaire `// shortcut: <limite>, <quand y revenir>`.
 - Couleurs en OKLCH, jamais `#000` ni `#fff`. La rampe de pente garde une luminosité décroissante, pour rester lisible par les daltoniens, et chaque tronçon affiche son %.
 - Respecter `prefers-reduced-motion`.
+
+## Identité visuelle (décidée)
+
+- Ambiance **carte topo** : papier IGN, courbes de niveau, encre brune. Variables dans `src/app.css`, rampe de pente dans `src/lib/theme.ts`.
+- Police unique : Barlow Semi Condensed. Les titres et actions sont en italique gras, comme le mot du logo.
+- Accents tirés du logo : **jaune maillot** (`--jaune`, action principale : partager) et **bleu glacier** (`--bleu`, liens et focus).
+- Le logo (`static/logo.webp`) se pose en `mix-blend-mode: multiply` sur le papier. Pour le régénérer, partir de `docs/marque/logohorscat.jpg`.
+- Textes de l'interface : tutoiement, phrases courtes, pas de tiret cadratin.
 
 ## Tests
 
@@ -47,6 +57,8 @@ npx -y playwright@1.56.1 screenshot --channel=chrome --viewport-size="375,812" -
 ```
 
 `/labo?col=<id>&mode=jeu|revele` affiche un col précis (ids dans `data/cols.json`).
+
+Pour jouer une partie complète automatiquement (mobile, essais, fin, rechargement), utiliser `playwright-core` avec `chromium.launch({ channel: 'chrome' })`. Le Chrome installé suffit, pas besoin de télécharger de navigateur.
 
 ## Git
 

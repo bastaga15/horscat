@@ -8,7 +8,7 @@ Le jeu quotidien des cols français : un profil altimétrique, six essais pour t
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173 ; le labo des profils est sur /labo
+npm run dev          # http://localhost:5173 : le jeu ; /labo : relecture des profils
 npm test             # tests unitaires (Vitest)
 npm run check        # vérification des types (svelte-check)
 ```
@@ -27,10 +27,17 @@ python -m pytest       # tests du pipeline
 | Dossier | Contenu |
 |---|---|
 | `src/` | L'application SvelteKit (Svelte 5) |
-| `src/lib/ProfilCol.svelte` | Le profil SVG coloré par pente, en mode `jeu` ou `revele` |
+| `src/routes/+page.svelte` | La page de jeu |
+| `src/routes/api/essai/+server.ts` | Correction d'un essai (`POST`), révélation en fin de partie |
+| `src/routes/labo/` | Relecture des profils de tous les cols (outil interne, à protéger avant le lancement) |
+| `src/lib/ProfilCol.svelte` | Le profil SVG « carte topo » coloré par pente, en mode `jeu` ou `revele` |
 | `src/lib/profil.ts` | Géométrie du profil : tronçons, pentes, graduations (testée) |
-| `src/lib/themes.ts` | Les 4 ambiances visuelles candidates |
-| `src/lib/server/` | Code serveur uniquement. Les données complètes des cols ne doivent jamais partir au client. |
+| `src/lib/theme.ts`, `src/app.css` | Couleurs et styles de l'ambiance carte topo |
+| `src/lib/Recherche.svelte` | Champ de recherche avec suggestions (combobox accessible) |
+| `src/lib/jeu.ts` | Logique client : recherche, partage, stats en localStorage (testée) |
+| `src/lib/server/` | Code serveur uniquement : données des cols, col du jour, indices (testé). Les données complètes ne doivent jamais partir au client. |
+| `static/` | Logo web, favicons, fond en courbes de niveau |
+| `docs/marque/` | Logo original |
 | `pipeline/` | Génération des données : Wikipédia → BRouter → IGN |
 | `data/cols.json` | Données générées, versionnées (lues au build par l'app) |
 | `docs/IDEES.md` | Roadmap et décisions |

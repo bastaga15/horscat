@@ -1,0 +1,55 @@
+/* Ambiance « carte topo » : papier IGN, encre brune, accents du logo (jaune maillot, bleu glacier). */
+:root {
+	--papier: oklch(0.955 0.024 88);
+	--papier-fonce: oklch(0.915 0.032 85);
+	--carton: oklch(0.985 0.012 88);
+	--encre: oklch(0.24 0.02 60);
+	--encre-douce: oklch(0.38 0.045 55);
+	--discret: oklch(0.52 0.05 60);
+	--filet: oklch(0.8 0.04 75);
+	--jaune: oklch(0.87 0.17 95);
+	--bleu: oklch(0.6 0.14 250);
+	--vert: oklch(0.68 0.15 148);
+	--orange: oklch(0.75 0.16 62);
+	--rouge: oklch(0.58 0.19 30);
+
+	--police: 'Barlow Semi Condensed', system-ui, sans-serif;
+	--rayon: 10px;
+
+	color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--papier) url('/topo.svg') center top / 720px repeat;
+	color: var(--encre);
+	font-family: var(--police);
+	font-size: 1.0625rem;
+	line-height: 1.45;
+	-webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+	outline: 3px solid var(--bleu);
+	outline-offset: 2px;
+}
+
+.sr-only {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+button {
+	font: inherit;
+	cursor: pointer;
+}

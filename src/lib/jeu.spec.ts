@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import { flecheEmoji, normaliser, statsApresPartie, statsVides, suggestions, textePartage, type IndiceClient } from './jeu.ts';
+
+const cols = [
+	{ nom: 'Col du Tourmalet' },
+	{ nom: 'Col de Menté' },
+	{ nom: 'Col de la Croix-de-Fer' },
+	{ nom: "L'Alpe d'Huez" },
+	{ nom: 'Col de la Colombière' },
+	{ nom: 'Col du Grand Colombier' },
+	{ nom: 'Mont Ventoux' }
+];
+const noms = (s: string) => suggestions(s, cols).map((c) => c.nom);
+
+describe('recherche', () => {
+	it('ignore accents, casse et tirets', () => {
+		expect(normaliser("Col de la Croix-de-Fer")).toBe('col de la croix de fer');
+		expect(noms('mente')).toEqual(['Col de Menté']);
+		expect(noms('CROIX DE')).toEqual(['Col de la Croix-de-Fer']);
+		expect(noms('huez')).toEqual(["L'Alpe d'Huez"]);
+	});
+
+	it('met les noms significatifs devant les mots vides', () => {
+		expect(noms('colomb')).toEqual(['Col de la Colombière', 'Col du Grand Colombier']);
+		expect(noms('col')[0]).toMatch(/Colombi/); // « col » matche tout, Colombière/Colombier passent devant
+		expect(noms('')).toEqual([]);
+		expect(noms('zzz')).toEqual([]);
+	});
+});
+
+it('flèches sur 8 directions', () => {
+	expect([0, 44, 46, 90, 180, 270, 359, -90].map(flecheEmoji)).toEqual(['⬆️', '↗️', '↗️', '➡️', '⬇️', '⬅️', '⬆️', '⬅️']);
+});
+
+it('texte de partage', () => {
+	const e = (km: number, trouve = false): IndiceClient => ({ id: 'x', nom: 'X', trouve, distanceKm: km, cap: 90, ecartAltitude: 0, memeMassif: false });
+	expect(textePartage(3, [e(420), e(80), e(0, true)], 6, 'https://horscat.fr')).toBe(
+		'HorsCat n°3 · 3/6 🏔️\n🟥 ➡️ 420 km\n🟧 ➡️ 80 km\n🟩\nhttps://horscat.fr'
+	);
+	expect(textePartage(3, [e(20)], 1, 'u').split('\n')[0]).toBe('HorsCat n°3 · X/1 🏔️');
+});
+
+describe('stats', () => {
+	it('série continue si on a gagné la veille, repart à 1 sinon, tombe à 0 en cas d’échec', () => {
+		let s = statsVides(6);
+		s = statsApresPartie(s, 1, true, 3);
+		s = statsApresPartie(s, 2, true, 1);
+		expect(s).toMatchObject({ jouees: 2, gagnees: 2, serie: 2, meilleureSerie: 2, repartition: [1, 0, 1, 0, 0, 0] });
+		s = statsApresPartie(s, 4, true, 2); // jour 3 sauté
+		expect(s.serie).toBe(1);
+		s = statsApresPartie(s, 5, false, 6);
+		expect(s).toMatchObject({ jouees: 4, gagnees: 3, serie: 0, meilleureSerie: 2 });
+	});
+});
