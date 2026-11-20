@@ -403,7 +403,8 @@
 	</aside>
 
 	<footer>
-		© 2026, HorsCat · <a href="/mentions-legales">Mentions légales et crédits</a>
+		<span>© 2026, HorsCat</span>
+		<a href="/mentions-legales">Mentions légales et crédits</a>
 	</footer>
 </div>
 
@@ -937,6 +938,10 @@
 
 	footer {
 		grid-area: pied;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between; /* le lien s'aligne sur le bord droit de la colonne de jeu */
+		gap: 4px 16px;
 		font-size: 0.78rem;
 		color: var(--discret);
 	}
