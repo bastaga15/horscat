@@ -392,8 +392,7 @@
 	</aside>
 
 	<footer>
-		© 2026, HorsCat · <a href="/mentions-legales">Mentions légales et crédits</a> · Données © contributeurs OpenStreetMap (ODbL), altimétrie © IGN,
-		Wikipédia (CC BY-SA), photos Wikimedia Commons.
+		© 2026, HorsCat · <a href="/mentions-legales">Mentions légales et crédits</a>
 	</footer>
 </div>
 
