@@ -31,6 +31,7 @@ EXCLURE = {                         # noms à écarter (relecture /labo, 11/2026
     "col de Cou", "col de Cabre",  # moins de 5 % de moyenne mesurés : profil peu reconnaissable
     "col du Rousset",    # versant de Saint-Agnan par le tunnel : le MNT donne la montagne au-dessus
     "Col d'Ichère",      # 1,5 km plat après le sommet : position du col douteuse
+    "Col de Menté-Le Mourtis",  # même page et mêmes coordonnées que « Col de Menté » : doublon de la liste Wikipédia
     "col du Grand Saint-Bernard",  # versants suisse et italien seulement
     "col du Petit Saint-Bernard",  # versant français (Séez) à 4,6 % sur 28 km : peu reconnaissable ; l'italien sort faux
 }
@@ -59,6 +60,7 @@ CORRECTIONS = {                     # chiffres Wikipédia faux, remplacés par d
     "col du Berthiand": {"km": 6.4, "pente_moy": 7.7},
     "Planche des Belles Filles": {"altitude": 1148},  # arrivée « Super Planche »
 }
+NON_FRANCE = {"Andorre", "Catalogne", "Aragon", "Navarre", "Vaud", "Valais", "Fribourg", "Lombardie"}  # territoire de la liste Wikipédia : le jeu ne porte que sur des cols français (Piémont et Italie restent : cols frontières comme Agnel)
 PENTE_MIN = 5.0                     # % moyen minimum pour qu'un profil soit reconnaissable
 TOLERANCE = 0.10                    # écart max avec Wikipédia avant signalement
 
@@ -201,7 +203,7 @@ def candidats(complet):
         c["recent"] = sum(y >= 1980 for y in c["annees"])
     climbs.sort(key=lambda c: (c["nom"] not in FORCER, -c["recent"], -c["total"]))
     for c in climbs:
-        if c["nom"] in EXCLURE or (c["nom"] not in FORCER and complet(c["massif"])):
+        if c["nom"] in EXCLURE or c.get("departement") in NON_FRANCE or (c["nom"] not in FORCER and complet(c["massif"])):
             continue
         titre, texte = wiki.wikitext(c["page"])
         ib = wiki.parse_infobox(texte) if texte else None

@@ -3559,96 +3559,6 @@
    "hauteur": 3456
   }
  ],
- "pas-de-morgins": [
-  {
-   "fichier": "FR-CH boundary stone at Pas de Morgins.jpg",
-   "note": 80.6,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/FR-CH_boundary_stone_at_Pas_de_Morgins.jpg/1280px-FR-CH_boundary_stone_at_Pas_de_Morgins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:FR-CH_boundary_stone_at_Pas_de_Morgins.jpg",
-   "auteur": "Krzysztof Golik",
-   "licence": "CC BY-SA 4.0",
-   "labels": "quality",
-   "largeur": 4366,
-   "hauteur": 3573
-  },
-  {
-   "fichier": "Pas de Morgins-02.jpg",
-   "note": 50.2,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Pas_de_Morgins-02.jpg/1280px-Pas_de_Morgins-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Pas_de_Morgins-02.jpg",
-   "auteur": "MHM55",
-   "licence": "CC BY-SA 4.0",
-   "labels": "",
-   "largeur": 5029,
-   "hauteur": 3419
-  },
-  {
-   "fichier": "FR-CH boundary stone at Pas de Morgins-2.jpg",
-   "note": 40.2,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/FR-CH_boundary_stone_at_Pas_de_Morgins-2.jpg/1280px-FR-CH_boundary_stone_at_Pas_de_Morgins-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:FR-CH_boundary_stone_at_Pas_de_Morgins-2.jpg",
-   "auteur": "MHM55",
-   "licence": "CC BY-SA 4.0",
-   "labels": "",
-   "largeur": 4459,
-   "hauteur": 3405
-  },
-  {
-   "fichier": "ISS062-E-40238 - View of Earth.jpg",
-   "note": 38.0,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/ISS062-E-40238_-_View_of_Earth.jpg/1280px-ISS062-E-40238_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:ISS062-E-40238_-_View_of_Earth.jpg",
-   "auteur": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
-   "licence": "Public domain",
-   "labels": "",
-   "largeur": 5568,
-   "hauteur": 3712
-  },
-  {
-   "fichier": "Pas de Morgins-01.jpg",
-   "note": 34.7,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pas_de_Morgins-01.jpg/1280px-Pas_de_Morgins-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Pas_de_Morgins-01.jpg",
-   "auteur": "MHM55",
-   "licence": "CC BY-SA 4.0",
-   "labels": "",
-   "largeur": 5435,
-   "hauteur": 2153
-  },
-  {
-   "fichier": "ISS062-E-40217 - View of France - Val d'Abondance - Mont de Grange - Châtel - Pas de Morgins - Mouth of Rhône in Lake Geneva - Le Bouveret - Alps of Switzerland (cropped).jpg",
-   "note": 31.4,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/ISS062-E-40217_-_View_of_France_-_Val_d%27Abondance_-_Mont_de_Grange_-_Ch%C3%A2tel_-_Pas_de_Morgins_-_Mouth_of_Rh%C3%B4ne_in_Lake_Geneva_-_Le_Bouveret_-_Alps_of_Switzerland_%28cropped%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:ISS062-E-40217_-_View_of_France_-_Val_d%27Abondance_-_Mont_de_Grange_-_Ch%C3%A2tel_-_Pas_de_Morgins_-_Mouth_of_Rh%C3%B4ne_in_Lake_Geneva_-_Le_Bouveret_-_Alps_of_Switzerland_(cropped).jpg",
-   "auteur": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
-   "licence": "Public domain",
-   "labels": "",
-   "largeur": 3236,
-   "hauteur": 2599
-  },
-  {
-   "fichier": "ISS030-E-161606 - View of France.jpg",
-   "note": 30.2,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/ISS030-E-161606_-_View_of_France.jpg/1280px-ISS030-E-161606_-_View_of_France.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:ISS030-E-161606_-_View_of_France.jpg",
-   "auteur": "Earth Science and Remote Sensing Unit, Lyndon B. Johnson Space Center",
-   "licence": "Public domain",
-   "labels": "",
-   "largeur": 4288,
-   "hauteur": 2848
-  },
-  {
-   "fichier": "Morgins Vue Station.JPG",
-   "note": 27.0,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Morgins_Vue_Station.JPG/1280px-Morgins_Vue_Station.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Morgins_Vue_Station.JPG",
-   "auteur": "Pccs",
-   "licence": "CC BY-SA 3.0",
-   "labels": "",
-   "largeur": 4320,
-   "hauteur": 3240
-  }
- ],
  "col-de-la-ramaz": [
   {
    "fichier": "Piste de ski de fond sur route du col de la Ramaz.jpg",
@@ -5507,96 +5417,6 @@
    "hauteur": 2304
   }
  ],
- "col-de-mente-le-mourtis": [
-  {
-   "fichier": "Col de Menté 31- Cama y desayuno La Soulan 1346m- TPLIF.jpg",
-   "note": 43.0,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Col_de_Ment%C3%A9_31-_Cama_y_desayuno_La_Soulan_1346m-_TPLIF.jpg/1280px-Col_de_Ment%C3%A9_31-_Cama_y_desayuno_La_Soulan_1346m-_TPLIF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Ment%C3%A9_31-_Cama_y_desayuno_La_Soulan_1346m-_TPLIF.jpg",
-   "auteur": "Anthospace",
-   "licence": "CC BY 4.0",
-   "labels": "",
-   "largeur": 3648,
-   "hauteur": 2736
-  },
-  {
-   "fichier": "Col de Menté 31- Partenza dai sentieri escursionistici 1346m- BTINGOTS.jpg",
-   "note": 43.0,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Col_de_Ment%C3%A9_31-_Partenza_dai_sentieri_escursionistici_1346m-_BTINGOTS.jpg/1280px-Col_de_Ment%C3%A9_31-_Partenza_dai_sentieri_escursionistici_1346m-_BTINGOTS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Ment%C3%A9_31-_Partenza_dai_sentieri_escursionistici_1346m-_BTINGOTS.jpg",
-   "auteur": "Anthospace",
-   "licence": "CC BY 4.0",
-   "labels": "",
-   "largeur": 3648,
-   "hauteur": 2736
-  },
-  {
-   "fichier": "Col de Mente summit.jpg",
-   "note": 40.1,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Col_de_Mente_summit.jpg/1280px-Col_de_Mente_summit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Mente_summit.jpg",
-   "auteur": "Daemonic Kangaroo",
-   "licence": "CC BY-SA 3.0",
-   "labels": "",
-   "largeur": 3072,
-   "hauteur": 2304
-  },
-  {
-   "fichier": "Col de Menté 31- eastern side- wastewater treatment plant juste before arrival- DPTY.jpg",
-   "note": 35.0,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Col_de_Ment%C3%A9_31-_eastern_side-_wastewater_treatment_plant_juste_before_arrival-_DPTY.jpg/1280px-Col_de_Ment%C3%A9_31-_eastern_side-_wastewater_treatment_plant_juste_before_arrival-_DPTY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Ment%C3%A9_31-_eastern_side-_wastewater_treatment_plant_juste_before_arrival-_DPTY.jpg",
-   "auteur": "Anthospace",
-   "licence": "CC BY 4.0",
-   "labels": "",
-   "largeur": 3648,
-   "hauteur": 2736
-  },
-  {
-   "fichier": "Col de Menté 31- eastern side- Percentage slightly overestimated after the Col de la Clin- CEPMPF.jpg",
-   "note": 35.0,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Col_de_Ment%C3%A9_31-_eastern_side-_Percentage_slightly_overestimated_after_the_Col_de_la_Clin-_CEPMPF.jpg/1280px-Col_de_Ment%C3%A9_31-_eastern_side-_Percentage_slightly_overestimated_after_the_Col_de_la_Clin-_CEPMPF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Ment%C3%A9_31-_eastern_side-_Percentage_slightly_overestimated_after_the_Col_de_la_Clin-_CEPMPF.jpg",
-   "auteur": "Anthospace",
-   "licence": "CC BY 4.0",
-   "labels": "",
-   "largeur": 3648,
-   "hauteur": 2736
-  },
-  {
-   "fichier": "Col de Menté 31- Osthang-Serpentinen in der Nähe von Trou des Sources- M2kms- TWAPD.jpg",
-   "note": 35.0,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Col_de_Ment%C3%A9_31-_Osthang-Serpentinen_in_der_N%C3%A4he_von_Trou_des_Sources-_M2kms-_TWAPD.jpg/1280px-Col_de_Ment%C3%A9_31-_Osthang-Serpentinen_in_der_N%C3%A4he_von_Trou_des_Sources-_M2kms-_TWAPD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Ment%C3%A9_31-_Osthang-Serpentinen_in_der_N%C3%A4he_von_Trou_des_Sources-_M2kms-_TWAPD.jpg",
-   "auteur": "Anthospace",
-   "licence": "CC BY 4.0",
-   "labels": "",
-   "largeur": 3648,
-   "hauteur": 2736
-  },
-  {
-   "fichier": "Col de Menté 31- Lato Est-Panorama dei tornanti verso l'Aguérades a 3,08 km dal passo- TIMBPOV.jpg",
-   "note": 35.0,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Col_de_Ment%C3%A9_31-_Lato_Est-Panorama_dei_tornanti_verso_l%27Agu%C3%A9rades_a_3%2C08_km_dal_passo-_TIMBPOV.jpg/1280px-Col_de_Ment%C3%A9_31-_Lato_Est-Panorama_dei_tornanti_verso_l%27Agu%C3%A9rades_a_3%2C08_km_dal_passo-_TIMBPOV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Ment%C3%A9_31-_Lato_Est-Panorama_dei_tornanti_verso_l%27Agu%C3%A9rades_a_3,08_km_dal_passo-_TIMBPOV.jpg",
-   "auteur": "Anthospace",
-   "licence": "CC BY 4.0",
-   "labels": "",
-   "largeur": 3648,
-   "hauteur": 2736
-  },
-  {
-   "fichier": "Col de Menté 31- Osthang- Kurven zwischen dem Trou des Sources und dem Col de la Clin- M2kms- WITSU.jpg",
-   "note": 35.0,
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Col_de_Ment%C3%A9_31-_Osthang-_Kurven_zwischen_dem_Trou_des_Sources_und_dem_Col_de_la_Clin-_M2kms-_WITSU.jpg/1280px-Col_de_Ment%C3%A9_31-_Osthang-_Kurven_zwischen_dem_Trou_des_Sources_und_dem_Col_de_la_Clin-_M2kms-_WITSU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Ment%C3%A9_31-_Osthang-_Kurven_zwischen_dem_Trou_des_Sources_und_dem_Col_de_la_Clin-_M2kms-_WITSU.jpg",
-   "auteur": "Anthospace",
-   "licence": "CC BY 4.0",
-   "labels": "",
-   "largeur": 3648,
-   "hauteur": 2736
-  }
- ],
  "col-de-prat-de-bouc": [
   {
    "fichier": "Prat-de-Bouc.jpg",
@@ -6006,6 +5826,96 @@
    "labels": "",
    "largeur": 3264,
    "hauteur": 2448
+  }
+ ],
+ "col-de-portet": [
+  {
+   "fichier": "Les dernières épingles de l'ascension du col du portet.jpg",
+   "note": 45.6,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Les_derni%C3%A8res_%C3%A9pingles_de_l%27ascension_du_col_du_portet.jpg/1280px-Les_derni%C3%A8res_%C3%A9pingles_de_l%27ascension_du_col_du_portet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_derni%C3%A8res_%C3%A9pingles_de_l%27ascension_du_col_du_portet.jpg",
+   "auteur": "Teddy65170",
+   "licence": "CC BY-SA 4.0",
+   "labels": "",
+   "largeur": 4096,
+   "hauteur": 3072
+  },
+  {
+   "fichier": "GRP 2024- Tour des Cirques- We are going to go down from Portet pass 2214m- WSOT.jpg",
+   "note": 43.0,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/GRP_2024-_Tour_des_Cirques-_We_are_going_to_go_down_from_Portet_pass_2214m-_WSOT.jpg/1280px-GRP_2024-_Tour_des_Cirques-_We_are_going_to_go_down_from_Portet_pass_2214m-_WSOT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:GRP_2024-_Tour_des_Cirques-_We_are_going_to_go_down_from_Portet_pass_2214m-_WSOT.jpg",
+   "auteur": "Anthospace",
+   "licence": "CC BY 4.0",
+   "labels": "",
+   "largeur": 3648,
+   "hauteur": 2736
+  },
+  {
+   "fichier": "Col de Portet (Hautes-Pyrénées) 2.jpg",
+   "note": 42.0,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_2.jpg/1280px-Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Portet_(Hautes-Pyr%C3%A9n%C3%A9es)_2.jpg",
+   "auteur": "Sotos",
+   "licence": "CC BY 4.0",
+   "labels": "",
+   "largeur": 3744,
+   "hauteur": 2414
+  },
+  {
+   "fichier": "Col de Portet (Hautes-Pyrénées) 5.jpg",
+   "note": 41.8,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_5.jpg/1280px-Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Portet_(Hautes-Pyr%C3%A9n%C3%A9es)_5.jpg",
+   "auteur": "Sotos",
+   "licence": "CC BY 4.0",
+   "labels": "",
+   "largeur": 3744,
+   "hauteur": 2353
+  },
+  {
+   "fichier": "Col de Portet (Hautes-Pyrénées) 3.jpg",
+   "note": 40.9,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_3.jpg/1280px-Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Portet_(Hautes-Pyr%C3%A9n%C3%A9es)_3.jpg",
+   "auteur": "Sotos",
+   "licence": "CC BY 4.0",
+   "labels": "",
+   "largeur": 3744,
+   "hauteur": 2120
+  },
+  {
+   "fichier": "Col de Portet (Hautes-Pyrénées) 4.jpg",
+   "note": 40.7,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_4.jpg/1280px-Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Portet_(Hautes-Pyr%C3%A9n%C3%A9es)_4.jpg",
+   "auteur": "Sotos",
+   "licence": "CC BY 4.0",
+   "labels": "",
+   "largeur": 3608,
+   "hauteur": 2134
+  },
+  {
+   "fichier": "Col de Portet (Hautes-Pyrénées) 6.jpg",
+   "note": 40.5,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_6.jpg/1280px-Col_de_Portet_%28Hautes-Pyr%C3%A9n%C3%A9es%29_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Portet_(Hautes-Pyr%C3%A9n%C3%A9es)_6.jpg",
+   "auteur": "Sotos",
+   "licence": "CC BY 4.0",
+   "labels": "",
+   "largeur": 3650,
+   "hauteur": 2053
+  },
+  {
+   "fichier": "GRP 2024- Sur le Tour des Cirques- Inicio del descenso del col de Portet al nivel del telesilla de Soumaye- IMPMFAG.jpg",
+   "note": 35.0,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/GRP_2024-_Sur_le_Tour_des_Cirques-_Inicio_del_descenso_del_col_de_Portet_al_nivel_del_telesilla_de_Soumaye-_IMPMFAG.jpg/1280px-GRP_2024-_Sur_le_Tour_des_Cirques-_Inicio_del_descenso_del_col_de_Portet_al_nivel_del_telesilla_de_Soumaye-_IMPMFAG.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:GRP_2024-_Sur_le_Tour_des_Cirques-_Inicio_del_descenso_del_col_de_Portet_al_nivel_del_telesilla_de_Soumaye-_IMPMFAG.jpg",
+   "auteur": "Anthospace",
+   "licence": "CC BY 4.0",
+   "labels": "",
+   "largeur": 3648,
+   "hauteur": 2736
   }
  ],
  "col-de-la-croix-de-berthel": [],
@@ -6671,6 +6581,30 @@
    "labels": "",
    "largeur": 3168,
    "hauteur": 4224
+  }
+ ],
+ "col-de-grimone": [
+  {
+   "fichier": "20260916 100235 HDR.jpg",
+   "note": 26.3,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/20260916_100235_HDR.jpg/1280px-20260916_100235_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:20260916_100235_HDR.jpg",
+   "auteur": "Harald Hetzner",
+   "licence": "CC0",
+   "labels": "",
+   "largeur": 3840,
+   "hauteur": 2160
+  },
+  {
+   "fichier": "20260916 100201 HDR.jpg",
+   "note": 26.3,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/20260916_100201_HDR.jpg/1280px-20260916_100201_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:20260916_100201_HDR.jpg",
+   "auteur": "Harald Hetzner",
+   "licence": "CC0",
+   "labels": "",
+   "largeur": 3840,
+   "hauteur": 2160
   }
  ],
  "col-du-beal": [

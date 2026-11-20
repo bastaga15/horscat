@@ -102,7 +102,7 @@
    "À chaque virage, un panneau indicateur donne les noms des cyclistes ayant remporté l'étape.",
    "alors que le virage 7 est surnommé « virage des hollandais » pour la présence de supporters bataves"
   ],
-  "anecdote": "En 1978, Michel Pollentier gagne ici après une longue échappée, puis devient le premier maillot jaune disqualifié pour fraude : au contrôle, on découvre la poire d'« urine propre » cachée sous son aisselle.",
+  "anecdote": "Michel Pollentier gagne ici après une longue échappée, puis devient le premier maillot jaune disqualifié pour fraude : au contrôle, on découvre la poire d'« urine propre » cachée sous son aisselle.",
   "anecdote_extraits": [
    "Le millésime suivant est marqué par un nouveau succès d'Hennie Kuiper mais après un coup de théâtre : Michel Pollentier, coureur belge de 27 ans, vainqueur de l'étape après une très longue échappée, est le premier maillot jaune pris en flagrant délit de fraude et disqualifié quand la poire d'« urine propre » qu'il cache sous son aisselle lors du contrôle antidopage est découverte.",
    "L'étape de 1977"
@@ -358,7 +358,9 @@
    "constitue la route pour aller sur le mont Mimat (qui surplombe la ville de Mende)",
    "Sa déclivité moyenne est de 10,1 % et sa longueur de 3,1 kilomètres.",
    "voit cette fois-ci la victoire de l'Espagnol Joaquim Rodríguez au sprint devant Alberto Contador",
-   "voit la victoire du Britannique Steve Cummings, coiffant au poteau les deux Français Romain Bardet et Thibaut Pinot, pourtant en tête en haut de la côte de la Croix Neuve"
+   "voit la victoire du Britannique Steve Cummings, coiffant au poteau les deux Français Romain Bardet et Thibaut Pinot, pourtant en tête en haut de la côte de la Croix Neuve",
+   "Le 16 juillet 2010, la 12e étape du Tour de France 2010 arrive à nouveau à Mende",
+   "Le 18 juillet 2015, la 14e étape du Tour de France 2015 arrive de nouveau à Mende"
   ],
   "anecdote": "14 juillet 1995 : Laurent Jalabert gagne l'étape à Mende. L'impact populaire est tel que la montée porte aussi, depuis 2005, le nom de « Montée Jalabert ».",
   "anecdote_extraits": [
@@ -375,7 +377,9 @@
    "le Slovène Primož Roglič, porteur du maillot jaune depuis près de deux semaines, le perd au profit de son compatriote Tadej Pogačar, vainqueur final le lendemain.",
    "Cette ascension, dans sa configuration classique, est longue de 5,9 km à 8,5 % de déclivité moyenne",
    "les coureurs doivent franchir un mur final à 20 % pour parvenir sur la ligne d'arrivée.",
-   "avec notamment un dernier mur à 24 % sur les 200 derniers mètres avant l'arrivée"
+   "avec notamment un dernier mur à 24 % sur les 200 derniers mètres avant l'arrivée",
+   "La Planche des Belles Filles voit l'arrivée de la 7e étape du Tour de France 2012, le 7 juillet.",
+   "Le Tour de France est de nouveau au programme en 2020, un an seulement après l'édition de 2019, avec un contre-la-montre."
   ],
   "anecdote": "Avec six arrivées en dix ans, « seuls les Champs-Élysées ont accueilli plus d’arrivées d’étapes que [cette montée] », savoure le président du département. Pas mal pour un sommet de 1 140 mètres.",
   "anecdote_extraits": [
@@ -443,7 +447,8 @@
    "Il est néanmoins considéré par les cyclistes comme étant l'un des plus difficiles de France",
    "On commence en effet un secteur forestier de 4,4 km à plus de 12 % très difficile, comprenant notamment un court passage à 22 %",
    "la D 120C après Virieu-le-Petit",
-   "Le point de vue depuis le sommet permet de voir en contrebas la vallée du Rhône, le lac du Bourget"
+   "Le point de vue depuis le sommet permet de voir en contrebas la vallée du Rhône, le lac du Bourget",
+   "En 2020, le col du Grand Colombier est grimpé lors de la 15e étape, avec l'ascension de trois des quatre voies d'accès"
   ],
   "anecdote": "Depuis 1992, une confrérie, les « Fêlés du [col] », réunit plusieurs centaines de cyclos de toute l'Europe qui l'ont gravi par 2, 3 ou 4 de ses routes d'accès dans la même journée. Tu postules ?",
   "anecdote_extraits": [
@@ -515,6 +520,863 @@
   "anecdote": "Le cinéma s'y est arrêté : la scène finale du film Les Fugitifs, avec Gérard Depardieu et Pierre Richard, se déroule sur le col, avec le Brec de Chambeyron en toile de fond.",
   "anecdote_extraits": [
    "La scène finale du film Les Fugitifs avec Gérard Depardieu et Pierre Richard se déroule sur le col, avec en toile de fond le Brec de Chambeyron."
+  ]
+ },
+ "col-du-mont-cenis": {
+  "histoire": "En 773, Charlemagne franchit ici les Alpes contre le roi des Lombards, sur les pas de son père Pépin le Bref. Les travaux napoléoniens, de 1803 à 1805, mettent fin au portage grâce à une route carrossable. Frontière entre la France et l'Italie de 1860 à 1947, le col est classé hors catégorie au Tour depuis 1999.",
+  "histoire_extraits": [
+   "En 773, Charlemagne, dans sa lutte contre le roi des Lombards, franchit les Alpes au Mont-Cenis, marchant sur les pas de son père Pépin le Bref",
+   "Au début du XIXe siècle, grâce aux travaux entrepris pendant la période napoléonienne les conditions du transit ont été totalement bouleversées : c'en a été fini du portage grâce à la construction d'une route carrossable sur l'ensemble de la traversée.",
+   "Le plus gros œuvre fut réalisé en trois campagnes, de 1803 à 1805.",
+   "Il servit de frontière entre la France et l'Italie de 1860 jusqu'au traité de Paris de 1947",
+   "Il est classé hors catégorie depuis 1999."
+  ],
+  "anecdote": "Autrefois, les voitures ne passaient pas : on les démontait et on portait leurs éléments à dos de mulet. Les voyageurs fatigués prenaient une chaise à porteur, avec quatre à huit « marrons » en relais. Le tarif dépendait de la corpulence du client.",
+  "anecdote_extraits": [
+   "Celles-ci doivent d'abord être démontées et leurs éléments transportés à dos de mulet en cinq heures jusqu'à Novalaise.",
+   "Ceux qui veulent s'épargner les fatigues de la marche ou qui n'en ont pas la force sont pris en charge sur chaise à porteur par une équipe de quatre à huit hommes se relayant (les « marrons »). Le tarif est proportionnel à la corpulence du client."
+  ]
+ },
+ "hourquette-d-ancizan": {
+  "histoire": "Bien moins connu que le col d'Aspin, il entre au Tour en 2011, par Ancizan, en 1re catégorie : c'est la première des trois montées de l'étape Cugnaux - Luz-Ardiden, avant le Tourmalet. Laurent Mangel passe en tête. Thibaut Pinot y repasse ensuite en tête, en 2016 puis en 2022.",
+  "histoire_extraits": [
+   "Bien moins connu que le col d'Aspin, le col est emprunté pour la première fois par les coureurs cyclistes lors de la 12e étape du Tour de France 2011 entre Cugnaux et Luz-Ardiden par son versant sud-est, c'est-à-dire par Ancizan. Il est alors classé en 1re catégorie.",
+   "C'est la première d'un enchaînement de trois montées, il précède le col du Tourmalet et la montée vers Luz-Ardiden.",
+   "C'est le Français Laurent Mangel qui passe en tête au col.",
+   "Ce col est de nouveau au programme du Tour de France 2016",
+   "il est franchi en tête par Thibaut Pinot.",
+   "Le col est franchi en premier par Thibaut Pinot, alors échappé avec Alexey Lutsenko, lors de la 17e étape du Tour de France 2022."
+  ],
+  "anecdote": "En 1984, un village médiéval fortifié a été construit ici pour le téléfilm L'An Mil. Il a été détruit en 1992, après une tentative malheureuse d'exploitation touristique.",
+  "anecdote_extraits": [
+   "Un téléfilm de trois épisodes, intitulé L'An Mil, est tourné en 1984 à la Hourquette d'Ancizan. Pour le réaliser, un village médiéval fortifié a été construit. Le village est détruit en 1992 après une tentative malheureuse d'exploitation touristique."
+  ]
+ },
+ "col-de-turini": {
+  "histoire": "Le Rallye Monte-Carlo l'emprunte presque systématiquement, par des routes en épingles avec de beaux points de vue sur la Méditerranée. Le Tour l'a franchi cinq fois, toujours en 1re catégorie, avec Louison Bobet en tête en 1948 et Richard Carapaz en 2024. En 2019, Paris-Nice y a même placé une arrivée : Egan Bernal s'y est emparé du maillot jaune.",
+  "histoire_extraits": [
+   "Ce col est célèbre dans le monde du rallye automobile puisqu'il est emprunté presque systématiquement par le Rallye Monte-Carlo. Les routes accédant au col comportent de nombreux lacets en épingle à cheveux et de beaux points de vue sur la mer Méditerranée.",
+   "Le Tour de France a emprunté le col de Turini à cinq reprises, chaque fois classé 1re catégorie : 1948 (coureur arrivé en tête : Louison Bobet), 1950 (en tête : Jean Robic), 1973 (en tête : Vicente López Carril), 2020 (en tête : Anthony Perez) et 2024 (en tête : Richard Carapaz).",
+   "Le 7e étape du Paris-Nice 2019 s'est terminée par une arrivée inédite au col de Turini",
+   "tandis qu'Egan Bernal s'est emparé du maillot jaune."
+  ],
+  "anecdote": "Le col a servi de décor à la fin du film Les Seins de glace, de Georges Lautner, avec Alain Delon, Mireille Darc et Claude Brasseur, en 1974.",
+  "anecdote_extraits": [
+   "Le col de Turini a servi de décor à la fin du film Les Seins de glace de Georges Lautner avec Alain Delon, Mireille Darc et Claude Brasseur en 1974."
+  ]
+ },
+ "port-de-lers": {
+  "histoire": "Il culmine à 1 517 mètres au pied du pic des Trois-Seigneurs et fait partie de la route des cols. Il permet de passer de la vallée de l'Arac, dans le Haut-Couserans, à celle de Vicdessos. Le Tour l'a distingué sur sept étapes, dès 1995, lors de l'étape vers la station de Guzet, en 2e catégorie.",
+  "histoire_extraits": [
+   "Il culmine à 1 517 m, au pied du pic des Trois-Seigneurs. Il est emprunté par la route des cols.",
+   "permet de passer de la vallée de l'Arac dans le Haut-Couserans à la vallée de Vicdessos",
+   "Le port de Lers a été distingué sur sept étapes du Tour de France. Il a été franchi pour la première fois, classé en 2e catégorie, par le Tour de France 1995 lors de la 14e étape de Saint-Orens-de-Gameville à la station de Guzet."
+  ],
+  "anecdote": "Dans la forêt de Freychinède, côté est, affleure l'ariégite, une roche très rare venue du manteau supérieur. Alfred Lacroix l'a définie à partir d'échantillons découverts en Ariège, d'où son nom.",
+  "anecdote_extraits": [
+   "Sur le versant est du col, dans la forêt de Freychinède, se trouvent des affleurements d'ariégite, une roche très rare venue du manteau supérieur, définie par Alfred Lacroix (1863-1948) à partir d'échantillons découverts en Ariège, ainsi à l'origine du nom."
+  ]
+ },
+ "col-du-donon": {
+  "histoire": "Sur 1 800 000 prisonniers de guerre français envoyés en Allemagne en 1940, 40 000 s'évadent. Pour eux, l'ouest, avec le Donon en point de mire, représentait la liberté. Bûcherons, cheminots, enseignants, religieux : des passeurs vosgiens les ont aidés, et un monument leur rend hommage depuis 1960. Le Tour a franchi le col sept fois, Louis Bergaud en tête en 1961.",
+  "histoire_extraits": [
+   "En juin 1940, après la défaite de l'armée française, 1 800 000 prisonniers de guerre français sont dirigés vers les différents stalags et oflags répartis dans toute l'Allemagne pour une durée de quatre ans derrière les enceintes barbelées. Mais 40 000 d'entre eux refusent l'humiliation et s'évadent, parfois à plusieurs reprises.",
+   "La direction ouest, avec le Donon en point de mire, représentait la liberté, la France.",
+   "Dans de nombreux villages, bûcherons, cheminot, enseignants, religieux et autres se sont mobilisés, des filières se sont organisées",
+   "Le monument des évadés et passeurs a été inauguré en 1960",
+   "Le Tour de France a emprunté sept fois le col, avec les passages en tête des coureurs suivants :",
+   "1961 : Louis Bergaud  France"
+  ],
+  "anecdote": "Non loin du monument des évadés et des passeurs, tu peux admirer une curiosité : une fermeture éclair en bois.",
+  "anecdote_extraits": [
+   "Non loin du monument des évadés et des passeurs il est possible d'admirer une fermeture éclair en bois."
+  ]
+ },
+ "col-du-mollard": {
+  "histoire": "Le Tour le franchit pour la première fois en 2006 : le Danois Michael Rasmussen passe en tête. Pierre Rolland y passe en tête en 2012, puis en 2015, chaque fois en deuxième catégorie. Le Tour de l'Avenir 2019 l'a aussi placé dans sa dernière étape, en première catégorie.",
+  "histoire_extraits": [
+   "Le col du Mollard est franchi pour la première fois par les coureurs du Tour de France lors de la 16e étape de l'édition 2006. C'est le Danois Michael Rasmussen qui le passe en tête.",
+   "Le 12 juillet 2012, lors de la 11e étape de l'édition 2012, c'est le Français Pierre Rolland qui franchit le col en première position. Il réédite cette performance le 24 juillet 2015, lors de la 19e étape de l'édition 2015. À chaque fois, le col est classé en deuxième catégorie.",
+   "Le col du Mollard est sur le parcours de l'ultime étape du tour de l'Avenir 2019 et, malgré une ascension par son versant le plus court, classé en première catégorie."
+  ],
+  "anecdote": "Par Villargondran, la route s'élève au-dessus du village par près de 50 lacets, avec une circulation quasi inexistante.",
+  "anecdote_extraits": [
+   "la route est ombragée, régulière et s'élève au-dessus de Villargondran via près de 50 lacets. La circulation y est quasi inexistante."
+  ]
+ },
+ "col-de-jau": {
+  "histoire": "Avant le traité des Pyrénées de 1659, le col était frontalier avec l'Espagne. Tout près, l'abbaye cistercienne de Sainte-Marie de Jau a été fondée en 1162, et des maquis se forment dès 1943. Quant au temps, l'historien Bernard Alart parlait en 1857 d'une « porte du mauvais temps ».",
+  "histoire_extraits": [
+   "À proximité du col se trouvent les ruines de l'abbaye cistercienne de Sainte-Marie de Jau fondée en 1162",
+   "Avant que le Roussillon, le Conflent et la Cerdagne ne deviennent français par le traité des Pyrénées en 1659, le col était frontalier avec l'Espagne.",
+   "Plusieurs groupes de maquisards se constituent autour du col dès 1943.",
+   "L'historien Bernard Alart écrivait déjà en 1857, à propos du col de Jau, ce passage difficile « si souvent perdu dans les tourbillons de neige ; cette porte du mauvais temps »."
+  ],
+  "anecdote": "Le col a eu sa station de sports d'hiver, aujourd'hui abandonnée, qualifiée de plus petite station de sports d'hiver du monde.",
+  "anecdote_extraits": [
+   "La station de sports d'hiver du col de Jau, désormais abandonnée, fut qualifiée de plus petite station de sports d'hiver du monde."
+  ]
+ },
+ "port-de-larrau": {
+  "histoire": "Le Tour l'escalade pour la première fois en 1996, sur l'étape Argelès-Gazost - Pampelune : Richard Virenque passe en tête et consolide son maillot à pois. Côté français, la montée est la plus dure : 15,3 km à 7,9 %, avec de longues sections à 10 % et un maximum de 13 % près du sommet. Le Tour y est revenu en 2007.",
+  "histoire_extraits": [
+   "Le port de Larrau a été escaladé pour la première fois lors du Tour de France 1996 durant la 17e étape Argelès-Gazost - Pampelune.",
+   "Le coureur français Richard Virenque passa en tête au sommet consolidant ainsi son maillot à pois rouges.",
+   "Au départ de l'Auberge de Laugibar à Larrau, la montée est de 15,3 km. Le dénivelé est de 1 205 mètres. Le pourcentage moyen est donc de 7,9 % mais avec de longues sections à 10 % et un maximum de 13 % à l'approche du sommet.",
+   "Le col fut à nouveau traversé lors de la 16e étape du Tour de France 2007"
+  ],
+  "anecdote": "En 1996, l'étape devait finir à Pampelune, chez Miguel Indurain, quintuple vainqueur du Tour. Ce jour-là, une opération de l'équipe Festina l'a pourtant écarté définitivement de la course.",
+  "anecdote_extraits": [
+   "Le port de Larrau a été escaladé pour la première fois lors du Tour de France 1996 durant la 17e étape Argelès-Gazost - Pampelune.",
+   "elle permit d'écarter définitivement le Navarrais Miguel Indurain, quintuple vainqueur du Tour de France, alors que l'étape devait se terminer chez lui à Pampelune."
+  ]
+ },
+ "col-de-prat-de-bouc": {
+  "histoire": "Une des portes d'entrée de la station du Lioran : le col, à 1 392 mètres, a ses propres remontées avec un télésiège, cinq téléskis et 14 pistes. Le Tour l'a franchi quatre fois, en 2e catégorie. C'est aussi un haut lieu de la migration des oiseaux : 163 espèces y ont été observées depuis 1972.",
+  "histoire_extraits": [
+   "Le col de Prat-de-Bouc est un col à 1 392 mètres d'altitude situé dans les monts du Cantal",
+   "Le col de Prat-de-Bouc est une des portes d'entrée de la station de sports d'hiver du Lioran. Il dispose de ses propres remontées mécaniques pour le ski alpin : 1 télésiège et 5 téléskis pour 14 pistes",
+   "Il a été franchi à 4 reprises par le Tour de France. Il est classé en 2e catégorie.",
+   "Le col de Prat-de-Bouc est un haut lieu de la migration d'oiseaux en Auvergne. Des milliers d'oiseaux le survolent à l'automne. 163 espèces d'oiseaux y ont été observées depuis 1972."
+  ],
+  "anecdote": "Malgré son nom, pas de bouc au programme : le terme serait plutôt lié au bois, et Prat-de-Bouc désignerait probablement un « pré boisé ». L'étymologie reste discutée.",
+  "anecdote_extraits": [
+   "L'étymologie de l'oronyme Prat-de-Bouc est discutée",
+   "Le bouc pourrait faire penser à l'animal mais le terme utilisé en toponymie est probablement plus en rapport avec le bois.",
+   "Prat-de-Bouc désignerait ainsi le « pré boisé »."
+  ]
+ },
+ "col-de-chalimont": {
+  "histoire": "Le col d'Herbouilly, parfois confondu avec le col de Chalimont tout proche, culmine à 1 370 mètres dans le Vercors. Le Tour l'a pris en 1984 et 1987 sous le nom de « côte de Chalimont », puis en 2004. En juin 1944, la ferme d'Herbouilly fut le poste de commandement du capitaine Goderville, près du haut lieu de résistance de Valchevrière.",
+  "histoire_extraits": [
+   "Le col d'Herbouilly, quelquefois confondu avec l'appellation col de Chalimont qui est très proche, est un col routier en Isère à 1 370 m d'altitude.",
+   "le col a été emprunté par le Tour de France sous le nom de « côte de Chalimont » en 1984 et 1987 et « col de Chalimont » en 2004.",
+   "La ferme d'Herbouilly fut le poste de commandement du capitaine Goderville en juin 1944. Le col est également proche du site historique de Valchevrière, haut lieu de la résistance intérieure française."
+  ],
+  "anecdote": "Un panneau du parc du Vercors indique « col de Chalimont » 200 mètres plus au nord, à 1 361 mètres. Mais ce nom n'est pas reconnu sur les cartes IGN.",
+  "anecdote_extraits": [
+   "Le panneau du parc naturel régional du Vercors indiquant le « col de Chalimont » est placé 200 mètres au nord, à 1 361 m d'altitude, au croisement avec la piste forestière du plateau de Château-Julien. Cette appellation n'est pas reconnue sur les cartes IGN."
+  ]
+ },
+ "col-de-la-core": {
+  "histoire": "Pendant la Seconde Guerre mondiale, le chemin de la Liberté, de Saint-Girons à Esterri d'Àneu, passait par le col pour gagner l'Espagne : un monument rend hommage aux passeurs. Le Tour s'y plaît aussi : huit ascensions depuis 1984. La Route d'Occitanie l'a au programme en 2023 puis en 2025.",
+  "histoire_extraits": [
+   "Le chemin de la Liberté de Saint-Girons à Esterri d'Àneu empruntait le col de la Core. Un monument rend hommage aux passeurs du Castillonnais, du Haut-Salat et du Saint-Gironnais.",
+   "Le col est aussi connu pour être un passage privilégié du Tour de France avec huit ascensions depuis 1984.",
+   "Il est également emprunté lors de la 4e et dernière étape de la Route d'Occitanie 2023, classé en 1re catégorie. Il en est de même pour l'édition 2025 de l'épreuve."
+  ]
+ },
+ "col-de-latrape": {
+  "histoire": "Ce petit col de 1 109 mètres, en contrebas de la station de Guzet, a été gravi huit fois par le Tour, de 1956 à 2017. La montée est courte mais raide : depuis Sérac d'Ustou, 5,9 km à 7,2 % avec un passage à 14,7 %.",
+  "histoire_extraits": [
+   "Le col de Latrape (1 109 m) est un col des Pyrénées dans le département de l'Ariège. En contrebas de la station de Guzet",
+   "Le col de Latrape a été gravi huit fois, la première fois lors du Tour de France 1956 et la dernière lors du Tour de France 2017.",
+   "Au départ de Sérac d'Ustou, la montée est longue de 5,9 km pour un dénivelé de 424 m (pente moyenne de 7,2 %) avec un passage à 14,7 %."
+  ],
+  "anecdote": "Un puissant glacier est déjà passé par ici : celui du Garbet a débordé d'une vallée à l'autre (c'est la « transfluence ») et a tracé une vallée rectiligne à l'ouest du col.",
+  "anecdote_extraits": [
+   "Le col a été marqué par une transfluence (débordement d'une langue glaciaire qui passe d'une vallée à une autre) du puissant glacier du Garbet, traçant alors une vallée rectiligne à l'ouest du col."
+  ]
+ },
+ "col-d-ornon": {
+  "histoire": "À 1 360 mètres, le col relie Bourg-d'Oisans à Entraigues, entre le massif du Taillefer et celui des Écrins. Le Tour l'a franchi neuf fois, en 2e catégorie sauf en 1979. Luís Otaño l'a passé le premier en 1966, Michael Matthews en 2017 et Richard Carapaz en 2026.",
+  "histoire_extraits": [
+   "Le col d'Ornon à 1 360 mètres d'altitude relie Bourg-d'Oisans via Ornon au nord à Entraigues via Chantelouve au sud.",
+   "Par là même, il se situe entre le massif du Taillefer à l'ouest et le massif des Écrins à l'est.",
+   "Le col d'Ornon a été franchi à neuf reprises par le Tour de France. Il est classé 2e catégorie, à l'exception de 1979 où il n'a été qu'en 3e catégorie.",
+   "1966 : Luís Otaño  Espagne",
+   "2017 : Michael Matthews  Australie",
+   "2026 : Richard Carapaz  Équateur"
+  ]
+ },
+ "col-des-borderes": {
+  "histoire": "Dans le Lavedan, à 1 161 mètres, il fait passer de la vallée d'Arrens à celle d'Estaing. Le Tour l'a franchi quatre fois, toujours en 2e catégorie : Teun van Vliet en tête en 1987, Miguel Indurain en 1989, Tanel Kangert en 2018 et Bruno Armirail en 2025.",
+  "histoire_extraits": [
+   "Le col des Bordères est un col de montagne routier des Pyrénées à 1 161 mètres d'altitude, dans le Lavedan",
+   "Il est le passage entre la vallée d'Arrens et la vallée d'Estaing par la route départementale D 603.",
+   "Le col des Bordères a été franchi à quatre reprises par le Tour de France, chaque fois classé en 2e catégorie. Lors de l'édition 1987, Teun van Vliet passe en tête, en 1989 c'est Miguel Indurain et en 2018 lors de la 19e étape Tanel Kangert le franchit en première position. En 2025, Bruno Armirail y passe en tête lors de la 12e étape."
+  ],
+  "anecdote": "Son nom vient du gascon « bordèras », qui veut dire les « petites maisons ».",
+  "anecdote_extraits": [
+   "Bordères vient du gascon bordèras, les « petites maisons »."
+  ]
+ },
+ "col-du-festre": {
+  "histoire": "Dans le Dévoluy, à 1 441 mètres, le col relie les vallées du Béoux, côté Durance, et de la Souloise, côté Isère. Sa route est la principale voie d'accès au domaine skiable. Le Tour l'a emprunté en 1970 (Primo Mori en tête), 1982 (Pascal Simon), 2020 (Quentin Pacher) et 2024 (Oier Lazkano).",
+  "histoire_extraits": [
+   "D'une altitude de 1 441 mètres, il relie les vallées du Béoux (bassin de la Durance) au sud et de la Souloise (bassin de l'Isère) au nord. La RD 937 qui le franchit est la principale voie d'accès au domaine skiable du Dévoluy.",
+   "lors de la 13e étape du Tour de France 1970 entre Grenoble et Gap, avec un passage en tête de l'Italien Primo Mori",
+   "lors de la 15e étape du Tour de France 1982 entre Manosque et Orcières-Merlette, avec cette fois un passage en tête du Français Pascal Simon",
+   "lors de la 4e étape du Tour de France 2020 avec le Français Quentin Pacher en tête.",
+   "en 2024, Oier Lazkano passe en tête au col"
+  ],
+  "anecdote": "Pour accueillir les visiteurs, une monumentale Vierge à l'enfant en bronze, « Notre-Dame du Dévoluy », a été érigée au col.",
+  "anecdote_extraits": [
+   "Une monumentale Vierge à l'enfant en bronze, dite « Notre-Dame du Dévoluy », a été érigée au col en signe d'accueil aux visiteurs."
+  ]
+ },
+ "col-du-grand-cucheron": {
+  "histoire": "Eddy Merckx est en tête au col lors de sa première apparition au Tour, en 1972. Domingo Perurena (1974), Serge Demierre (1983) et Stéphane Heulot (1998) lui succèdent, avant un classement en 1re catégorie en 2012. Il se trouve dans la chaîne de Belledonne, à 1 188 mètres, avec vue sur la Lauzière.",
+  "histoire_extraits": [
+   "Il est franchi pour la première fois par le Tour de France 1972 par Eddy Merckx en tête. Domingo Perurena passe le col en première position en 1974, Serge Demierre en 1983 et Stéphane Heulot en 1998 lors de la 16e étape.",
+   "Le 13 juillet 2012, lors de la 12e étape du Tour 2012, il est classé en 1re catégorie",
+   "Le col du Grand Cucheron est un col de France, en Savoie, dans la chaîne de Belledonne, à 1 188 mètres d'altitude.",
+   "Il offre une vue sur le massif de la Lauzière à l'est."
+  ],
+  "anecdote": "« Cucheron » signifie « butte » ou « colline ». Pour trouver son voisin, le col du Petit Cucheron, regarde au nord.",
+  "anecdote_extraits": [
+   "« Cucheron » signifie « butte » ou « colline ».",
+   "Il est situé au sud du col du Petit Cucheron."
+  ]
+ },
+ "col-de-la-ramaz": {
+  "histoire": "Le Tour l'a franchi cinq fois, toujours en 1re catégorie. Il reste dans l'histoire comme le lieu de la première vraie défaillance de Lance Armstrong, le 11 juillet 2010. En 2024, le Critérium du Dauphiné l'a mis au programme à la place du col de la Colombière, touché par un glissement de terrain dans la descente.",
+  "histoire_extraits": [
+   "Le col de la Ramaz a été franchi à cinq reprises par le Tour de France. Il est classé en 1re catégorie.",
+   "Il reste dans l'histoire du Tour comme le lieu de la première vraie défaillance de Lance Armstrong, le 11 juillet 2010",
+   "Le col est au programme de la 7e étape du Critérium du Dauphiné 2024, classé en 1re catégorie. Marc Soler le franchit en tête. Ce col remplace le col de la Colombière où un glissement de terrain a eu lieu dans la descente."
+  ],
+  "anecdote": "Le col lui-même s'élève à 1 559 mètres, en contrebas de la route : celle-ci culmine un peu plus loin à 1 619 mètres, au-dessus de lui.",
+  "anecdote_extraits": [
+   "Il s'élève à une altitude de 1 559 mètres, à une cinquantaine de mètres au nord et en contrebas de la route du col. Cette dernière culmine, un demi kilomètre au sud-est, à une altitude de 1 619 mètres."
+  ]
+ },
+ "col-bagargui": {
+  "histoire": "Ce col de 1 330 mètres se trouve dans la forêt d'Iraty, dans les Pyrénées-Atlantiques, et on y accède notamment depuis le col de Burdincurutcheta, « croix de fer en basque ». Le Tour l'a franchi trois fois : en 1986, 1987 et 2003.",
+  "histoire_extraits": [
+   "Le col Bagargui (Bagargi en basque) est situé dans les Pyrénées-Atlantiques, dans la forêt d'Iraty. Il s'élève à 1 330 m.",
+   "le col de Burdincurutcheta (croix de fer en basque)",
+   "Le col de Bagargi a été franchi à trois reprises par le Tour de France en 1986, 1987 et 2003."
+  ],
+  "anecdote": "La forêt d'Iraty, longtemps inaccessible, est parfois considérée comme la plus grande hêtraie d'Europe, grâce à son prolongement en Espagne.",
+  "anecdote_extraits": [
+   "La forêt d'Iraty se trouve à cheval sur la frontière franco-espagnole. Longtemps inaccessible, elle a gardé une flore et une faune très riches. Dominée par une futaie de hêtres, elle est parfois considérée en raison de son prolongement en Espagne comme la plus grande hêtraie d'Europe."
+  ]
+ },
+ "col-du-pre": {
+  "histoire": "Entre la station d'Arêches-Beaufort et le barrage de Roselend, le col a été franchi trois fois par le Tour, toujours hors catégorie : Warren Barguil en tête en 2018, Nairo Quintana en 2021, Lenny Martinez en 2025. Le Dauphiné l'a aussi gravi en 2018 et en 2021. La route d'accès est étroite des deux côtés.",
+  "histoire_extraits": [
+   "Sur la commune de Beaufort, il sépare la station touristique d'Arêches-Beaufort du barrage et du lac de Roselend. La route d'accès est étroite des deux côtés.",
+   "Le col a été emprunté à trois reprises par le Tour de France, classé à chaque fois hors catégorie. La première fois, en 2018, lors de la 11e étape, Warren Barguil passe en tête. Lors de la 9e étape du Tour de France 2021, c'est Nairo Quintana qui le franchit en première position. Il est de nouveau au programme en 2025 : Lenny Martinez y passe en tête lors de la 19e étape.",
+   "En 2018, c'est Dario Cataldo qui passe en tête au col, lors de la 6e étape. Il est franchi en tête par Lawson Craddock, lors de la 7e étape en 2021."
+  ]
+ },
+ "col-de-la-chau": {
+  "histoire": "Sur le versant oriental, un mémorial rend hommage au maquis du Vercors, particulièrement actif à Vassieux. Le Tour a emprunté le col en 2e catégorie en 1987, avec Laurent Fignon en tête, puis en 1996, avec Laurent Brochard.",
+  "histoire_extraits": [
+   "Un mémorial est construit sur le versant oriental du col afin de rendre hommage au maquis du Vercors, particulièrement actif à Vassieux.",
+   "Le Tour de France a emprunté ce col, classé 2e catégorie, lors de la 19e étape du Tour 1987 entre Valréas et Villard-de-Lans, avec un passage en tête du Français Laurent Fignon. Lors de la 11e étape du Tour 1996 entre Gap et Valence, c'est le Français Laurent Brochard qui est passé en tête au sommet."
+  ],
+  "anecdote": "Les voitures du rallye Monte-Carlo y sont passées en 1990, puis en 2007 et 2008.",
+  "anecdote_extraits": [
+   "Le col a été franchi par le rallye Monte-Carlo en 1990, puis  en 2007 et 2008 lors de l'épreuve spéciale 1."
+  ]
+ },
+ "col-du-perthus": {
+  "histoire": "À 1 309 mètres, dans le parc des volcans d'Auvergne, il relie la vallée de la Jordanne, à Mandailles, à celle de la Cère, à Saint-Jacques-des-Blats. Le Tour l'a franchi pour la première fois le 10 juillet 2011, lors de l'étape Issoire - Saint-Flour.",
+  "histoire_extraits": [
+   "il permet de joindre deux vallées, celle de la Jordanne à Mandailles et celle de la Cère à Saint-Jacques-des-Blats, en franchissant à 1 309 mètres d'altitude la montagne",
+   "Il a été franchi pour la première fois par le Tour de France le 10 juillet 2011 lors de la 9e étape du Tour 2011 entre Issoire et Saint-Flour."
+  ]
+ },
+ "col-des-limouches": {
+  "histoire": "Depuis Chabeuil, dans la Drôme, la route du col des Limouches mesure 19,5 km pour 881 mètres de dénivelé, soit 4,5 % de moyenne. Le Tour l'a pris en 1996, en 3e catégorie, puis en 2004, en 2e catégorie, avec Richard Virenque en tête.",
+  "histoire_extraits": [
+   "Depuis Chabeuil, la route qui monte au col des Limouches est longue de 19,5 kilomètres pour 881 mètres de dénivelé, ce qui représente une pente moyenne de 4,5 %.",
+   "Le Tour de France a emprunté ce col, classé 3e catégorie, lors de la 11e étape du Tour 1996 entre Gap et Valence, avec un passage en tête de l'Italien Stefano Cattai. Lors de la 15e étape du Tour 2004 entre Valréas et Villard-de-Lans, il est classé 2e catégorie ; c'est le Français Richard Virenque qui est passé en tête au sommet."
+  ]
+ },
+ "col-de-l-iseran": {
+  "histoire": "Plus haut col routier des Alpes, à 2 764 mètres, il relie la Maurienne et la Tarentaise. Les travaux de la route ont employé 600 ouvriers en 1929, et Albert Lebrun l'a inaugurée le 10 juillet 1937. Dès l'année suivante, le Tour y passait. Il l'a franchi 8 fois et le classe hors catégorie depuis 1992.",
+  "histoire_extraits": [
+   "Le col de l'Iseran est un col de France situé en Savoie, à 2 764 mètres d'altitude.",
+   "Il s'agit du plus haut col de montagne routier des Alpes et de France.",
+   "Il relie les vallées de l'Arc (Maurienne) et de l'Isère (Tarentaise, pour la partie amont).",
+   "En 1929, les travaux de ce tracé routier d'une longueur de 29 kilomètres nécessitèrent l'emploi de 600 ouvriers. Le président de la République Albert Lebrun inaugura cette route le 10 juillet 1937",
+   "Dès l'année qui a suivi son inauguration, le Tour de France passa par le col de l'Iseran",
+   "Au total, le Tour l'a franchi à 8 reprises",
+   "Le col est classé hors catégorie depuis 1992."
+  ],
+  "anecdote": "En 2019, un orage de grêle et une coulée de boue rendent la route impraticable après le col : la fin de l'étape vers Tignes est neutralisée, avec temps pris au sommet, et il n'y a aucun vainqueur d'étape.",
+  "anecdote_extraits": [
+   "la neutralisation de la fin de l'étape devant mener à Tignes après le passage du col avec temps pris au sommet pour le général et l'absence de vainqueur d'étape en 2019, en raison d'un orage de grêle et d'une coulée de boue rendant la route impraticable entre Val-d'Isère et le lac du Chevril"
+  ]
+ },
+ "col-du-granon": {
+  "histoire": "En 1986, l'arrivée de la 17e étape se juge au col, classé hors catégorie pour l'occasion : Eduardo Chozas gagne, et Bernard Hinault y perd à jamais son maillot jaune au profit de Greg LeMond. Plus haute arrivée du Tour jusqu'en 2011, le Granon revient en 2022 : Jonas Vingegaard s'impose et prend le maillot jaune à Tadej Pogačar.",
+  "histoire_extraits": [
+   "Lors de l'édition du Tour de France 1986, l'arrivée de la 17e étape au départ de Gap s'est jugée au col du Granon, classé hors catégorie pour l'occasion. Cette première arrivée au col a été remportée par l'Espagnol Eduardo Chozas. C'est dans cette étape que Bernard Hinault a perdu à jamais son maillot jaune au profit de l'Américain Greg LeMond. Jusqu'en 2011, il s'agissait de la plus haute arrivée d'étape de l'histoire de l'épreuve.",
+   "Le Granon fait son retour sur le Tour de France 2022 le 13 juillet, lors de la 11e étape au départ d'Albertville. Le Danois Jonas Vingegaard s'impose au col et s'empare du maillot jaune au détriment de Tadej Pogačar."
+  ],
+  "anecdote": "Dans les années 1930, un ouvrage d'infanterie a été construit près du col pour empêcher toute progression de l'ennemi. Mais même pendant la défaite de 1940, le col n'a connu aucun combat.",
+  "anecdote_extraits": [
+   "Un ouvrage d'infanterie a été construit dans les années 1930 à proximité du col de Granon, avec des unités stationnées sur place, destinées notamment à éviter le contournement des forts de Briançon et empêcher toute progression de l'ennemi",
+   "Cependant, même pendant la défaite de 1940 face à l'armée allemande dont Benito Mussolini voulait profiter, le col de Granon n'a pas été le théâtre de combats."
+  ]
+ },
+ "col-de-montgenevre": {
+  "histoire": "À 1 850 mètres, c'est le plus bas col frontière entre le Brenner et le col de Tende, ce qui en a fait un axe majeur entre la France et l'Italie jusqu'au tunnel du Mont-Blanc. Napoléon Ier y fait construire une nouvelle route, et l'obélisque inauguré le 12 avril 1804 en célèbre l'achèvement. Le Tour l'a franchi onze fois, avec une arrivée au col en 1976.",
+  "histoire_extraits": [
+   "Le col de Montgenèvre est un col des Alpes françaises situé à 1 850 m",
+   "C'est le plus bas col frontière entre le col du Brenner (1 370 m) et le col de Tende (1 873 m), raison pour laquelle il constituait un axe majeur de communication entre la France et l'Italie jusqu'à la mise en service du tunnel du Mont-Blanc.",
+   "Napoléon Ier fait construire une nouvelle route au Montgenèvre pour faciliter les communications entre ses possessions françaises et italiennes. Le 12 avril 1804, l'obélisque Napoléon, élevé à la gloire de Napoléon, est inauguré pour célébrer la fin de la construction de la route.",
+   "Le col de Montgenèvre a été franchi à onze reprises par le Tour de France.",
+   "En 1976, l'arrivée de l'étape s'est jugée au col."
+  ],
+  "anecdote": "Peut-être as-tu marché sur les pas d'Hannibal : le col fait partie des hypothèses sur le lieu où il a franchi les Alpes.",
+  "anecdote_extraits": [
+   "Le col de Montgenèvre fait partie des hypothèses concernant le lieu de franchissement des Alpes par Hannibal."
+  ]
+ },
+ "col-de-manse": {
+  "histoire": "À 1 269 mètres, c'est le principal passage entre le bassin de Gap et le haut Champsaur. Au col, un refuge Napoléon rappelle l'accueil enthousiaste que les Gapençais et les Champsaurains ont fait à l'empereur à son retour de l'île d'Elbe. Le Tour l'a emprunté en 1972, puis encore en 2024.",
+  "histoire_extraits": [
+   "Le col de Manse, situé à 1 269 mètres d'altitude, est le principal point de communication entre le bassin de Gap et le haut Champsaur.",
+   "Au col se trouve un « refuge Napoléon » : c'était l'un des six refuges construits grâce à une dotation de Napoléon Ier faite en reconnaissance de l'accueil enthousiaste que les Gapençais et les Champsaurains lui avaient fait lors de son retour de l'Île d'Elbe",
+   "Le Tour de France a emprunté ce col en Tour de France 1972",
+   "En 2024, Oier Lazkano passe en tête au col à l'occasion de la 18e étape"
+  ],
+  "anecdote": "En 2003, dans la descente, Joseba Beloki fait une grave chute juste devant Lance Armstrong, qui coupe alors à travers champs.",
+  "anecdote_extraits": [
+   "C'est dans la descente de ce col lors du Tour de France 2003 que Lance Armstrong a coupé à travers champs à la suite d'une grave chute de Joseba Beloki qui roulait juste devant lui."
+  ]
+ },
+ "col-bayard": {
+  "histoire": "La route Napoléon passe ici, mais quand Napoléon franchit le col en 1815, à son retour de l'île d'Elbe, il n'y avait de Gap à Saint-Bonnet qu'un mauvais chemin. Le col est aujourd'hui considéré comme une limite climatique entre les Alpes du Nord et celles du Sud. Le Tour l'a franchi 28 fois, dont cinq depuis 1947.",
+  "histoire_extraits": [
+   "Le col Bayard est franchi par la route nationale 85, dite « route Napoléon ».",
+   "lorsque Napoléon le franchit en 1815, lors de son retour de l'Ile d'Elbe, il n'y avait de Gap à Saint-Bonnet qu'un mauvais chemin.",
+   "Le col Bayard est considéré comme une limite climatique entre les Alpes du Nord et celles du Sud.",
+   "Le col Bayard a été franchi au total à 28 reprises par le Tour de France, dont cinq depuis 1947"
+  ],
+  "anecdote": "Le col ne doit rien au chevalier Bayard : son nom apparaît en 1319, plus de 150 ans avant la naissance du chevalier. Il dérive plutôt du bas latin baya, « lieu boisé ».",
+  "anecdote_extraits": [
+   "Le nom de Bayard est apparu en 1319, sous la forme « Montanea di Bayardo »",
+   "Ce nom ne peut clairement pas être relatif au chevalier Bayard, qui ne naquit qu'un peu plus de 150 ans plus tard. Le col Bayard ne doit donc rien au chevalier homonyme.",
+   "le toponyme Bayard, dérivé du bas latin baya signifiant « lieu boisé »"
+  ]
+ },
+ "col-de-la-bataille": {
+  "histoire": "À 1 313 mètres, c'est l'un des rares passages routiers vers le Sud-Vercors, avec le col de Rousset. Le Tour l'a emprunté en 1987, avec un passage en tête de Juan-Carlos Castillo, puis en 1996. L'hiver, la route est très souvent fermée par les tempêtes de neige et les congères.",
+  "histoire_extraits": [
+   "Le col de la Bataille à 1 313 mètres d'altitude est un des rares point de passage routier, avec le col de Rousset, permettant d'accéder au Sud-Vercors, dans le département de la Drôme.",
+   "lors de la 19e étape du Tour 1987 entre Valréas et Villard-de-Lans, avec un passage en tête du Colombien Juan-Carlos Castillo.",
+   "Lors de la 11e étape du Tour 1996 entre Gap et Valence",
+   "L'hiver, cette route est très souvent fermée à cause des tempêtes de neige et des congères."
+  ],
+  "anecdote": "Trois théories expliquent son nom : des moines de Léoncel et de Bouvante qui se battaient pour des pâturages, un affrontement entre huguenots et catholiques, ou des vents du sud et du nord qui « font bataille » au sommet.",
+  "anecdote_extraits": [
+   "Il existe trois théories autour de l'origine du nom du col",
+   "des religieux du côté de Léoncel qui se livraient bataille avec des moines de Bouvante",
+   "une autre évoque un éventuel affrontement entre Huguenots et catholiques durant les guerres de religion",
+   "évoque des vents venant du sud et du nord qui « font bataille » au sommet."
+  ]
+ },
+ "col-de-la-croix-saint-robert": {
+  "histoire": "À 1 451 mètres, entre Besse-et-Saint-Anastaise et Mont-Dore, il est plus élevé que le col de la Croix-Morand mais bien moins fréquenté. En hiver, la neige et des congères pouvant atteindre plusieurs mètres le ferment. Depuis 1961, une course de côte automobile y compte pour le championnat d'Europe et de France de la Montagne, sur 5 075 mètres et 43 virages.",
+  "histoire_extraits": [
+   "Le col de la Croix Saint-Robert est un col du Massif central, situé entre Besse-et-Saint-Anastaise et Mont-Dore",
+   "Le col se trouve à une altitude de 1 451 m",
+   "Plus élevé que le col de la Croix-Morand, il est aussi bien moins fréquenté.",
+   "En hiver, le col, impraticable en raison de la neige et des importantes congères qui peuvent atteindre plusieurs mètres en son sommet, est fermé à la circulation.",
+   "Depuis 1961, ce col est utilisé pour le championnat d'Europe et de France de la Montagne avec la course de côte Mont-Dore/Chambon-sur-Lac sur 5 075 m et 43 virages"
+  ],
+  "anecdote": "Le panneau qui marque le col est à 1 446 mètres, à 250 mètres du vrai col, qui se situe à 1 451 mètres.",
+  "anecdote_extraits": [
+   "Le panneau qui marque le col de la Croix Saint-Robert est situé à l’altitude de 1 446 m à proximité d’un parking sur le final du versant Est commun à Chambon-des-Neiges et Chambon-sur-Lac, à 250 m du vrai col qui se situe à l’altitude de 1 451 m."
+  ]
+ },
+ "col-de-la-croix-fry": {
+  "histoire": "Entre Manigod et La Clusaz, à 1 467 mètres, ce col de la chaîne des Aravis a vu passer le Tour six fois, toujours classé en 1re catégorie : Piotr Ugrumov en tête en 1994, Laurent Jalabert en 1997, Giulio Ciccone en 2023.",
+  "histoire_extraits": [
+   "Le col de la Croix Fry est un col de montagne routier à 1 467 m d'altitude, dans la chaîne des Aravis, dans les Alpes.",
+   "Il est situé dans le département de la Haute-Savoie et relie Manigod à La Clusaz.",
+   "Le Tour de France est passé six fois par le col, chaque fois classé en 1re catégorie.",
+   "1994 : Piotr Ugrumov",
+   "1997 : Laurent Jalabert",
+   "2023 : Giulio Ciccone"
+  ],
+  "anecdote": "Au col se dresse une pierre levée vieille de plusieurs milliers d'années, le plus ancien monument humain des Aravis. Selon la légende, les croix gravées sur ses faces seraient dues à la crosse de saint François de Sales, venu la bénir le 11 octobre 1607.",
+  "anecdote_extraits": [
+   "Il s'agit d'une pierre levée vieille de plusieurs milliers d'années. C'est le plus ancien monument créé par l'homme sur tout le massif des Aravis.",
+   "Cependant, selon la légende, les croix auraient été gravées par la crosse de saint François de Sales lorsqu'il l'a bénie lors de son passage le 11 octobre 1607."
+  ]
+ },
+ "col-du-coq": {
+  "histoire": "Dans le massif de la Chartreuse, à 1 434 mètres, il relie Saint-Pierre-de-Chartreuse à Saint-Pancrasse. Le Tour l'a classé en 1re catégorie en 1984 avec Ángel Arroyo en tête, puis en 1987 avec Denis Roux. Une petite station de ski y avait ouvert en 1967 ; abandonnée dès 1995, elle a été démontée en 2012 par des bénévoles de Mountain Wilderness.",
+  "histoire_extraits": [
+   "Le col du Coq est un col du massif de la Chartreuse situé à 1 434 mètres d'altitude qui relie Saint-Pierre-de-Chartreuse au nord-ouest à Saint-Pancrasse au sud-est.",
+   "Le Tour de France a emprunté ce col, classé 1re catégorie, lors de la 17e étape du Tour de France 1984 entre Grenoble et L'Alpe d'Huez, avec un passage en tête de l'Espagnol Ángel Arroyo, puis lors de la 20e étape du Tour de France 1987 entre Villard-de-Lans et L'Alpe d'Huez, avec cette fois un passage en tête du Français Denis Roux.",
+   "Le col du Coq possédait une petite station de ski ouverte en 1967.",
+   "les infrastructures furent laissées à l'abandon à partir de 1995. En 2012, l'association Mountain Wilderness, avec l'aide de bénévoles, démonta les appareils désaffectés."
+  ],
+  "anecdote": "Malgré son nom, rien à voir avec le coq de bruyère : « coq » vient de l'ancien français cuchet, issu du gaulois kukka, qui désigne un sommet de forme arrondie.",
+  "anecdote_extraits": [
+   "Le nom Coq provient du substantif de l'ancien français cuchet, lui-même issu du gaulois kukka, désignant un sommet de forme arrondie. Il n'a donc pas de rapport avec la présence du Tétras lyre ou coq de bruyère."
+  ]
+ },
+ "col-de-la-republique": {
+  "histoire": "C'est le premier col à plus de 1 000 mètres franchi par le Tour : lors de la deuxième étape du premier Tour, en 1903, Hippolyte Aucouturier passe en tête. En 1904, des partisans du régional Alfred Faure attaquent ses adversaires dans la montée. Les organisateurs évitent alors la Loire pendant de nombreuses années : le col ne revient qu'en 1950.",
+  "histoire_extraits": [
+   "Le col de la République est le premier col à plus de 1 000 m franchi par le Tour de France, lors de la deuxième étape du premier Tour de France en 1903",
+   "Hippolyte Aucouturier est le premier au sommet.",
+   "L'année suivante, en 1904, le Tour est à nouveau de passage.",
+   "Mais la montée fut le théâtre d'attaques par des partisans du coureur régional Alfred Faure à l'encontre de ses adversaires.",
+   "Ces faits ont conduit les organisateurs à éviter le département de la Loire pendant de nombreuses années : le franchissement suivant du col n'aura lieu que lors du Tour de France 1950"
+  ],
+  "anecdote": "Selon une hypothèse, son nom ferait référence à une secte religieuse qui tenta de fonder en 1794 un petit État, la « République de Jésus-Christ ». Autre piste : une déformation d'« arrêt public », la halte des diligences de Saint-Étienne à Annonay.",
+  "anecdote_extraits": [
+   "Le terme république porté aussi par un hameau voisin ferait référence à une secte religieuse qui avait tenté de fonder en 1794, un petit État, la République de Jésus-Christ.",
+   "Le col de la République pourrait aussi devoir son nom à la déformation d'« arrêt public ». Il s'agissait en effet du lieu de halte des diligences reliant Saint-Étienne à Annonay."
+  ]
+ },
+ "col-de-perty": {
+  "histoire": "Dans le massif des Baronnies, à 1 302 mètres, il relie Saint-Auban-sur-l'Ouvèze et Orpierre. Le Tour l'a emprunté à cinq reprises, en 3e catégorie : Jean Dotto y est passé en tête en 1958, David Canada en 2006.",
+  "histoire_extraits": [
+   "Le col de Perty à 1 302 mètres d'altitude relie Saint-Auban-sur-l'Ouvèze à l'ouest et Orpierre à l'est.",
+   "Il se situe dans le massif des Baronnies",
+   "Le Tour de France a emprunté à cinq reprises ce col, classé 3e catégorie",
+   "lors de la 19e étape du Tour de France 1958 entre Carpentras et Gap, Jean Dotto est passé en tête",
+   "lors de la 14e étape du Tour de France 2006 entre Montélimar et Gap, David Canada est passé en tête."
+  ],
+  "anecdote": "Le col n'est pas qu'un terrain de vélo : le rallye Monte-Carlo y fait passer des spéciales très régulièrement, plus de 15 fois depuis 1973.",
+  "anecdote_extraits": [
+   "Le col est très régulièrement emprunté par le rallye Monte-Carlo (plus de 15 fois depuis 1973)"
+  ]
+ },
+ "col-de-l-espigoulier": {
+  "histoire": "À 723 mètres, c'est le col routier le plus élevé des Bouches-du-Rhône, dans le massif de la Sainte-Baume, et un col de référence pour tous les cyclistes de la région. Le Tour l'a gravi quatre fois, dont deux fois en 2e catégorie. Côté Gémenos, compte 11 km à 5,2 % ; côté Auriol, 14 km à 3,7 %.",
+  "histoire_extraits": [
+   "Le col de l'Espigoulier est le col routier le plus élevé des Bouches-du-Rhône sur la route départementale 2, situé dans le massif de la Sainte-Baume, à 723 m d'altitude. C'est un col de référence pour tous les cyclistes de la région.",
+   "Le col a été gravi quatre fois par le Tour de France, dont deux fois en 2e catégorie.",
+   "celui de Gémenos long de 11 km, avec 570 m de dénivelé et pente moyenne de 5,2 %",
+   "celui d'Auriol long de 14 km, avec 520 m de dénivelé et pente moyenne de 3,7 %"
+  ],
+  "anecdote": "Une des scènes les plus importantes de Fantômas a été tournée ici : le journaliste Fandor et sa fiancée dévalent la route en voiture, en panique, car Lady Beltham a saboté les freins.",
+  "anecdote_extraits": [
+   "Une des scènes les plus importantes de Fantômas a été tournée au col de l'Espigoulier. Le journaliste Fandor et sa fiancée y dévalent en panique en voiture une route pentue puisque Lady Beltham a saboté les freins."
+  ]
+ },
+ "col-du-portel": {
+  "histoire": "À 601 mètres, à Quillan dans l'Aude, il est une étape de la Route des cols. Le Tour l'a classé cinq fois pour le grand prix de la montagne : en 1952, 1955, 1998, 2008 et 2012, année où Thomas Voeckler passe en tête.",
+  "histoire_extraits": [
+   "Le col du Portel est un col des Pyrénées, situé dans le département de l'Aude, dans la commune de Quillan. Son altitude est de 601 mètres.",
+   "il constitue une étape de la Route des cols.",
+   "Le col du Portel a été classé à cinq reprises par le Tour de France pour le grand prix de la montagne, en 1952 dans la 16e étape entre Perpignan et Toulouse, en 1955 dans la 15e étape entre Narbonne et Ax-les-Thermes avec un passage en tête (3e catégorie) par Jan Nolten, en 1998 dans la 12e étape entre Tarascon-sur-Ariège et Le Cap d'Agde, en 2008 dans la 12e étape entre Lavelanet et Narbonne, et en 2012 durant la 14e étape entre Limoux et Foix, qui voit Thomas Voeckler passer en tête (2e catégorie)."
+  ]
+ },
+ "col-du-calvaire": {
+  "histoire": "Sur la route des Crêtes, entre le col du Bonhomme et le col de la Schlucht, à 1 144 mètres, il relie Le Valtin à Orbey. Pendant la Première Guerre mondiale, la ligne de front allemande partait du calvaire, suivait la pente sud jusqu'à la tête des Faux et Orbey.",
+  "histoire_extraits": [
+   "Le col du Calvaire est un col du massif des Vosges qui relie Le Valtin dans les Vosges à Orbey dans le Haut-Rhin.",
+   "Situé à l'altitude de 1 144 m",
+   "Il se trouve sur la route des Crêtes entre le col du Bonhomme et le col de la Schlucht.",
+   "Pendant la Première Guerre mondiale, la ligne de front allemande s'étendait du calvaire, suivait la pente sud pour atteindre la tête des Faux et Orbey."
+  ]
+ },
+ "col-de-la-croix-de-berthel": {
+  "histoire": "À 1 088 mètres, dans la forêt domaniale du Bougès et le parc national des Cévennes, le col se trouve sur la ligne de partage des eaux entre Atlantique et Méditerranée. Le Tour l'a franchi deux fois : en 1984 avec Fons De Wolf en tête, en 2018 avec Gorka Izagirre.",
+  "histoire_extraits": [
+   "Dans la forêt domaniale du Bougès, le col se trouve à 1 088 m d'altitude sur la ligne de partage des eaux entre océan Atlantique et mer Méditerranée. Il est dans le périmètre du parc national des Cévennes.",
+   "Le col est franchi à deux reprises par le Tour de France",
+   "la 14e étape de l'édition 1984, allant de Rodez au Domaine du Rouret ; le Belge Fons De Wolf passe en tête au sommet",
+   "la 14e étape de l'édition 2018, allant de Saint-Paul-Trois-Châteaux à Mende ; l'Espagnol Gorka Izagirre le franchit en première position."
+  ],
+  "anecdote": "Le col se trouve sur la commune du Pont de Montvert, où a commencé le 24 juillet 1702 la guerre des Camisards.",
+  "anecdote_extraits": [
+   "Le col de la Croix de Berthel est un col routier situé sur la commune de Pont de Montvert - Sud Mont Lozère",
+   "Le col se trouve sur la commune où a débuté le 24 juillet 1702 la guerre des Camisards."
+  ]
+ },
+ "col-de-la-hourcere": {
+  "histoire": "Aussi appelé col d'Issarbe, il culmine à 1 438 mètres, au-dessus de la station d'Issarbe. Il est au programme de la 9e étape du Tour de France 2020 entre Pau et Laruns, et Remco Evenepoel l'a passé en tête au Tour d'Espagne 2023.",
+  "histoire_extraits": [
+   "Le col de la Hourcère, également appelé col d'Issarbe, est un col routier situé dans les Pyrénées en France. À une altitude de 1 438 mètres",
+   "au-dessus de la station de ski d'Issarbe.",
+   "Le col figure au programme de la 9e étape du Tour de France 2020 entre Pau et Laruns dans les Pyrénées-Atlantiques.",
+   "Il est franchi au cours de la 14e étape du Tour d'Espagne 2023 ; le Belge Remco Evenepoel le passe en tête."
+  ]
+ },
+ "col-des-tres-vents": {
+  "histoire": "À 575 mètres, dans les Hauts cantons de l'Hérault, à l'est du massif du Caroux-Espinouse, il a été franchi trois fois par le Tour : en 1953 (Joseph Mirando en tête), en 1972 (Lucien Van Impe) et en 2013 (Blel Kadri).",
+  "histoire_extraits": [
+   "Le col des Très Vents, parfois col des Treize Vents, est situé à 575 mètres d'altitude dans les Hauts cantons de l'Hérault à l'est du massif du Caroux-Espinouse.",
+   "Le col des Très Vents a été franchi à trois reprises par le Tour de France. En 1953, lors de la 13e étape où il est classé en 2e catégorie, c'est le Néo-Français Joseph Mirando qui passe en tête.",
+   "en 1972 lors de la 10e étape (Lucien Van Impe en tête), puis en 2013 lors de la 7e étape, avec un passage en tête du Français Blel Kadri."
+  ],
+  "anecdote": "« Très » vient de l'occitan tres, « trois » : l'endroit subit les trois principaux vents de la région, la tramontane, le marin et le cers. Le « treize » du français est une traduction impropre.",
+  "anecdote_extraits": [
+   "L'origine du nom Très (et improprement traduit en français par « treize ») vient de l'occitan tres signifiant « trois », car cet endroit est soumis aux trois principaux vents de la région : la tramontane, le marin et le cers."
+  ]
+ },
+ "col-des-chevreres": {
+  "histoire": "En 2014, le Tour franchit ce col des Vosges lors de la 10e étape : 3,5 km à 9,5 % de moyenne, officiellement, ce qui lui vaut la 1re catégorie, et Joaquim Rodríguez passe en tête. En 2019, à la 6e étape, Giulio Ciccone y passe en tête puis prend le maillot jaune à la Planche des Belles Filles.",
+  "histoire_extraits": [
+   "Le col des Chevrères est franchi par le Tour de France 2014, à l'occasion de la 10e étape. Grimpé depuis Servance puis Miellin, le col présente officiellement 3,5 kilomètres à 9,5 % de moyenne et lui vaut d'être classé en 1re catégorie. L'Espagnol Joaquim Rodríguez passe en tête.",
+   "Lors de la 6e étape du Tour de France 2019, il est franchi en tête par Giulio Ciccone qui prend le maillot jaune en terminant deuxième à l'arrivée à la Planche des Belles Filles."
+  ]
+ },
+ "col-d-ispeguy": {
+  "histoire": "À 671 ou 672 mètres, sur la frontière franco-espagnole, il relie la vallée du Baztan, en Navarre, à la vallée des Aldudes. Le 3 juin 1794, l'armée des Pyrénées occidentales, commandée par le général Muller, y affronte les forces espagnoles.",
+  "histoire_extraits": [
+   "Le col d'Ispéguy ou port d'Ispegi est un col pyrénéen d'une altitude de 671 ou 672 m. Situé sur la frontière franco-espagnole",
+   "il relie la vallée du Baztan (nom du cours supérieur de la Bidassoa) en Navarre à la vallée des Aldudes (Basse-Navarre).",
+   "Le 3 juin 1794, l'armée des Pyrénées occidentales, commandée par le général de division Jacques Léonard Muller, affronte les forces espagnoles dans ce col."
+  ],
+  "anecdote": "Son nom, Izpegi en basque, est basé sur un radical aizpe signifiant « pied du mont ».",
+  "anecdote_extraits": [
+   "Ce nom est basé sur le radical basque *aizpe « pied du mont »."
+  ]
+ },
+ "col-de-la-sentinelle": {
+  "histoire": "Sur la commune de Jarjayes, accessible depuis Gap par la D 942a, le col a vu passer le Tour à plusieurs reprises, toujours avec une arrivée à Gap. Raphaël Géminiani y est passé en tête en 1950, Rolf Sørensen en 1996, Matteo Trentin en 2019.",
+  "histoire_extraits": [
+   "Le col de la Sentinelle est un col des Alpes françaises situé sur le territoire de la commune de Jarjayes, dans le département des Hautes-Alpes.",
+   "Le col de la Sentinelle est accessible par la D 942a, depuis Jarjayes, au sud, ou Gap, au nord.",
+   "offrant à chaque fois une arrivée à Gap.",
+   "1950 : Raphaël Géminiani",
+   "1996 : Rolf Sørensen",
+   "2019 : Matteo Trentin"
+  ]
+ },
+ "col-de-pisseloup": {
+  "histoire": "Col du massif du Jura, dans l'Ain, à 968 mètres. Depuis Corcelles, compte environ 2 km à 7,2 %, avec un maximum à 9,5 %. Le Tour n'y est passé qu'une seule fois, lors d'une journée marquée par le franchissement de 6 cols.",
+  "histoire_extraits": [
+   "Le col de Pisseloup est un col de montagne routier situé dans le massif du Jura en France. Il se situe à 968 m d'altitude.",
+   "L'ascension par la D 57a depuis Corcelles fait environ 2 km et la déclivité est de 7,2 % avec un maximum à 9,5 %.",
+   "Le Tour de France est passé une seule fois par le col de Pisseloup lors d'une journée marquée par le franchissement de 6 cols."
+  ]
+ },
+ "col-de-macuegne": {
+  "histoire": "À 1 068 mètres, il relie Montbrun-les-Bains à Séderon, dans la Drôme. Le Tour l'a emprunté trois fois (1956, 1970 et 2013), mais seul le passage de 2013 a compté pour le classement du meilleur grimpeur : 2e catégorie, Johnny Hoogerland en tête.",
+  "histoire_extraits": [
+   "Le col de Macuègne est un col des Alpes françaises situé à 1 068 mètres d'altitude. Il relie Montbrun-les-Bains à Séderon, dans le département de la Drôme.",
+   "Le Tour de France a emprunté ce col à trois reprises, lors de la 16e étape du Tour 1956, lors de la 14e étape du Tour 1970 et lors de la 16e étape du Tour 2013, mais seul ce dernier passage a compté pour le classement du meilleur grimpeur. Il est alors classé en 2e catégorie ; c'est le Néerlandais Johnny Hoogerland qui le franchit en tête."
+  ]
+ },
+ "col-du-beal": {
+  "histoire": "Perché à 1 387 mètres dans les monts du Forez, au cœur des hautes Chaumes, le col a accueilli en 2014 une arrivée au sommet du Critérium du Dauphiné : Christopher Froome l'a emporté devant Alberto Contador, qu'il n'a pas réussi à lâcher. Le Tour de France 2020 l'a franchi lors de la 14e étape, Stefan Küng en tête. En 2025, c'est Élise Chabbey qui est passée la première au Tour de France Femmes.",
+  "histoire_extraits": [
+   "Le col du Béal est un col des monts du Forez (Massif central) qui se situe à 1 387 mètres d'altitude.",
+   "Le col est situé au cœur des hautes Chaumes",
+   "Le col de Béal a été le théâtre d'une arrivée au sommet lors du Critérium du Dauphiné 2014",
+   "Christopher Froome l'a emporté devant Alberto Contador, qu'il n'a pas réussi à lâcher.",
+   "Son ascension par Le Brugeron classée en 2e catégorie est effectuée lors de la 14e étape du Tour de France 2020 mais encore loin du terme de l'étape. Il est franchi en tête par Stefan Küng.",
+   "En 2025, il est au programme de la 6e étape du Tour de France Femmes, entre Clermont-Ferrand et Ambert. Il est alors classé en 1re catégorie. Membre du groupe d'échappées et porteuse du maillot de meilleure grimpeuse, Élise Chabbey est la première à le franchir."
+  ],
+  "anecdote": "Son nom viendrait de la fête celtique de beltaine. Et 750 mètres avant le sommet, une stèle rend hommage à deux résistantes parachutées dans la nuit du 12 au 13 août 1944 et aux frères Benoît et François Guilhot, qui les ont hébergées.",
+  "anecdote_extraits": [
+   "Le nom viendrait de la fête celtique de beltaine.",
+   "750 mètres avant d'arriver au col du Béal, rendant hommage à deux résistantes parachutées",
+   "dans la nuit du 12 au 13 août 1944, ainsi qu'aux deux frères, Benoît et François Guilhot, résistants, les ayant hébergées chez eux"
+  ]
+ },
+ "col-de-l-illon": {
+  "histoire": "Le Tour est passé quatre fois à l'Œillon, en 1956, 1985, 1986 et 1995. Le souvenir le plus fort date de 1956 : Roger Walkowiak, leader, y chute puis crève, et Gilbert Scodeller lui passe une de ses roues. Il rattrape ensuite Gilbert Bauvin dans la descente et remporte ce Tour trois jours plus tard à Paris.",
+  "histoire_extraits": [
+   "Le Tour de France est passé quatre fois au col de l'Œillon, en 1956, 1985, 1986 et en 1995.",
+   "Alors leader au classement général, il est pris dans une chute collective",
+   "À peine reparti, il crève l'un de ses boyaux ; Gilbert Scodeller, à proximité, lui passe une de ses roues.",
+   "Meilleur descendeur que Bauvin, il finit par le rejoindre",
+   "Il remporte ce Tour 1956 trois jours après au parc des Princes à Paris."
+  ],
+  "anecdote": "Dans cette étape, la « poussette » donnée à Walkowiak par son coéquipier Deledda lui vaut trente secondes de pénalité, qui s'ajoutent à une minute et trente secondes de retard.",
+  "anecdote_extraits": [
+   "Walkowiak accuse rapidement un retard d'une minute et trente secondes auxquelles s'ajoutent trente secondes de pénalité à cause d'une « poussette » effectuée par Deledda."
+  ]
+ },
+ "col-de-la-bonette": {
+  "histoire": "Chemin muletier élargi dès 1832, la route actuelle n'a été achevée qu'en 1964. À 2 712 mètres, le col est le plus élevé de Provence, et le Tour de France y a établi son record d'altitude. Sur les deux versants, des ruines militaires de la ligne Maginot des Alpes témoignent des tensions passées entre la France et l'Italie.",
+  "histoire_extraits": [
+   "Jadis, cette voie stratégique n'était qu'un chemin muletier ; il est élargi dès 1832, mais la route actuelle ne fut achevée qu'en 1964.",
+   "Le col de la Bonette s'élève à 2 712 m, ce qui en fait le col le plus élevé de Provence.",
+   "Il s'agit du record d'altitude pour le Tour de France",
+   "Sur les deux versants subsistent les ruines de différents ensembles militaires appartenant à la ligne Maginot des Alpes, qui témoignent des tensions passées entre la France et l'Italie."
+  ],
+  "anecdote": "Le 22 juillet 2008, John-Lee Augustyn passe en tête au sommet, puis chute dans la descente. Faute d'avoir pu récupérer son vélo, il doit attendre la voiture de son directeur sportif, et laisse la victoire d'étape à Cyril Dessel.",
+  "anecdote_extraits": [
+   "Le 22 juillet 2008, le Tour de France passe pour la quatrième fois de son histoire au col de la cime de la Bonette, lors de la 16e étape entre Cuneo et Jausiers.",
+   "C'est le Sud-Africain John-Lee Augustyn qui est passé en tête au sommet, avant de connaître une impressionnante chute dans la descente et de laisser la victoire à Cyril Dessel.",
+   "Il a en effet dû attendre la voiture de son directeur sportif, n'ayant pas pu récupérer son vélo."
+  ]
+ },
+ "port-de-pailheres": {
+  "histoire": "Ce col pyrénéen d'Ariège, à 2 001 mètres, est classé hors catégorie et connu pour son passage décisif : il est très pentu, avec des pourcentages très élevés. Le Tour l'a franchi cinq fois, en 2003, 2005, 2007, 2010 et 2013, année du centième Tour où il était le plus haut sommet de l'édition.",
+  "histoire_extraits": [
+   "Le port de Pailhères ou col de Pailhères est un col routier des Pyrénées françaises (Ariège), situé à 2 001 mètres d'altitude",
+   "Ce col classé hors catégorie est connu pour son passage décisif dans le Tour de France, c'est en effet un col très pentu avec des passages où le pourcentage est très élevé.",
+   "Cinq ascensions du port de Pailhères ont été réalisées pendant le Tour de France : Tour 2003 (13e étape, Juan Miguel Mercado), 2005 (14e étape, Georg Totschnig), 2007 (14e étape, Rubén Pérez), 2010 (14e étape, Christophe Riblon) et 2013 (8e étape, Nairo Quintana).",
+   "Le col est de nouveau emprunté à l'occasion du centième Tour de France en 2013 : c'est d'ailleurs le plus haut sommet de l'édition."
+  ],
+  "anecdote": "Jan Ullrich a monté le port en 44 minutes et 16 secondes en 2005 depuis Usson-les-Bains. Depuis le village de Rouze, la montée la plus rapide est celle du Colombien Mauricio Soler en 2007 : 39 minutes et 42 secondes.",
+  "anecdote_extraits": [
+   "Le record de l'ascension est détenu par Jan Ullrich sur le Tour de France 2005 en 44 minutes et 16 secondes depuis Usson-les-Bains.",
+   "Depuis le village de Rouze, c'est le Colombien Mauricio Soler qui a réalisé l'ascension la plus rapide en 39 minutes et 42 secondes en 2007."
+  ]
+ },
+ "port-de-bales": {
+  "histoire": "Longtemps piste forestière côté Barousse et piste pastorale côté Luchonnais, la route n'a été goudronnée qu'en 2006, pour permettre le passage du Tour de France 2007. Kim Kirchen y est passé en tête. En 2010, Andy Schleck y a perdu le maillot jaune au profit d'Alberto Contador, après un saut de chaîne.",
+  "histoire_extraits": [
+   "La route qui passe par le col est longtemps restée une piste forestière versant vallée de la Barousse (Hautes-Pyrénées) et une piste pastorale versant Luchonnais (Haute-Garonne), jusqu'en 2006 où elle fut goudronnée pour permettre le passage du Tour de France 2007.",
+   "c'est le Luxembourgeois Kim Kirchen qui est passé en tête au sommet.",
+   "Ils y sont passés pour la deuxième fois lors de la 15e étape du Tour de France 2010",
+   "Andy Schleck y est victime d'un saut de chaîne lors d'une attaque, et il perd le maillot jaune au profit d'Alberto Contador."
+  ],
+  "anecdote": "Son nom reste un mystère : il n'apparaît pas sur les cartes de l'IGN de 1950. Il pourrait venir du gascon balç, qui signifie « abrupt » ou « escarpé ».",
+  "anecdote_extraits": [
+   "Ce nom n'apparaît par exemple pas sur les cartes de l'IGN de 1950.",
+   "Ce nom pourrait cependant venir du gascon balç, qui signifie « abrupt », « escarpé »."
+  ]
+ },
+ "col-de-port": {
+  "histoire": "C'est le premier grand col pyrénéen inscrit au programme du Tour de France : la neuvième étape Perpignan-Luchon, gagnée par Octave Lapize le 19 juillet 1910. Il revient ensuite régulièrement, puis figure à la 16e étape du Tour 2021 entre Le Pas de la Case et Saint-Gaudens, après avoir été démodé par le mur de Péguère.",
+  "histoire_extraits": [
+   "C'est le premier grand col pyrénéen inscrit au programme d'un Tour de France à l'occasion de la neuvième étape Perpignan-Luchon lancée dès 3 h 30 et gagnée par Octave Lapize le 19 juillet 1910.",
+   "Il est ensuite régulièrement au programme mais l'itinéraire par le proche mur de Péguère depuis le Tour 2012 l'a démodé.",
+   "le col est au programme de la 16e étape du Tour de France 2021 entre Le Pas de la Case et Saint-Gaudens."
+  ],
+  "anecdote": "Son nom serait un pléonasme : en gascon, « port » signifie déjà « col ». Il marque aussi la limite entre le domaine gascon, à l'ouest, et le languedocien, à l'est.",
+  "anecdote_extraits": [
+   "Il s'agirait d'un toponyme pléonastique, port signifiant « col » en gascon.",
+   "Le col de Port marque, dans les Pyrénées, la limite entre le domaine gascon",
+   "et le languedocien (à l'est du col de Port"
+  ]
+ },
+ "col-du-chioula": {
+  "histoire": "À 1 432 mètres, le col relie la haute vallée de l'Ariège au plateau de Sault. Le Tour l'a emprunté à quatre reprises, en 1955, 1965, 1997 et 2001, avant d'être supplanté par le port de Pailhères. Luciano Pezzi, Rik Van Looy, Richard Virenque et Paolo Bettini y sont passés en tête.",
+  "histoire_extraits": [
+   "Le col du Chioula est un col ariégeois qui se situe à 1 432 mètres d'altitude. Il effectue la liaison entre la haute vallée de l'Ariège et le plateau de Sault.",
+   "Il a été emprunté par le Tour de France à quatre reprises (1955, 1965, 1997 et 2001) avant d'être supplanté par le Port de Pailhères.",
+   "1955 : Luciano Pezzi",
+   "1965 : Rik Van Looy",
+   "1997 : Richard Virenque",
+   "2001 : Paolo Bettini"
+  ],
+  "anecdote": "Pour rejoindre le téléski, à environ trois kilomètres du parking du col, les touristes skis aux pieds étaient tractés par un ancien char d'artillerie à chenilles, reconverti pour l'occasion.",
+  "anecdote_extraits": [
+   "En raison de l'éloignement du téléski du parking situé au col, un ancien char d'artillerie muni de chenilles est reconverti en véhicule pour tracter les touristes skis aux pieds entre ces deux lieux distants d'environ trois kilomètres."
+  ]
+ },
+ "col-de-la-croix-montmain": {
+  "histoire": "Ce col forestier du Rhône, en Beaujolais, culmine à 736 mètres. Le Tour de France 2019 l'a classé en 2e catégorie lors de la 8e étape, et Thomas De Gendt l'a passé en tête. Il est revenu en 2023, lors de la 12e étape, avec Mathieu van der Poel en première position.",
+  "histoire_extraits": [
+   "Le col de la Croix Montmain est un col routier du Massif central, situé dans le département du Rhône. Son altitude est de 736 mètres.",
+   "le col se situe dans un environnement forestier sur la route départementale 44, en Beaujolais.",
+   "Le col est emprunté par la 8e étape du Tour de France 2019. Classé en 2e catégorie au Grand prix de la montagne, c'est le Belge Thomas De Gendt qui le passe en tête.",
+   "Il est de nouveau sur le parcours de la 12e étape du Tour de France 2023 en 2e catégorie ; le Néerlandais Mathieu van der Poel passe en première position."
+  ],
+  "anecdote": "Par un versant est, la route traverse Vaux-en-Beaujolais, village connu pour ses fresques humoristiques inspirées du roman Clochemerle.",
+  "anecdote_extraits": [
+   "Cette route passe par Vaux-en-Beaujolais, village connu pour ses fresques humoristiques inspirées du roman Clochemerle."
+  ]
+ },
+ "col-de-porte": {
+  "histoire": "À 1 324 mètres, à moins de 20 kilomètres de Grenoble, le col est régulièrement emprunté par le Critérium du Dauphiné libéré. Le Tour de France l'a franchi 19 fois, dont 15 depuis 1947. En 2020, la 2e étape du Dauphiné y a fini : c'était la première fois qu'il servait d'arrivée à une course professionnelle, et Primož Roglič l'a emporté.",
+  "histoire_extraits": [
+   "Le col de Porte est un col de montagne à 1 324 m d'altitude dans le département français de l'Isère.",
+   "Situé à moins de 20 kilomètres de Grenoble, le col de Porte est régulièrement emprunté par les coureurs cyclistes du Critérium du Dauphiné libéré.",
+   "Il a été franchi au total à 19 reprises par le Tour de France, dont 15 depuis 1947.",
+   "est au final de la 2e étape du critérium du Dauphiné 2020. C'est la première fois qu'il sert d'arrivée à une course professionnelle. Primož Roglič l'emporte."
+  ],
+  "anecdote": "En 1977, sur le Critérium du Dauphiné, Bernard Hinault chute dans la descente alors qu'il est seul en tête avec 1 min 40 s d'avance, puis crève dans la terrible côte de la Bastille. Il gagne quand même l'étape.",
+  "anecdote_extraits": [
+   "Lors de la sixième étape du Critérium 1977, Bernard Hinault fit une chute dans la descente du col de Porte menant vers Grenoble alors qu'il était seul en tête avec 1 min 40 s d'avance sur ses concurrents.",
+   "Malgré sa chute, sans gravité, et une crevaison dans la terrible côte de la Bastille, il gagne cette étape"
+  ]
+ },
+ "col-de-la-croix-des-moinats": {
+  "histoire": "« Moinats » désigne les novices des monastères : le col voyait passer les moines de Remiremont et de Munster. Le 12 juillet 2014, la 8e étape du Tour y passe, et Blel Kadri le franchit en tête avant de gagner à Gérardmer. En 2023, lors de la 20e étape, c'est Giulio Ciccone qui passe le premier.",
+  "histoire_extraits": [
+   "« Moinats » désigne les novices des monastères. Le col était un lieu de passage des moines provenant des monastères de Remiremont et Munster.",
+   "Le 12 juillet 2014, la 8e étape du Tour de France 2014 entre Tomblaine et Gérardmer-La Mauselaine",
+   "Le Français Blel Kadri franchit le col de la Croix des Moinats et le col de Grosse Pierre en tête, puis gagne l'étape à Gérardmer.",
+   "Le col est de nouveau franchi lors de la 20e étape du Tour de France 2023 en 2e catégorie. L'Italien Giulio Ciccone passe en tête."
+  ],
+  "anecdote": "Ce jour-là, les coureurs n'avaient pas le temps de souffler : à La Bresse, avant le col de Grosse Pierre, les attendait une côte à 16 % appelée la côte de La Roche.",
+  "anecdote_extraits": [
+   "Arrivés à La Bresse, les coureurs se dirigent alors vers le col de Grosse Pierre en passant par une côte à 16 % appelée la côte de La Roche."
+  ]
+ },
+ "col-du-granier": {
+  "histoire": "Avec ses 1 133 mètres, le col est le point haut le plus septentrional de la longue dépression « des trois cols » de la Chartreuse, mais aussi le plus large. Le Tour de France l'a franchi 17 fois. En 2025, le Tour de France Femmes le gravit pour la première fois : Maëva Squiban passe en tête et remporte l'étape à Chambéry.",
+  "histoire_extraits": [
+   "Avec ses 1 133 mètres d'altitude, il est le point haut le plus septentrional de la longue dépression « des trois cols », mais aussi le plus large, ouvert dans le massif de la Chartreuse.",
+   "Le col du Granier a été franchi au total à 17 reprises par le Tour de France.",
+   "Le col du Granier est gravi pour la première fois du Tour de France Femmes depuis la vallée des Entremonts au cours de la 7e étape du Tour de France Femmes 2025, entre Bourg-en-Bresse et Chambéry.",
+   "il est franchi en premier par la Française Maëva Squiban, qui remporte l'étape dans la préfecture savoyarde."
+  ],
+  "anecdote": "La route de Chapareillan est de loin la plus difficile : 9,5 km avec un passage à 17,9 % et une moyenne de 8,1 %.",
+  "anecdote_extraits": [
+   "la route secondaire atteignant ce dernier étant de loin la plus difficile : 9,5 km avec un passage à 17,9 % et une moyenne de 8,1 %."
+  ]
+ },
+ "col-d-agnes": {
+  "histoire": "Le col d'Agnes, à 1 570 mètres, est fermé en hiver, généralement de décembre à mai. Le Tour l'a franchi à sept reprises. En 2017, des intempéries ont emporté la route par endroits le 2 juin ; plus de 300 000 euros de travaux ont été réalisés à temps pour l'étape ariégeoise du 14 juillet.",
+  "histoire_extraits": [
+   "Le col d'Agnes est un col situé à 1 570 mètres d'altitude dans les Pyrénées en France dans le département de l'Ariège.",
+   "En hiver, il est fermé, généralement de décembre à mai.",
+   "Le peloton du Tour de France a franchi ce col à sept reprises.",
+   "Le 2 juin 2017, de violentes intempéries ont provoqué plusieurs glissements de terrain et coulées de boue, emportant par endroits la route départementale 8F. Les travaux d'un montant supérieur à 300 000 euros ont été réalisés à temps pour permettre le passage de l'étape 100 % ariégeoise du Tour de France le 14 juillet."
+  ],
+  "anecdote": "Quelques jours après le passage du Tour 2017, 10 bouquetins ibériques ont été lâchés sur un flanc du col, dans le cadre d'une opération de réintroduction.",
+  "anecdote_extraits": [
+   "Quelques jours après le passage du Tour 2017 et trois ans après les premières réintroductions dans le nord des Pyrénées, une opération de réintroduction de 10 bouquetins ibériques (Capra pyrenaica victoriae) a eu lieu sur un flanc du col, conduite par le parc naturel régional des Pyrénées ariégeoises."
+  ]
+ },
+ "col-de-la-biche": {
+  "histoire": "Au sud du massif du Jura, dans l'Ain, le Golet de la Biche culmine à 1 310 mètres. Le Tour de France 2017 l'a emprunté lors de l'étape Nantua - Chambéry, en hors catégorie, et Primož Roglič est passé en tête. En 2020, lors de la 15e étape, c'est Pierre Rolland qui l'a franchi le premier.",
+  "histoire_extraits": [
+   "Le Golet de la Biche, ou col de la Biche, se situe au sud du massif du Jura dans le département de l'Ain, dans le chaînon du Grand Colombier, à 1 310 mètres d'altitude.",
+   "Le Tour de France 2017 l'a emprunté lors de l'étape Nantua - Chambéry, en hors catégorie ; c'est le coureur slovène Primož Roglič qui est passé en tête au sommet.",
+   "Il a également été au programme de la 15e étape du Tour de France 2020, classé en 1re catégorie ; le Français Pierre Rolland l'a franchi en tête."
+  ],
+  "anecdote": "Moins connu que le Grand Colombier, il garde une pente rude : 7,7 % de moyenne, et même une descente entre les douzième et treizième kilomètres.",
+  "anecdote_extraits": [
+   "Situé au nord du col du Grand Colombier, le Golet de la Biche est moins connu que son homologue, mais conserve une pente rude : 7,7 % de moyenne",
+   "il y a même une descente entre les douzième et treizième kilomètres."
+  ]
+ },
+ "col-d-eze": {
+  "histoire": "À 507 mètres, à moins de 5 kilomètres de la côte, entre Nice et Monaco, le col offre un panorama sur la Côte d'Azur. Le Tour de France l'a franchi dès 1919, avec Honoré Barthélémy en tête, puis en 1935, 1953, 2009, 2020 et 2024.",
+  "histoire_extraits": [
+   "Le col d'Èze est situé entre Nice et Monaco, à Èze, dans le département des Alpes-Maritimes, à 507 m. Situé à moins de 5 km de la côte, il offre un remarquable panorama sur la Côte d'Azur",
+   "9e étape du Tour de France 1919 entre Marseille et Nice, le Français Honoré Barthélémy, passe en tête",
+   "11e étape du Tour de France 1935 entre Nice et Cannes",
+   "16e étape du Tour de France 1953 entre Marseille et Monaco",
+   "2e étape du Tour de France 2009 entre Monaco et Brignoles",
+   "2e étape du Tour de France 2020 entre Nice et Nice",
+   "21e étape du Tour de France 2024 entre Monaco et Nice"
+  ],
+  "anecdote": "En 2020, une étape du Tour reliait Nice à Nice. Et au Tour de France Femmes 2026, la 9e étape gravit le col quatre fois.",
+  "anecdote_extraits": [
+   "2e étape du Tour de France 2020 entre Nice et Nice",
+   "Il est également gravi quatre fois au cours de la 9e étape du Tour de France Femmes 2026."
+  ]
+ },
+ "col-du-hundsruck": {
+  "histoire": "À 746 mètres, le col sépare les vallées de la Thur et de la Doller par la Route Joffre, ouverte pendant la Première Guerre mondiale. Le Tour l'a franchi en 1952, avec Raphaël Geminiani en tête, puis en 1972, en 1997 avec Richard Virenque, et en 2019 lors de l'étape vers la Planche des Belles Filles.",
+  "histoire_extraits": [
+   "Le col du Hundsruck, à 746 m d'altitude, est un col du massif des Vosges situé dans le Haut-Rhin, en région Grand Est.",
+   "Le col sépare la vallée de la Thur de la vallée de la Doller via la Route Joffre",
+   "La route, ouverte lors de la Première Guerre mondiale, a une longueur de 15 kilomètres.",
+   "Le col a été franchi par le Tour de France en 1952 avec un passage en tête de Raphaël Geminiani, en 1972 par Joachim Agostinho, en 1997 lors de la 18e étape par Richard Virenque et en Tour de France 2019 lors de la 6e étape arrivant à la Planche des Belles Filles par Natnael Berhane."
+  ],
+  "anecdote": "Un petit sentier mène au Monument national des troupes de choc. Sa plaque rappelle que, sur cette « haute porte d'Alsace » forcée le 28.11.1944, cent soixante chasseurs avaient déjà sacrifié leur vie.",
+  "anecdote_extraits": [
+   "Au col du Hundsruck, accessible par un petit sentier, se trouve le Monument national des troupes de choc",
+   "sur cette haute porte d'Alsace forcée le 28.11.1944, cent soixante chasseurs avaient déjà sacrifié leur vie."
+  ]
+ },
+ "col-d-allos": {
+  "histoire": "À 2 240 mètres, le col relie la vallée de l'Ubaye à celle du Verdon, à proximité de la source du Verdon. Sa route a été ouverte à la circulation en 1891. Le Tour l'a franchi 34 fois, dont 9 depuis 1947, et l'a classé en 1re catégorie lors de ses 6 derniers passages.",
+  "histoire_extraits": [
+   "Reliant la vallée de l'Ubaye, au nord, à celle du Verdon, au sud, le col d'Allos se situe à 2 240 mètres d'altitude",
+   "à proximité de la source du Verdon.",
+   "La route du col est ouverte à la circulation en 1891.",
+   "Le col d'Allos a été franchi au total à 34 reprises par le Tour de France, dont 9 depuis 1947. Il a été classé en 1re catégorie lors de ses 6 derniers passages."
+  ]
+ },
+ "col-de-la-croix-de-la-serra": {
+  "histoire": "Dans le Jura, entre Saint-Germain-de-Joux et Saint-Claude, le col s'élève à 1 048 mètres. Le Tour de France l'a emprunté trois fois : en 1996 (Léon van Bon en tête), en 2010 (Jérôme Pineau, alors porteur du maillot à pois) et en 2025 (Louis Barré). Au Tour de France Femmes 2024, Puck Pieterse l'a franchi en tête.",
+  "histoire_extraits": [
+   "Le col de la Croix de la Serra est un col de montagne routier à 1 048 mètres d'altitude dans le massif du Jura.",
+   "relie Saint-Germain-de-Joux à Saint-Claude.",
+   "Ce col a été emprunté trois fois lors d'un Tour de France : lors de la 6e étape du Tour de France 1996 avec le passage en tête du Néerlandais Léon van Bon, lors de la 7e étape du Tour de France 2010 avec le français Jérôme Pineau, alors porteur du maillot à pois, et lors de la 20e étape du Tour de France 2025 avec le Français Louis Barré.",
+   "Sur le Tour de France Femmes, il est au programme en 2024 lors de la 7e étape et classé en 1re catégorie. La Néerlandaise Puck Pieterse le franchit en tête."
+  ],
+  "anecdote": "Son nom viendrait de la Serra, ou Cerra, personnage des légendes jurassiennes : un être mi-femme mi-cerf qui vivrait dans une caverne au sommet de la montagne. Une légende, donc, sans source établie.",
+  "anecdote_extraits": [
+   "Il tient son nom d'un personnage récurrent des légendes jurassiennes : la Serra ou Cerra, être mi-femme mi-cerf supposé vivre dans une caverne au sommet de la montagne",
+   "[réf. nécessaire]"
+  ]
+ },
+ "col-de-la-croix": {
+  "histoire": "Ce col suisse du canton du Jura, à 789 mètres, relie Saint-Ursanne à Courgenay et compte parmi les plus raides du canton. Avec le col des Rangiers, il a été le seul moyen de relier l'Ajoie au Clos du Doubs jusqu'à la construction de l'autoroute Transjurane A16. Le Tour de France l'a franchi pour la première fois le 8 juillet 2012 : Thibaut Pinot est passé en tête, avant de remporter l'étape.",
+  "histoire_extraits": [
+   "Le col de la Croix est un col de Suisse situé dans le canton du Jura.",
+   "Situé à 789 mètres d'altitude, il permet de relier Saint-Ursanne à Courgenay.",
+   "c'est l'un des cols les plus raides du canton.",
+   "Le col de la Croix et le col des Rangiers étaient le seul moyen de relier l'Ajoie au Clos du Doubs jusqu'à la construction de l'autoroute Transjurane A16.",
+   "Il a été franchi pour la première fois par les coureurs du Tour de France lors de la 8e étape de l'édition 2012, le 8 juillet.",
+   "C'est le Français Thibaut Pinot qui est passé en tête, avant de remporter l'étape."
+  ]
+ },
+ "col-de-corobin": {
+  "histoire": "Entre les vallées de l'Asse et de la Bléone, dans les Alpes-de-Haute-Provence, le col de Corobin culmine à 1 150 mètres. Le Tour de France l'a franchi deux fois, classé en 2e catégorie : en 1969 avec Gabriel Mascaro en tête, puis en 2005 avec David Moncoutié, à chaque fois sur une étape Briançon - Digne-les-Bains.",
+  "histoire_extraits": [
+   "Le col de Corobin est un col des Alpes françaises situé à 1 150 mètres d'altitude dans les Alpes-de-Haute-Provence. C'est un passage entre les vallées de l'Asse et de la Bléone",
+   "Le Tour de France a franchi deux fois ce col classé en 2e catégorie",
+   "en 1969, l'Espagnol Gabriel Mascaro y est passé le premier dans la 11e étape Briançon - Digne-les-Bains ;",
+   "en 2005, le Français David Moncoutié est passé en tête dans la 12e étape Briançon - Digne-les-Bains."
+  ],
+  "anecdote": "La route qui l'emprunte monte plus haut que le col lui-même : elle culmine à 1 211 mètres, au nord-est, alors que le col est à 1 150 mètres.",
+  "anecdote_extraits": [
+   "La route qui l'emprunte culmine à 1 211 mètres d'altitude au nord-est du col.",
+   "situé à 1 150 mètres d'altitude dans les Alpes-de-Haute-Provence"
+  ]
+ },
+ "col-de-toutee": {
+  "histoire": "Dans le parc naturel régional du Livradois-Forez, à l'ouest d'Ambert, ce col de 996 mètres est emprunté par l'ancienne route nationale 496. Le Tour de France l'a gravi pour la première fois en 1959, lors de la 16e étape entre Clermont-Ferrand et Saint-Étienne. En 2023, le Critérium du Dauphiné l'a classé en 3e catégorie : Donavan Grondin est passé en tête.",
+  "histoire_extraits": [
+   "Le col de Toutée est un col routier à 996 m d'altitude dans le Puy-de-Dôme, en France.",
+   "Le col se trouve dans le parc naturel régional du Livradois-Forez, en limite des communes de Saint-Amant-Roche-Savine et de Cunlhat, à l'ouest d'Ambert. Il est emprunté par l'ancienne route nationale 496.",
+   "le col est gravi par le Tour de France 1959 pour la première fois lors de la 16e étape entre Clermont-Ferrand et Saint-Étienne.",
+   "classée en 3e catégorie, est effectuée lors de la 2e étape du critérium du Dauphiné 2023. Donavan Grondin le passe en tête."
+  ]
+ },
+ "col-de-cere": {
+  "histoire": "Situé à 1 294 mètres dans les monts du Cantal, à l'ouest de Super Lioran, le col de Cère a été franchi pour la première fois par le Tour de France le 10 juillet 2011, lors de la 9e étape. Classé en 3e catégorie, il a vu Johnny Hoogerland passer en tête.",
+  "histoire_extraits": [
+   "Le col de Cère est un col routier français situé à 1 294 mètres d'altitude dans les monts du Cantal, dans le département du même nom, en Auvergne-Rhône-Alpes. Il se trouve à l'ouest de la station de Super Lioran.",
+   "Il a été franchi pour la première fois par le Tour de France le 10 juillet 2011 lors de la 9e étape du Tour 2011. Il est alors classé en 3e catégorie et est franchi en tête par le Néerlandais Johnny Hoogerland."
+  ],
+  "anecdote": "Techniquement, ce n'est pas un col : par définition, un col est le point le plus bas entre deux sommets de la même crête. Celui-ci est le point le plus haut de la D67 qui évite les tunnels du Lioran.",
+  "anecdote_extraits": [
+   "Il ne s'agit pas d'un col au sens géographique qui, par définition, est le point le plus bas entre deux sommets de la même crête.",
+   "il constitue le point le plus haut, sur le flanc du puy de Massebœuf, de la D67 menant à la station du Lioran et évitant les tunnels du Lioran."
+  ]
+ },
+ "col-de-la-rochette": {
+  "histoire": "Le col de la Rochette, dans le massif du Jura, s'élève à 1 110 mètres et relie Hauteville-Lompnes à Ruffieu. Depuis Ruffieu, l'ascension fait environ 6 km à 6,2 % de moyenne, avec un maximum à 7,4 %. Le Tour de France n'y est passé qu'une seule fois.",
+  "histoire_extraits": [
+   "Le col de la Rochette est un col de montagne situé en France dans le massif du Jura. Il s'élève à 1 110 mètres d'altitude.",
+   "dans le département de l'Ain en France. Il relie par la route Hauteville-Lompnes et Ruffieu",
+   "fait environ 6 km et la déclivité est de 6,2 % avec un maximum à 7,4 %.",
+   "Le Tour de France est passé une seule fois par le col de la Rochette."
+  ]
+ },
+ "col-luitel": {
+  "histoire": "Dans la chaîne de Belledonne, près de Séchilienne, en Isère, le col Luitel s'élève à 1 265 mètres. Le Tour de France l'a emprunté à sept reprises, en 1956, 1958, 1960, 1962, 1976, 1978 et 1981, classé en 1re ou 2e catégorie.",
+  "histoire_extraits": [
+   "Le col Luitel est un col de la chaîne de Belledonne, situé à proximité de Séchilienne dans le département de l'Isère et la région Auvergne-Rhône-Alpes. Il s'élève à 1 265 mètres d'altitude.",
+   "Le Tour de France a emprunté à sept reprises le col Luitel, en 1956, 1958, 1960, 1962, 1976, 1978, 1981. Il est classé en 1re ou 2e catégorie."
+  ]
+ },
+ "col-de-portet": {
+  "histoire": "Une arrivée au sommet y était prévue au Tour de France 1982, présentée comme la plus haute de l'histoire du Tour, mais un désaccord avec la commune de Vielle-Aure l'a fait annuler en mai 1982. Il a fallu attendre 36 ans : en 2018, Nairo Quintana s'impose au sommet, bitumé pour l'occasion, puis Tadej Pogačar le 14 juillet 2021.",
+  "histoire_extraits": [
+   "Cette arrivée au col de Portet est finalement planifiée et officiellement annoncée en octobre 1981 lors de la présentation du parcours du Tour de France 1982, étant alors présentée comme particulièrement difficile et la plus haute de l'histoire du Tour.",
+   "Mais à la suite d'un désaccord avec la municipalité de Vielle-Aure",
+   "l'arrivée prévue est annulée à la fin du mois de mai 1982",
+   "Ce n'est que 36 ans plus tard que l'ascension du col est pour la première fois concrètement effectuée par les coureurs du Tour.",
+   "Elle est présentée comme la nouveauté majeure du Tour de France 2018 en étant l'arrivée de la 17e étape.",
+   "À cette occasion, les derniers kilomètres de l'ascension sont préalablement bitumés.",
+   "C'est le Colombien Nairo Quintana qui s'impose au sommet de ce col classé hors catégorie.",
+   "Le col de Portet accueille ensuite le 14 juillet 2021 l'arrivée de la 17e étape du Tour de France 2021, remportée par le maillot jaune Tadej Pogačar."
+  ],
+  "anecdote": "Col de Portet ou col du Portet ? Son nom serait un pléonasme : un « col du col », sans autre signification.",
+  "anecdote_extraits": [
+   "Le col de Portet — ou col du Portet, d'après l'usage et la signalisation routière — est un col de montagne français",
+   "Le nom de ce col serait en fait un toponyme pléonastique de type « col du col », sans autre signification particulière."
+  ]
+ },
+ "col-de-grimone": {
+  "histoire": "À 1 319 mètres, le col de Grimone relie Châtillon-en-Diois à Lus-la-Croix-Haute, dans le massif du Diois, sur la route des Alpes à la Méditerranée. Le Tour de France 2002 l'a emprunté, en 2e catégorie, lors de la 15e étape, avec le Belge Axel Merckx en tête au sommet.",
+  "histoire_extraits": [
+   "Le col de Grimone à 1 319 mètres d'altitude relie Châtillon-en-Diois à l'ouest et Lus-la-Croix-Haute au sud-est (N75, route des Alpes à la Méditerranée).",
+   "Il se situe dans le massif du Diois, au sud de la montagne de Jocou, dans le département de la Drôme.",
+   "Le Tour de France a emprunté ce col, classé 2e catégorie, lors de la 15e étape du Tour de France 2002 entre Vaison-la-Romaine et les Deux Alpes.",
+   "C'est le Belge Axel Merckx qui est passé en tête au sommet."
   ]
  }
 }

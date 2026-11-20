@@ -784,7 +784,7 @@
    "auteur": "Mathieu BROSSAIS",
    "licence": "CC BY 4.0"
   },
-  "notoriete": 75,
+  "notoriete": 74,
   "difficulte": 1
  },
  {
@@ -1073,7 +1073,7 @@
    "auteur": "Another one of my pictures:\n\n\n\nThis photograph was taken by Medium69 (William Crochot) and released under the license stated below. You are free to use it for any purpose as long as you credit the author (William Crochot), the Source (Wikimedia Commons) and the license (CC-BY-SA 4.0) in close relation to the image.\n\n\n\n\n\nPlease do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source RAW. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 76,
+  "notoriete": 77,
   "difficulte": 1
  },
  {
@@ -1607,7 +1607,7 @@
    "auteur": "Gilles Guillamot",
    "licence": "CC BY-SA 3.0"
   },
-  "notoriete": 86,
+  "notoriete": 85,
   "difficulte": 1
  },
  {
@@ -3885,7 +3885,7 @@
    "auteur": "Poudou99",
    "licence": "CC BY-SA 3.0"
   },
-  "notoriete": 83,
+  "notoriete": 82,
   "difficulte": 1
  },
  {
@@ -5346,7 +5346,7 @@
    "auteur": "Krzysztof Golik",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 76,
+  "notoriete": 75,
   "difficulte": 1
  },
  {
@@ -7189,7 +7189,7 @@
    "auteur": "Paternel 1",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 64,
+  "notoriete": 63,
   "difficulte": 1
  },
  {
@@ -7334,7 +7334,7 @@
    "auteur": "Celeda",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 67,
+  "notoriete": 66,
   "difficulte": 1
  },
  {
@@ -7519,7 +7519,7 @@
    "auteur": "A.BourgeoisP",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 65,
+  "notoriete": 64,
   "difficulte": 1
  },
  {
@@ -7703,7 +7703,7 @@
    "auteur": "Antimuonium",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 73,
+  "notoriete": 74,
   "difficulte": 1
  },
  {
@@ -8568,112 +8568,6 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Puy_de_Manse_%40_Colline_de_Saint-Mens.jpg/1280px-Puy_de_Manse_%40_Colline_de_Saint-Mens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Puy_de_Manse_@_Colline_de_Saint-Mens.jpg",
    "auteur": "Rémih",
-   "licence": "CC BY-SA 4.0"
-  },
-  "notoriete": 47,
-  "difficulte": 2
- },
- {
-  "id": "pas-de-morgins",
-  "nom": "Pas de Morgins",
-  "massif": "Alpes du Nord",
-  "altitude": 1374.0,
-  "lat": 46.24391,
-  "lon": 6.85016,
-  "categories": [
-   "1",
-   "3"
-  ],
-  "categorie": "1",
-  "passages_tour": 8,
-  "annees_tour": [
-   1977,
-   1977,
-   1978,
-   1984,
-   1985,
-   1988,
-   1997,
-   2022
-  ],
-  "versant": {
-   "depart": "La Chapelle-d'Abondance",
-   "km": 6.1,
-   "d_plus": 313,
-   "pente_moy": 5.1,
-   "pente_max_km": 7.3,
-   "pente_max_wiki": 8.0
-  },
-  "profil": [
-   1065,
-   1070,
-   1074,
-   1077,
-   1083,
-   1088,
-   1093,
-   1097,
-   1102,
-   1106,
-   1111,
-   1116,
-   1120,
-   1125,
-   1130,
-   1134,
-   1139,
-   1143,
-   1147,
-   1152,
-   1156,
-   1161,
-   1166,
-   1171,
-   1174,
-   1180,
-   1185,
-   1190,
-   1196,
-   1201,
-   1206,
-   1211,
-   1217,
-   1222,
-   1227,
-   1231,
-   1235,
-   1240,
-   1246,
-   1252,
-   1258,
-   1266,
-   1273,
-   1280,
-   1286,
-   1294,
-   1302,
-   1310,
-   1316,
-   1324,
-   1331,
-   1339,
-   1343,
-   1350,
-   1358,
-   1366,
-   1371,
-   1372,
-   1374,
-   1375,
-   1377,
-   1378
-  ],
-  "source": "https://fr.wikipedia.org/wiki/Pas_de_Morgins",
-  "vues_wiki_12m": 1375,
-  "photo": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/FR-CH_boundary_stone_at_Pas_de_Morgins.jpg/1280px-FR-CH_boundary_stone_at_Pas_de_Morgins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:FR-CH_boundary_stone_at_Pas_de_Morgins.jpg",
-   "auteur": "Krzysztof Golik",
    "licence": "CC BY-SA 4.0"
   },
   "notoriete": 48,
@@ -10282,7 +10176,7 @@
    "auteur": "žába",
    "licence": "CC BY 3.0"
   },
-  "notoriete": 32,
+  "notoriete": 33,
   "difficulte": 3
  },
  {
@@ -10378,7 +10272,7 @@
    "auteur": "Gilles Guillamot",
    "licence": "CC BY-SA 3.0"
   },
-  "notoriete": 29,
+  "notoriete": 30,
   "difficulte": 3
  },
  {
@@ -10519,7 +10413,7 @@
   "vues_wiki_12m": 1043,
   "photo": null,
   "notoriete": 35,
-  "difficulte": 3
+  "difficulte": 2
  },
  {
   "id": "col-de-l-illon",
@@ -10736,7 +10630,7 @@
    "auteur": "Anthospace",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 41,
+  "notoriete": 42,
   "difficulte": 2
  },
  {
@@ -11096,7 +10990,7 @@
    "auteur": "Rémih",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 39,
+  "notoriete": 40,
   "difficulte": 2
  },
  {
@@ -11257,7 +11151,7 @@
    "auteur": "Rémih",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 45,
+  "notoriete": 46,
   "difficulte": 2
  },
  {
@@ -11393,7 +11287,7 @@
    "auteur": "Gilles Guillamot",
    "licence": "CC BY-SA 3.0"
   },
-  "notoriete": 39,
+  "notoriete": 40,
   "difficulte": 2
  },
  {
@@ -11658,7 +11552,7 @@
    "auteur": "Ulflulfl",
    "licence": "CC0"
   },
-  "notoriete": 29,
+  "notoriete": 30,
   "difficulte": 3
  },
  {
@@ -12190,7 +12084,7 @@
    "auteur": "Pierre_Bn from En Maurienne, France",
    "licence": "CC BY 2.0"
   },
-  "notoriete": 50,
+  "notoriete": 51,
   "difficulte": 2
  },
  {
@@ -12706,7 +12600,7 @@
    "auteur": "Jcb-caz-11",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 32,
+  "notoriete": 33,
   "difficulte": 3
  },
  {
@@ -12925,7 +12819,7 @@
    "auteur": "Pline",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 24,
+  "notoriete": 25,
   "difficulte": 3
  },
  {
@@ -13321,139 +13215,6 @@
   "difficulte": 2
  },
  {
-  "id": "col-de-mente-le-mourtis",
-  "nom": "Col de Menté-Le Mourtis",
-  "massif": "Pyrénées",
-  "altitude": 1346.0,
-  "lat": 42.91926,
-  "lon": 0.76151,
-  "categories": [
-   "1",
-   "2"
-  ],
-  "categorie": "1",
-  "passages_tour": 3,
-  "annees_tour": [
-   1979,
-   1988,
-   1995
-  ],
-  "versant": {
-   "depart": "Saint-Béat",
-   "km": 9.3,
-   "d_plus": 839,
-   "pente_moy": 9.0,
-   "pente_max_km": 10.6,
-   "pente_max_wiki": 11.0
-  },
-  "profil": [
-   512,
-   522,
-   532,
-   542,
-   552,
-   562,
-   572,
-   582,
-   592,
-   602,
-   612,
-   623,
-   634,
-   644,
-   653,
-   661,
-   670,
-   679,
-   688,
-   695,
-   701,
-   710,
-   718,
-   722,
-   732,
-   743,
-   753,
-   762,
-   771,
-   781,
-   791,
-   798,
-   808,
-   818,
-   828,
-   838,
-   847,
-   857,
-   866,
-   873,
-   884,
-   893,
-   905,
-   916,
-   917,
-   927,
-   939,
-   943,
-   956,
-   971,
-   975,
-   985,
-   1005,
-   1009,
-   1018,
-   1027,
-   1040,
-   1049,
-   1059,
-   1064,
-   1074,
-   1085,
-   1093,
-   1101,
-   1112,
-   1118,
-   1128,
-   1136,
-   1144,
-   1151,
-   1162,
-   1169,
-   1177,
-   1186,
-   1193,
-   1201,
-   1212,
-   1225,
-   1226,
-   1234,
-   1237,
-   1251,
-   1251,
-   1264,
-   1269,
-   1281,
-   1292,
-   1295,
-   1292,
-   1306,
-   1323,
-   1331,
-   1343,
-   1347
-  ],
-  "source": "https://fr.wikipedia.org/wiki/Col_de_Menté",
-  "vues_wiki_12m": 2487,
-  "photo": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Col_de_Ment%C3%A9_31-_Osthang-Serpentinen_in_der_N%C3%A4he_von_Trou_des_Sources-_M2kms-_TWAPD.jpg/1280px-Col_de_Ment%C3%A9_31-_Osthang-Serpentinen_in_der_N%C3%A4he_von_Trou_des_Sources-_M2kms-_TWAPD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Col_de_Ment%C3%A9_31-_Osthang-Serpentinen_in_der_N%C3%A4he_von_Trou_des_Sources-_M2kms-_TWAPD.jpg",
-   "auteur": "Anthospace",
-   "licence": "CC BY 4.0"
-  },
-  "notoriete": 38,
-  "difficulte": 2
- },
- {
   "id": "col-de-prat-de-bouc",
   "nom": "Col de Prat-de-Bouc",
   "massif": "Massif central",
@@ -13571,7 +13332,7 @@
    "auteur": "Jmp48",
    "licence": "CC BY-SA 3.0"
   },
-  "notoriete": 42,
+  "notoriete": 41,
   "difficulte": 2
  },
  {
@@ -13813,7 +13574,7 @@
    "auteur": "peupleloup",
    "licence": "CC BY-SA 2.0"
   },
-  "notoriete": 44,
+  "notoriete": 43,
   "difficulte": 2
  },
  {
@@ -14692,6 +14453,213 @@
   "difficulte": 3
  },
  {
+  "id": "col-de-portet",
+  "nom": "Col de Portet",
+  "massif": "Pyrénées",
+  "altitude": 2214.0,
+  "lat": 42.83306,
+  "lon": 0.23667,
+  "categories": [
+   "HC"
+  ],
+  "categorie": "HC",
+  "passages_tour": 2,
+  "annees_tour": [
+   2018,
+   2021
+  ],
+  "versant": {
+   "depart": "Saint-Lary-Soulan",
+   "km": 16.9,
+   "d_plus": 1415,
+   "pente_moy": 8.3,
+   "pente_max_km": 10.9,
+   "pente_max_wiki": 10.0
+  },
+  "profil": [
+   806,
+   809,
+   812,
+   814,
+   819,
+   820,
+   818,
+   819,
+   819,
+   823,
+   831,
+   836,
+   842,
+   851,
+   861,
+   870,
+   876,
+   886,
+   897,
+   907,
+   917,
+   929,
+   940,
+   950,
+   960,
+   971,
+   982,
+   994,
+   1004,
+   1014,
+   1024,
+   1035,
+   1045,
+   1056,
+   1067,
+   1080,
+   1089,
+   1099,
+   1110,
+   1119,
+   1129,
+   1140,
+   1151,
+   1160,
+   1168,
+   1178,
+   1183,
+   1194,
+   1204,
+   1214,
+   1222,
+   1229,
+   1241,
+   1251,
+   1260,
+   1271,
+   1282,
+   1290,
+   1299,
+   1303,
+   1313,
+   1324,
+   1332,
+   1337,
+   1340,
+   1342,
+   1350,
+   1360,
+   1370,
+   1380,
+   1388,
+   1399,
+   1411,
+   1424,
+   1433,
+   1442,
+   1454,
+   1463,
+   1473,
+   1482,
+   1488,
+   1484,
+   1478,
+   1490,
+   1493,
+   1503,
+   1516,
+   1520,
+   1525,
+   1533,
+   1544,
+   1552,
+   1560,
+   1568,
+   1575,
+   1586,
+   1594,
+   1603,
+   1611,
+   1620,
+   1627,
+   1636,
+   1646,
+   1657,
+   1665,
+   1671,
+   1684,
+   1689,
+   1699,
+   1707,
+   1712,
+   1720,
+   1727,
+   1740,
+   1749,
+   1760,
+   1765,
+   1776,
+   1785,
+   1794,
+   1802,
+   1810,
+   1819,
+   1829,
+   1838,
+   1848,
+   1856,
+   1866,
+   1875,
+   1884,
+   1893,
+   1902,
+   1912,
+   1919,
+   1930,
+   1939,
+   1948,
+   1956,
+   1966,
+   1974,
+   1984,
+   1990,
+   1997,
+   2003,
+   2007,
+   2012,
+   2015,
+   2021,
+   2029,
+   2035,
+   2047,
+   2058,
+   2067,
+   2076,
+   2085,
+   2095,
+   2104,
+   2110,
+   2118,
+   2125,
+   2128,
+   2138,
+   2146,
+   2156,
+   2163,
+   2174,
+   2184,
+   2193,
+   2200,
+   2210
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Col_de_Portet",
+  "vues_wiki_12m": 6359,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Les_derni%C3%A8res_%C3%A9pingles_de_l%27ascension_du_col_du_portet.jpg/1280px-Les_derni%C3%A8res_%C3%A9pingles_de_l%27ascension_du_col_du_portet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_derni%C3%A8res_%C3%A9pingles_de_l%27ascension_du_col_du_portet.jpg",
+   "auteur": "Teddy65170",
+   "licence": "CC BY-SA 4.0"
+  },
+  "notoriete": 56,
+  "difficulte": 2
+ },
+ {
   "id": "col-de-la-croix-de-berthel",
   "nom": "Col de la Croix-de-Berthel",
   "massif": "Massif central",
@@ -14822,7 +14790,7 @@
    "auteur": "Anthospace",
    "licence": "CC BY 4.0"
   },
-  "notoriete": 22,
+  "notoriete": 23,
   "difficulte": 3
  },
  {
@@ -14978,7 +14946,7 @@
    "auteur": "A.BourgeoisP",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 24,
+  "notoriete": 25,
   "difficulte": 3
  },
  {
@@ -15104,7 +15072,7 @@
    "auteur": "B(l 3 PP W",
    "licence": "CC0"
   },
-  "notoriete": 28,
+  "notoriete": 29,
   "difficulte": 3
  },
  {
@@ -15427,7 +15395,7 @@
    "auteur": "Thierry42530",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 33,
+  "notoriete": 32,
   "difficulte": 3
  },
  {
@@ -15884,7 +15852,7 @@
    "auteur": "Rémih",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 31,
+  "notoriete": 30,
   "difficulte": 3
  },
  {
@@ -16637,8 +16605,87 @@
    "auteur": "Rémih",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 41,
+  "notoriete": 40,
   "difficulte": 2
+ },
+ {
+  "id": "col-de-grimone",
+  "nom": "Col de Grimone",
+  "massif": "Alpes du Sud et Provence",
+  "altitude": 1319.0,
+  "lat": 44.69172,
+  "lon": 5.65397,
+  "categories": [
+   "2",
+   "3"
+  ],
+  "categorie": "2",
+  "passages_tour": 2,
+  "annees_tour": [
+   1966,
+   2002
+  ],
+  "versant": {
+   "depart": "Lus-la-Croix-Haute",
+   "km": 4.0,
+   "d_plus": 253,
+   "pente_moy": 6.3,
+   "pente_max_km": 7.4,
+   "pente_max_wiki": null
+  },
+  "profil": [
+   1065,
+   1072,
+   1077,
+   1084,
+   1097,
+   1108,
+   1114,
+   1120,
+   1126,
+   1132,
+   1139,
+   1145,
+   1151,
+   1157,
+   1164,
+   1170,
+   1176,
+   1181,
+   1188,
+   1193,
+   1199,
+   1205,
+   1211,
+   1218,
+   1227,
+   1230,
+   1237,
+   1243,
+   1249,
+   1255,
+   1260,
+   1266,
+   1272,
+   1278,
+   1286,
+   1291,
+   1297,
+   1304,
+   1309,
+   1315,
+   1318
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Col_de_Grimone",
+  "vues_wiki_12m": 1084,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/20260916_100235_HDR.jpg/1280px-20260916_100235_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:20260916_100235_HDR.jpg",
+   "auteur": "Harald Hetzner",
+   "licence": "CC0"
+  },
+  "notoriete": 20,
+  "difficulte": 3
  },
  {
   "id": "col-du-beal",
@@ -16871,7 +16918,7 @@
    "auteur": "SylvChat",
    "licence": "CC BY-SA 4.0"
   },
-  "notoriete": 10,
+  "notoriete": 11,
   "difficulte": 3
  },
  {
@@ -17036,7 +17083,7 @@
    "auteur": "Fred",
    "licence": "CC BY-SA 3.0"
   },
-  "notoriete": 16,
+  "notoriete": 17,
   "difficulte": 3
  },
  {
@@ -17115,7 +17162,7 @@
   "source": "https://fr.wikipedia.org/wiki/Col_de_Pisseloup",
   "vues_wiki_12m": 117,
   "photo": null,
-  "notoriete": 6,
+  "notoriete": 7,
   "difficulte": 3
  },
  {
