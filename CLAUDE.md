@@ -12,6 +12,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 ## Données
 
 - `data/recits.json` (histoire + anecdote), `data/clins-doeil.json` (easter eggs du créateur) et `data/photos.json` (photos choisies) sont **écrits à la main** et facultatifs. Chaque fait d'une histoire ou d'une anecdote doit être prouvé par ses extraits (`histoire_extraits`, `anecdote_extraits`), copiés mot pour mot de Wikipédia. Ne jamais inventer un fait ni un easter egg à la place du créateur.
+- `data/calendrier.json` (col de chaque étape) est **généré et figé** par `pipeline/calendrier.py` : les étapes déjà programmées ne bougent jamais, les nouveaux cols s'ajoutent à la suite. Ne jamais retirer de `cols.json` un col déjà programmé. Date de lancement : `LANCEMENT` dans `calendrier.py` (étape 1 = 5 jours avant).
 - `data/cols.json` est **généré** par `pipeline/build_cols.py`. Ne jamais l'éditer à la main : corriger le pipeline ou ses constantes de curation (`FORCER`, `EXCLURE`, `VERSANT`, `VERSANT_MANUEL`, `CORRECTIONS`, `ZONE_FORCEE`, `DIFFICULTE_FORCEE`), puis relancer.
 - Toute correction manuelle porte sa source et sa date en commentaire.
 - Sources autorisées : Wikipédia (CC BY-SA), OSM (ODbL), IGN Géoplateforme, BRouter.
@@ -28,7 +29,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 - Stats : seul le col du jour compte, une seule fois (`dernierCompte`). Les archives et les parties rejouées ne modifient rien.
 - Toute nouvelle donnée envoyée au client se vérifie avec : « un joueur peut-il en déduire le col du jour ? »
 - En mode `jeu`, le profil n'affiche que des altitudes relatives au pied. Une graduation absolue trahirait l'altitude du col.
-- La route `/labo` envoie tout au client : elle doit être retirée ou protégée avant le lancement public (marquée `shortcut:`).
+- La route `/labo` (et `/labo/photos`) envoie tout au client : elle ne répond qu'en développement (`routes/labo/+layout.server.ts`), 404 en ligne.
 
 ## Code
 

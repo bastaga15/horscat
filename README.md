@@ -18,7 +18,7 @@ Régénérer les données des cols (Python ≥ 3.11) :
 ```bash
 pip install -r pipeline/requirements.txt
 cd pipeline
-python build_cols.py   # écrit data/cols.json (environ 2 min au premier lancement, quasi instantané ensuite grâce au cache)
+python build_cols.py   # écrit data/cols.json puis complète data/calendrier.json (étapes figées) (environ 2 min au premier lancement, quasi instantané ensuite grâce au cache)
 python -m pytest       # tests du pipeline
 ```
 
@@ -30,7 +30,7 @@ python -m pytest       # tests du pipeline
 | `src/lib/Jeu.svelte` | Une partie complète, pour le col du jour (`/`) et les archives (`/archives/[numero]`) |
 | `src/routes/archives/` | Liste des cartes passées et pages d'archive |
 | `src/routes/api/` | `essai` (correction, révélation en fin de partie), `indice` (indices à la demande), `abandon` |
-| `src/routes/labo/` | Relecture des profils de tous les cols (outil interne, à protéger avant le lancement) |
+| `src/routes/labo/` | Relecture des profils et des photos (outil interne : 404 hors `npm run dev`) |
 | `src/lib/ProfilCol.svelte` | Le profil SVG « carte topo » coloré par pente, en mode `jeu` ou `revele` |
 | `src/lib/profil.ts` | Géométrie du profil : tronçons, pentes, graduations (testée) |
 | `src/lib/theme.ts`, `src/app.css` | Couleurs et styles de l'ambiance carte topo |

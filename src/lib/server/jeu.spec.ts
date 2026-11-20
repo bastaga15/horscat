@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COLS } from './cols.ts';
 import {
-	NIVEAU_DU_JOUR,
 	PREMIER_JOUR,
 	choixFacile,
 	colDuNumero,
@@ -37,23 +36,21 @@ describe('msAvantMinuit', () => {
 });
 
 describe('calendrier', () => {
-	it('le niveau suit le jour de la semaine (facile lundi, expert le week-end)', () => {
-		for (let n = 1; n <= 60; n++) {
-			const jour = new Date(`${dateDuNumero(n)}T12:00:00Z`).getUTCDay();
-			expect(niveauDuNumero(n)).toBe(NIVEAU_DU_JOUR[jour]);
-			expect(colDuNumero(n).difficulte).toBe(niveauDuNumero(n));
-		}
-		expect(NIVEAU_DU_JOUR[1]).toBe(1); // lundi
-		expect(NIVEAU_DU_JOUR[0]).toBe(3); // dimanche
+	it('chaque col passe une fois avant toute répétition, et le niveau affiché est celui du col', () => {
+		const ids = Array.from({ length: COLS.length }, (_, i) => colDuNumero(i + 1).id);
+		expect(new Set(ids).size).toBe(COLS.length);
+		expect(niveauDuNumero(1)).toBe(colDuNumero(1).difficulte);
 	});
 
-	it('pas de répétition dans un niveau avant d’avoir vu tous ses cols', () => {
-		for (const niveau of [1, 2, 3]) {
-			const taille = COLS.filter((c) => c.difficulte === niveau).length;
-			const ids = [];
-			for (let n = 1; ids.length < taille; n++) if (niveauDuNumero(n) === niveau) ids.push(colDuNumero(n).id);
-			expect(new Set(ids).size).toBe(taille);
+	it('facile en début de semaine, expert le week-end (tant qu’il reste des cols du niveau)', () => {
+		const lundis = [], dimanches = [];
+		for (let n = 1; n <= 28; n++) {
+			const jour = new Date(`${dateDuNumero(n)}T12:00:00Z`).getUTCDay();
+			if (jour === 1) lundis.push(niveauDuNumero(n));
+			if (jour === 0) dimanches.push(niveauDuNumero(n));
 		}
+		expect(lundis.every((n) => n === 1)).toBe(true);
+		expect(dimanches.every((n) => n === 3)).toBe(true);
 	});
 });
 

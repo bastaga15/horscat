@@ -113,3 +113,18 @@ def test_note_photo_sujet():
     course = note("File:Tour de France 2016 stage 3.jpg", base, "Col du Galibier")
     ancien = note("File:Col de Vars, voiture Berliet du PLM.jpg", base, "Col de Vars")
     assert nomme > ailleurs > course and ailleurs > ancien
+
+
+def test_calendrier_fige():
+    from calendrier import etendre
+    cols = [{"id": f"c{n}{i}", "difficulte": n} for n in (1, 2, 3) for i in range(3)]
+    # 2026-11-16 est un lundi : facile, facile, moyen, moyen, moyen, expert, expert
+    cal = etendre({"premier_jour": "2026-11-16", "jours": []}, cols)
+    niveaux = [int(i[1]) for i in cal["jours"]]
+    assert niveaux[:7] == [1, 1, 2, 2, 2, 3, 3]
+    assert sorted(cal["jours"]) == sorted(c["id"] for c in cols)  # chaque col une fois
+    # un col ajouté plus tard : les jours déjà programmés ne bougent pas, il arrive à la fin
+    plus = etendre(cal, [{"id": "c1-nouveau", "difficulte": 1}] + cols)
+    assert plus["jours"][:-1] == cal["jours"] and plus["jours"][-1] == "c1-nouveau"
+    with pytest.raises(SystemExit):  # retirer un col déjà programmé casserait une réponse passée
+        etendre(cal, cols[1:])

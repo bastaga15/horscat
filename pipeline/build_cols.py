@@ -8,6 +8,7 @@ from datetime import date, timedelta
 from urllib.parse import quote
 from pathlib import Path
 import requests
+import calendrier
 import photos
 import wiki
 
@@ -20,7 +21,8 @@ UA = wiki.UA
 STEP = 100  # m entre deux points du profil
 
 # --- Curation manuelle -------------------------------------------------------
-QUOTAS = {"Alpes": 11, "Pyrénées": 9, "Massif central": 3, "Vosges": 3, "Jura": 3}
+# ~100 cols : un col par jour pendant ~14 semaines sans répétition (11/2026)
+QUOTAS = {"Alpes": 42, "Pyrénées": 26, "Massif central": 14, "Vosges": 10, "Jura": 8}
 FORCER = {"Mont Ventoux", "Puy de Dôme", "Pas de Peyrol", "col d'Izoard", "col de Vars"}  # noms (colonne « Ascension » des listes) ajoutés d'office
 EXCLURE = set()                     # noms à écarter
 VERSANT = {                         # nom -> ville de départ imposée (sinon : versant au plus fort D+)
@@ -370,6 +372,7 @@ def main():
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(cols, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n{len(cols)} cols -> {OUT}  ({len(probs)} à vérifier)")
+    calendrier.ecrire(cols)
 
 
 if __name__ == "__main__":

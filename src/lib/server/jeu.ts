@@ -1,10 +1,12 @@
 /** Règles du jeu côté serveur : calendrier, indices, mode facile, révélation. Rien ici ne doit partir tel quel au client. */
 import { error } from '@sveltejs/kit';
+import CALENDRIER from '../../../data/calendrier.json';
 import { COLS, CLINS_DOEIL, RECITS, type Col } from './cols.ts';
 
-/** Jour n°1 du jeu (heure de Paris).
- * shortcut: reculé de 30 jours pour avoir des archives de test ; remettre la date de lancement avant la mise en ligne publique. */
-export const PREMIER_JOUR = '2026-10-21';
+const PAR_ID = new Map(COLS.map((c) => [c.id, c]));
+
+/** Étape n°1 (heure de Paris) : 5 jours avant le lancement, pour avoir des étapes précédentes dès le premier jour. */
+export const PREMIER_JOUR = CALENDRIER.premier_jour;
 export const ESSAIS_MAX = 3;
 export const ESSAIS_FACILE = 2;
 
@@ -50,34 +52,20 @@ export function msAvantMinuit(maintenant = new Date()): number {
 	return (86_400 - (h * 3600 + m * 60 + s)) * 1000 - maintenant.getMilliseconds();
 }
 
-// --- Calendrier façon mots croisés du NYT : facile en début de semaine, expert le week-end ---------
-/** Niveau par jour de la semaine (0 = dimanche … 6 = samedi) : 1 facile, 2 moyen, 3 expert. */
-export const NIVEAU_DU_JOUR = [3, 1, 1, 2, 2, 2, 3];
-export const NOMS_NIVEAUX = ['', 'Facile', 'Moyen', 'Expert'];
-
 const hachage = (s: string) => {
 	let h = 2166136261; // FNV-1a
 	for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
 	return h >>> 0;
 };
-/** Cols de chaque niveau, dans un ordre mélangé fixe (pour ne pas suivre le classement du Tour).
- * shortcut: ajouter ou retirer un col change le calendrier ; figer un calendrier (data/calendrier.json) avant le lancement public. */
-const PAR_NIVEAU = [1, 2, 3].map((n) =>
-	COLS.filter((c) => c.difficulte === n).sort((a, b) => hachage(a.id + ':horscat') - hachage(b.id + ':horscat'))
-);
 
-export function niveauDuNumero(numero: number): number {
-	return NIVEAU_DU_JOUR[new Date(`${dateDuNumero(numero)}T12:00:00Z`).getUTCDay()];
-}
-
-/** Le k-ième jour d'un niveau donné prend le k-ième col de ce niveau : pas de répétition avant d'avoir tout vu. */
+/** Col de l'étape n°`numero`, lu dans le calendrier figé (pipeline/calendrier.py : facile en début de semaine, expert le week-end).
+ * shortcut: après la dernière étape programmée, le calendrier recommence au début ; ajouter des cols et relancer le pipeline avant. */
 export function colDuNumero(numero: number): Col {
-	const niveau = niveauDuNumero(numero);
-	let k = 0;
-	for (let n = 1; n < numero; n++) if (niveauDuNumero(n) === niveau) k++;
-	const liste = PAR_NIVEAU[niveau - 1];
-	return liste[k % liste.length];
+	return PAR_ID.get(CALENDRIER.jours[(numero - 1) % CALENDRIER.jours.length])!;
 }
+
+/** Difficulté de l'étape : 1 facile, 2 moyen, 3 expert. */
+export const niveauDuNumero = (numero: number) => colDuNumero(numero).difficulte;
 
 /** Distance (km) et cap (degrés, 0 = nord, sens horaire) de a vers b. */
 export function distanceEtCap(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
