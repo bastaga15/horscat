@@ -224,7 +224,7 @@
 		<a href="/" class="accueil"><img src="/logo.webp" alt="HorsCat, retour à l’étape du jour" width="520" height="440" /></a>
 		<nav class="tete-droite" aria-label="Navigation">
 			{#if !data.aujourdhui}<a class="lien" href="/">Étape du jour</a>{/if}
-			<a class="lien" href="/archives">Étapes<span class="long"> précédentes</span></a>
+			<a class="lien" href="/archives">Étapes<span class="long">&nbsp;précédentes</span></a>
 			<button class="lien" popovertarget="regles">Règlement</button>
 			<div class="cartouche" class:archive={!data.aujourdhui}>
 				<p class="numero">Étape {data.numero}</p>
