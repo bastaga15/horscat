@@ -1,0 +1,75 @@
+"""Tests hors-ligne des parsers et de la géométrie. Lancer : python -m pytest"""
+import pytest
+import wiki
+from build_cols import chain, despike, hav, resample, stats
+
+
+def test_chain_oriente_les_voies():
+    a = [[0, 0], [0, 1]]
+    b = [[0, 2], [0, 1]]          # à l'envers
+    c = [[0, 2], [0, 3]]
+    assert chain([a, b, c]) == [[0, 0], [0, 1], [0, 2], [0, 3]]
+    assert chain([a[::-1], b, c]) == [[0, 0], [0, 1], [0, 2], [0, 3]]  # 1re voie retournée aussi
+
+
+def test_list_rows_7_et_6_colonnes():
+    alpes = """{| class="wikitable"
+|-
+| [[Montée de l'Alpe d'Huez|L'Alpe d'Huez]] || [[Isère]] || [[Grandes Rousses]] || HC, {{1er}} || {{unité|1860|m}} || [[Tour de France 1978|1978]], [[Tour de France 1979|1979]] (x2) || 3
+|-"""
+    jura = """{| class="wikitable"
+|-
+| [[col de la Biche]] || [[Ain (département)|Ain]] || HC / 1{{e}} || {{unité|1310|m}} || [[9e étape du Tour de France 2017|2017]], [[Tour de France 2020|2020]] || 2
+|-
+| Col sans lien || [[Ain]] || 2{{e}} || 800 || [[Tour de France 2001|2001]] || 1
+|}"""
+    a, = wiki.parse_list_rows(alpes)
+    assert (a["page"], a["nom"], a["total"], a["annees"]) == ("Montée de l'Alpe d'Huez", "L'Alpe d'Huez", 3, [1978, 1979, 1979])
+    assert a["categories"].startswith("HC")
+    j = wiki.parse_list_rows(jura)
+    assert [r["nom"] for r in j] == ["col de la Biche"]  # ligne sans lien ignorée
+    assert j[0]["annees"] == [2017, 2020]
+
+
+def test_dms():
+    assert wiki._dms("42/54/30/N") == pytest.approx(42.9083, abs=1e-4)
+    assert wiki._dms("0/08/42/W") == pytest.approx(-0.145, abs=1e-4)
+    assert wiki._dms("45,09") == 45.09
+
+
+def test_infobox_col():
+    txt = """{{Infobox Col
+| altitude= 2115
+| latitude= 42/54/30/N
+| longitude= 0/08/42/E
+| ville1= [[Luz-Saint-Sauveur]]
+| ville2= [[Sainte-Marie-de-Campan|Ste-Marie]]
+| déclivité_moy1= 7,7
+| déclivité_max1= 10,2
+| kilométrage1= 18,3
+| kilométrage2= 17,1
+}}"""
+    ib = wiki.parse_infobox(txt)
+    assert ib["altitude"] == 2115 and ib["lon"] == pytest.approx(0.145, abs=1e-3)
+    assert ib["versants"][0] == {"depart": "Luz-Saint-Sauveur", "km": 18.3, "pente_moy": 7.7, "pente_max": 10.2}
+    assert ib["versants"][1]["depart"] == "Sainte-Marie-de-Campan" and ib["versants"][1]["pente_moy"] is None
+    assert wiki.parse_infobox("pas d'infobox") is None
+
+
+def test_resample_et_stats():
+    line = [[6.0, 45.0], [6.0, 45.01], [6.0, 45.02]]  # ~2,2 km plein nord
+    pts = resample(line, 100)
+    total = hav(line[0], line[-1])
+    assert len(pts) == int(total // 100) + 2  # départ + un point / 100 m + arrivée
+    assert all(hav(a, b) == pytest.approx(100, abs=0.5) for a, b in zip(pts, pts[1:-1]))
+    s = stats([1000 + 8 * i for i in range(21)])  # 2 km à 8 %
+    assert s == {"km": 2.0, "d_plus": 160, "pente_moy": 8.0, "pente_max_km": 8.0}
+
+
+def test_despike_tunnel():
+    z = [1000, 1008, 1016, 1100, 1150, 1040, 1032, 1040]  # bosse de 3 points = tunnel
+    out, n = despike(z)
+    assert n == 2  # 1100 et 1150 ; 1040 revient dans une pente plausible depuis 1016
+    assert out[:3] == z[:3] and out[-2:] == z[-2:]
+    assert all(abs(b - a) <= 20 for a, b in zip(out, out[1:]))
+    assert despike([1000, 1010, 1020]) == ([1000, 1010, 1020], 0)

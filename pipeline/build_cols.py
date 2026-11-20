@@ -1,0 +1,252 @@
+"""Construit data/cols.json : sélection des cols (Wikipédia), tracé (BRouter), altitudes (IGN).
+
+Usage : python build_cols.py
+Les réponses Wikipédia / BRouter / IGN sont mises en cache dans pipeline/.cache/.
+"""
+import json, math, re, sys, time, unicodedata
+from pathlib import Path
+import requests
+import wiki
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "cols.json"
+CACHE = Path(__file__).parent / ".cache"
+UA = wiki.UA
+STEP = 100  # m entre deux points du profil
+
+# --- Curation manuelle -------------------------------------------------------
+QUOTAS = {"Alpes": 11, "Pyrénées": 9, "Massif central": 3, "Vosges": 3, "Jura": 3}
+FORCER = {"Mont Ventoux", "Puy de Dôme", "Pas de Peyrol"}  # noms (colonne « Ascension » des listes) ajoutés d'office
+EXCLURE = set()                     # noms à écarter
+VERSANT = {                         # nom -> ville de départ imposée (sinon : versant au plus fort D+)
+    "Mont Ventoux": "Bédoin",
+    "col de la Croix-de-Fer": "Le Bourg",  # gorges de l'Arvan (St-Jean-de-M.) : tunnels, MNT inexploitable
+    "Pas de Peyrol": "Dienne",
+}
+VERSANT_MANUEL = {                  # cols sans versant exploitable sur Wikipédia
+    # Route à péage fermée au public (access=no) : BRouter la refuse et passe par le sentier des Muletiers.
+    # On enchaîne donc les voies OSM de la route, de La Font de l'Arbre au sommet. km=None : tout le tracé.
+    "Puy de Dôme": {"depart": "Orcines", "km": None, "pente_moy": None, "pente_max": None,
+                    "osm_ways": [302749564, 1204679025, 1204679026, 256294430, 226352324, 1185916632, 302428400]},
+}
+CORRECTIONS = {                     # chiffres Wikipédia faux, remplacés par des valeurs relevées à la main (Climbfinder, 11/2026)
+    "col des Saisies": {"km": 14.6, "pente_moy": 5.5},
+    "col du Berthiand": {"km": 6.4, "pente_moy": 7.7},
+    "Planche des Belles Filles": {"altitude": 1148},  # arrivée « Super Planche »
+}
+PENTE_MIN = 5.0                     # % moyen minimum pour qu'un profil soit reconnaissable
+TOLERANCE = 0.10                    # écart max avec Wikipédia avant signalement
+
+
+# --- Géo ---------------------------------------------------------------------
+def hav(a, b):
+    """Distance en m entre deux (lon, lat)."""
+    lo1, la1, lo2, la2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371000 * math.asin(math.sqrt(h))
+
+
+def _cached_json(key, fetch):
+    f = CACHE / (re.sub(r"[^\w-]", "_", key) + ".json")
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    data = fetch()
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(data), encoding="utf-8")
+    return data
+
+
+def brouter(start, end):
+    """Tracé vélo (lon, lat) de start à end."""
+    def fetch():
+        r = requests.get("https://brouter.de/brouter", headers=UA, timeout=60, params={
+            "lonlats": f"{start[0]:.5f},{start[1]:.5f}|{end[0]:.5f},{end[1]:.5f}",
+            "profile": "fastbike", "alternativeidx": 0, "format": "geojson"})
+        r.raise_for_status()
+        return [c[:2] for c in r.json()["features"][0]["geometry"]["coordinates"]]
+    return _cached_json(f"brouter/{start[0]:.4f}_{start[1]:.4f}_{end[0]:.4f}_{end[1]:.4f}", fetch)
+
+
+def osm_ways(ids):
+    """Géométrie de voies OSM enchaînées dans l'ordre donné, chacune retournée si besoin."""
+    def fetch():
+        q = f"[out:json][timeout:60];way(id:{','.join(map(str, ids))});out geom;"
+        for attempt in range(4):  # Overpass renvoie souvent 429/502/504 quand il est chargé
+            r = requests.post("https://overpass-api.de/api/interpreter", data={"data": q}, headers=UA, timeout=90)
+            if r.status_code not in (429, 502, 503, 504):
+                break
+            time.sleep(5 * (attempt + 1))
+        r.raise_for_status()
+        return {str(w["id"]): [[p["lon"], p["lat"]] for p in w["geometry"]] for w in r.json()["elements"]}
+    return chain([_cached_json("osm/" + "_".join(map(str, ids)), fetch)[str(i)] for i in ids])
+
+
+def chain(segments):
+    """Enchaîne des polylignes ; chacune est retournée pour que ses extrémités se touchent."""
+    line = list(segments[0])
+    if len(segments) > 1:
+        nxt = segments[1]
+        if min(hav(line[0], nxt[0]), hav(line[0], nxt[-1])) < min(hav(line[-1], nxt[0]), hav(line[-1], nxt[-1])):
+            line.reverse()  # la 1re voie est orientée par la 2e
+    for g in segments[1:]:
+        line += (g[::-1] if hav(line[-1], g[-1]) < hav(line[-1], g[0]) else g)[1:]
+    return line
+
+
+def resample(line, step=STEP):
+    """Points tous les `step` m le long de la polyligne (premier et dernier inclus)."""
+    out, acc, nxt = [line[0]], 0.0, step
+    for a, b in zip(line, line[1:]):
+        d = hav(a, b)
+        while d > 0 and acc + d >= nxt:
+            t = (nxt - acc) / d
+            out.append([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])])
+            nxt += step
+        acc += d
+    if hav(out[-1], line[-1]) > 1:
+        out.append(line[-1])
+    return out
+
+
+def ign(points):
+    """Altitudes IGN (RGE ALTI) des points (lon, lat)."""
+    key = f"ign/{len(points)}_{points[0][0]:.5f}_{points[0][1]:.5f}_{points[-1][0]:.5f}_{points[-1][1]:.5f}"
+    def fetch():
+        r = requests.post("https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json",
+            headers=UA, timeout=60, json={
+                "lon": "|".join(f"{p[0]:.6f}" for p in points),
+                "lat": "|".join(f"{p[1]:.6f}" for p in points),
+                "resource": "ign_rge_alti_wld", "zonly": "true", "delimiter": "|"})  # zonly : chaîne, pas booléen
+        r.raise_for_status()
+        return r.json()["elevations"]
+    return _cached_json(key, fetch)
+
+
+def despike(z, step=STEP, max_pente=0.20):
+    """Remplace les points à pente impossible (tunnels, ponts : le MNT donne le relief, pas la route)
+    par une interpolation linéaire. Renvoie (profil corrigé, nb de points corrigés)."""
+    good = [0]
+    for i in range(1, len(z)):
+        if abs(z[i] - z[good[-1]]) <= max_pente * step * (i - good[-1]):
+            good.append(i)
+    if good[-1] != len(z) - 1:
+        good.append(len(z) - 1)  # le sommet fait foi
+    out = list(z)
+    for a, b in zip(good, good[1:]):
+        for i in range(a + 1, b):
+            out[i] = z[a] + (z[b] - z[a]) * (i - a) / (b - a)
+    return out, len(z) - len(good)
+
+
+def stats(z, step=STEP):
+    km = (len(z) - 1) * step / 1000
+    w = int(1000 / step)  # fenêtre de 1 km
+    return {
+        "km": round(km, 1),
+        "d_plus": round(sum(max(0, b - a) for a, b in zip(z, z[1:]))),
+        "pente_moy": round((z[-1] - z[0]) / (km * 10), 1),
+        "pente_max_km": round(max((z[i + w] - z[i]) / 10 for i in range(len(z) - w)), 1) if len(z) > w else None,
+    }
+
+
+# --- Sélection ----------------------------------------------------------------
+def choisir_versant(nom, versants):
+    ok = [v for v in versants if (v["pente_moy"] or 0) >= PENTE_MIN]
+    if nom in VERSANT_MANUEL:
+        return dict(VERSANT_MANUEL[nom])
+    if nom in VERSANT:
+        return next((v for v in versants if v["depart"].startswith(VERSANT[nom])), None)
+    return max(ok, key=lambda v: v["km"] * v["pente_moy"], default=None)
+
+
+def candidats(complet):
+    """Ascensions exploitables, des plus courues depuis 1980 aux moins courues.
+    `complet(massif)` -> True si le quota du massif est atteint (on saute alors sans requête)."""
+    climbs = wiki.ranked_climbs()
+    for c in climbs:
+        c["recent"] = sum(y >= 1980 for y in c["annees"])
+    climbs.sort(key=lambda c: (c["nom"] not in FORCER, -c["recent"], -c["total"]))
+    for c in climbs:
+        if c["nom"] in EXCLURE or (c["nom"] not in FORCER and complet(c["massif"])):
+            continue
+        titre, texte = wiki.wikitext(c["page"])
+        ib = wiki.parse_infobox(texte) if texte else None
+        v = choisir_versant(c["nom"], ib["versants"]) if ib else None
+        if v:
+            corr = CORRECTIONS.get(c["nom"], {})
+            v = {**v, **{k: x for k, x in corr.items() if k in v}}
+            if "altitude" in corr:
+                ib = {**ib, "altitude": corr["altitude"]}
+            yield {**c, "titre": titre, "infobox": ib, "versant": v}
+
+
+def construire(c):
+    ib, v = c["infobox"], c["versant"]
+    sommet = (ib["lon"], ib["lat"])
+    depart = wiki.coords(v["depart"])
+    if not depart:
+        return None, f"pas de coordonnées pour {v['depart']}"
+    if v.get("osm_ways"):
+        route = osm_ways(v["osm_ways"])
+        route = chain([brouter(depart, route[0]), route])
+    else:
+        route = brouter(depart, sommet)
+    line = resample(route, 10)
+    # garder les N derniers km (N = longueur de référence) : la ville de départ est souvent avant le pied
+    n = int(v["km"] * 1000 / 10) if v["km"] else len(line) - 1
+    if len(line) - 1 < n * (1 - TOLERANCE):
+        return None, f"tracé trop court ({(len(line) - 1) / 100:.1f} km < {v['km']} km)"
+    pts = resample(line[-n - 1:])
+    z, corriges = despike([round(e, 1) for e in ign(pts)])
+    s = stats(z)
+    alertes = []
+    if corriges > len(z) * 0.05:
+        alertes.append(f"{corriges} points d'altitude corrigés (tunnels ?)")
+    if v["pente_moy"] and abs(s["pente_moy"] - v["pente_moy"]) > v["pente_moy"] * TOLERANCE:
+        alertes.append(f"pente moy {s['pente_moy']}% vs wiki {v['pente_moy']}%")
+    if v["pente_max"] and s["pente_max_km"] and s["pente_max_km"] > v["pente_max"] + 3:
+        alertes.append(f"pente max 1 km {s['pente_max_km']}% vs wiki {v['pente_max']}% (tunnel / mauvaise route ?)")
+    if ib["altitude"] and abs(z[-1] - ib["altitude"]) > 60:
+        alertes.append(f"sommet {z[-1]:.0f} m vs wiki {ib['altitude']:.0f} m")
+    nom = c["nom"][0].upper() + c["nom"][1:]  # nom d'usage (« Mont Ventoux », pas « Cyclisme au mont Ventoux »)
+    ascii_nom = unicodedata.normalize("NFKD", nom).encode("ascii", "ignore").decode()
+    col = {
+        "id": re.sub(r"[^a-z0-9]+", "-", ascii_nom.lower()).strip("-"),
+        "nom": nom,
+        "massif": c["massif"],
+        "altitude": ib["altitude"] or round(z[-1]),
+        "lat": round(ib["lat"], 5), "lon": round(ib["lon"], 5),
+        "categories": re.sub(r"\{\{(\d)(?:er|e)\}\}", r"\1", c["categories"]),
+        "passages_tour": c["total"],
+        "annees_tour": c["annees"],
+        "versant": {"depart": v["depart"], **s, "pente_max_wiki": v["pente_max"]},
+        "profil": [round(e) for e in z],  # altitude tous les STEP m
+        "source": f"https://fr.wikipedia.org/wiki/{c['titre'].replace(' ', '_')}",
+    }
+    return col, "; ".join(alertes) or None
+
+
+def main():
+    cols, probs = [], []
+    compte = {m: 0 for m in QUOTAS}
+    for c in candidats(lambda m: compte[m] >= QUOTAS[m]):
+        try:
+            col, alerte = construire(c)
+        except requests.RequestException as e:
+            col, alerte = None, f"erreur réseau : {e}"
+        etat = "OK " if col and not alerte else ("!! " if col else "XX ")
+        print(f"{etat}{c['massif']:<15} {c['titre']:<35} {alerte or ''}")
+        if col:
+            cols.append(col)
+            if c["nom"] not in FORCER:
+                compte[c["massif"]] += 1
+            if alerte:
+                probs.append((col["nom"], alerte))
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(json.dumps(cols, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n{len(cols)} cols -> {OUT}  ({len(probs)} à vérifier)")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

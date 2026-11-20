@@ -1,0 +1,56 @@
+# HorsCat
+
+Le jeu quotidien des cols français : un profil altimétrique, six essais pour trouver le col.
+
+> Nom tiré de la catégorie « Hors Catégorie » des cols du Tour de France.
+
+## Démarrer
+
+```bash
+npm install
+npm run dev          # http://localhost:5173 ; le labo des profils est sur /labo
+npm test             # tests unitaires (Vitest)
+npm run check        # vérification des types (svelte-check)
+```
+
+Régénérer les données des cols (Python ≥ 3.11) :
+
+```bash
+pip install -r pipeline/requirements.txt
+cd pipeline
+python build_cols.py   # écrit data/cols.json (environ 2 min au premier lancement, quasi instantané ensuite grâce au cache)
+python -m pytest       # tests du pipeline
+```
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `src/` | L'application SvelteKit (Svelte 5) |
+| `src/lib/ProfilCol.svelte` | Le profil SVG coloré par pente, en mode `jeu` ou `revele` |
+| `src/lib/profil.ts` | Géométrie du profil : tronçons, pentes, graduations (testée) |
+| `src/lib/themes.ts` | Les 4 ambiances visuelles candidates |
+| `src/lib/server/` | Code serveur uniquement. Les données complètes des cols ne doivent jamais partir au client. |
+| `pipeline/` | Génération des données : Wikipédia → BRouter → IGN |
+| `data/cols.json` | Données générées, versionnées (lues au build par l'app) |
+| `docs/IDEES.md` | Roadmap et décisions |
+| `docs/CONCURRENCE.md` | Revue de la concurrence et sources de données |
+| `CLAUDE.md` | Règles de travail sur le projet |
+
+## Comment sont faites les données
+
+1. **Sélection** : les listes Wikipédia FR « Liste des ascensions du Tour de France dans les Alpes / Pyrénées / … », triées par nombre de passages depuis 1980, avec un quota par massif.
+2. **Versant** : `{{Infobox Col}}` de chaque col (ville de départ, longueur, pentes). Par défaut, le versant au plus fort dénivelé.
+3. **Tracé** : [BRouter](https://brouter.de) de la ville de départ au sommet, dont on garde les N derniers km.
+4. **Altitudes** : [API altimétrie IGN Géoplateforme](https://www.data.gouv.fr/dataservices/api-geoplateforme-calcul-altimetrique) (RGE ALTI), un point tous les 100 m. Les points aberrants (tunnels, ponts) sont corrigés.
+5. **Contrôle** : écart avec Wikipédia sur la pente moyenne, la pente max et l'altitude du sommet. Les écarts sont signalés pour une vérification manuelle.
+
+La curation manuelle (cols forcés ou exclus, versant imposé, tracé par voies OSM, corrections) se fait dans les constantes en tête de `pipeline/build_cols.py`.
+
+## Crédits et licences des données
+
+- © les contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL (via BRouter et Overpass)
+- Altimétrie : © IGN, Géoplateforme
+- Listes et fiches des cols : Wikipédia, CC BY-SA 4.0
+
+Ces crédits doivent apparaître sur le site public (page « à propos »).
