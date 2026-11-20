@@ -134,3 +134,15 @@ def test_du_pied_au_sommet():
     assert du_pied_au_sommet([600, 550, 500, 520, 600, 700, 800]) == [500, 520, 600, 700, 800]  # descente initiale coupée
     assert du_pied_au_sommet([300, 400, 500, 450, 600]) == [300, 400, 500, 450, 600]  # replat en montée : on ne touche à rien
     assert du_pied_au_sommet([300, 400, 500, 600, 700, 700, 690]) == [300, 400, 500, 600, 700]  # après le col : coupé
+
+
+def test_verifier_recits():
+    from verifier_recits import nombres, normaliser, verifier_bloc
+    assert normaliser("l’armée\u00a0: 2\u202f108 m – haut") == "l'armée : 2 108 m - haut"
+    assert nombres("Il atteint 2 108 mètres, 5,5 %, 1re catégorie") == {"2108", "55", "1"}
+    page = "Il atteint 2 108 mètres d’altitude. Il a été franchi à 36 reprises par le Tour."
+    bon = {"histoire": "À 2 108 m, franchi 36 fois.", "histoire_extraits": ["Il atteint 2 108 mètres d'altitude.", "franchi à 36 reprises par le Tour"]}
+    assert verifier_bloc("histoire", bon, page) == []
+    assert verifier_bloc("histoire", {**bon, "histoire": "À 3 000 m, franchi 36 fois."}, page)  # chiffre inventé
+    assert verifier_bloc("histoire", {**bon, "histoire_extraits": ["Il atteint 2 500 mètres d'altitude."]}, page)  # extrait inventé
+    assert verifier_bloc("histoire", {"histoire": "Du texte sans preuve."}, page)  # aucun extrait
