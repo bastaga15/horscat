@@ -7,10 +7,12 @@ import { enregistrer, lireEvenement } from '#lib/server/stats.ts';
 export const POST = async ({ request }) => {
 	const e = lireEvenement(await request.json().catch(() => null), undefined, request.headers.get('x-vercel-ip-country'));
 	if (!e) error(400, 'Événement invalide.');
+	let etat = 'erreur';
 	try {
-		await enregistrer(e);
+		etat = await enregistrer(e);
 	} catch (err) {
 		console.error('stats : enregistrement impossible', err);
 	}
-	return new Response(null, { status: 204 });
+	// le jeu ignore la réponse ; l'en-tête permet de vérifier depuis l'extérieur que la base reçoit bien (ok, sans-base, erreur)
+	return new Response(null, { status: 204, headers: { 'x-stats': etat } });
 };

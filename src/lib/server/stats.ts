@@ -81,9 +81,9 @@ const creerTable = () =>
 		pays text
 	)`;
 
-/** Enregistre l'événement ; sans base (développement local), ne fait rien. */
-export async function enregistrer(e: Evenement): Promise<void> {
-	if (!sql) return;
+/** Enregistre l'événement ; sans base (développement local), ne fait rien et le dit. */
+export async function enregistrer(e: Evenement): Promise<'ok' | 'sans-base'> {
+	if (!sql) return 'sans-base';
 	pret ??= creerTable().catch((err) => {
 		pret = null;
 		throw err;
@@ -91,4 +91,5 @@ export async function enregistrer(e: Evenement): Promise<void> {
 	await pret;
 	await sql`INSERT INTO evenements (type, numero, du_jour, mode, trouve, essais, indices, duree_s, serie, rejouee, page, origine, appareil, pays)
 		VALUES (${e.type}, ${e.numero}, ${e.du_jour}, ${e.mode}, ${e.trouve}, ${e.essais}, ${e.indices}, ${e.duree_s}, ${e.serie}, ${e.rejouee}, ${e.page}, ${e.origine}, ${e.appareil}, ${e.pays})`;
+	return 'ok';
 }
