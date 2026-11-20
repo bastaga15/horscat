@@ -24,11 +24,23 @@ STEP = 100  # m entre deux points du profil
 # ~100 cols : un col par jour pendant ~14 semaines sans répétition (11/2026)
 QUOTAS = {"Alpes": 42, "Pyrénées": 26, "Massif central": 14, "Vosges": 10, "Jura": 8}
 FORCER = {"Mont Ventoux", "Puy de Dôme", "Pas de Peyrol", "col d'Izoard", "col de Vars"}  # noms (colonne « Ascension » des listes) ajoutés d'office
-EXCLURE = set()                     # noms à écarter
+EXCLURE = {                         # noms à écarter (relecture /labo, 11/2026)
+    "Port d'Envalira", "col des Mosses", "Port del Cantó",  # hors de France : pas d'altimétrie IGN
+    "côte de Laffrey",   # sommet IGN à 797 m contre 910 m sur Wikipédia : à vérifier à la main avant de le reprendre
+    "col de Murs",       # 2,2 % mesurés contre 6,6 % annoncés depuis Murs : données incohérentes
+    "col de Cou", "col de Cabre",  # moins de 5 % de moyenne mesurés : profil peu reconnaissable
+    "col du Rousset",    # versant de Saint-Agnan par le tunnel : le MNT donne la montagne au-dessus
+    "Col d'Ichère",      # 1,5 km plat après le sommet : position du col douteuse
+    "col du Grand Saint-Bernard",  # versants suisse et italien seulement
+    "col du Petit Saint-Bernard",  # versant français (Séez) à 4,6 % sur 28 km : peu reconnaissable ; l'italien sort faux
+}
 VERSANT = {                         # nom -> ville de départ imposée (sinon : versant au plus fort D+)
     "Mont Ventoux": "Bédoin",
     "col de la Croix-de-Fer": "Le Bourg",  # gorges de l'Arvan (St-Jean-de-M.) : tunnels, MNT inexploitable
     "Pas de Peyrol": "Dienne",
+    "col du Mont-Cenis": "Lanslebourg",  # le versant de Suse est en Italie : pas d'altimétrie IGN
+    "col de la Ramaz": "Mieussy",        # depuis Taninges, le tracé passe par Praz de Lys puis redescend
+    "Pas de Morgins": "La Chapelle",     # versant français ; celui de Monthey (Suisse) sort avec des pics
 }
 VERSANT_MANUEL = {                  # cols sans versant exploitable sur Wikipédia
     # Route à péage fermée au public (access=no) : BRouter la refuse et passe par le sentier des Muletiers.
@@ -149,6 +161,15 @@ def despike(z, step=STEP, max_pente=0.20):
         for i in range(a + 1, b):
             out[i] = z[a] + (z[b] - z[a]) * (i - a) / (b - a)
     return out, len(z) - len(good)
+
+
+def du_pied_au_sommet(z):
+    """Le pied est le point le plus bas, le sommet le plus haut : on coupe la descente qui précède parfois le pied
+    (Larrau, au-dessus de la rivière, pour le col Bagargui) et le replat qui suit le col quand le tracé le dépasse.
+    Cherchés dans la 1re et la 2e moitié seulement : les replats en pleine montée restent."""
+    i = min(range(len(z) // 2 + 1), key=lambda k: z[k])
+    j = max(range(len(z) // 2, len(z)), key=lambda k: (z[k], -k))  # le 1er point le plus haut
+    return z[i:j + 1]
 
 
 def stats(z, step=STEP):
@@ -295,7 +316,11 @@ def construire(c):
     if len(line) - 1 < n * (1 - TOLERANCE):
         return None, f"tracé trop court ({(len(line) - 1) / 100:.1f} km < {v['km']} km)"
     pts = resample(line[-n - 1:])
-    z, corriges = despike([round(e, 1) for e in ign(pts)])
+    brut = ign(pts)
+    if min(brut) < -1000:  # -99999 : point sans altimétrie IGN, donc hors de France
+        return None, "hors de France : pas d'altimétrie IGN"
+    z, corriges = despike([round(e, 1) for e in brut])
+    z = du_pied_au_sommet(z)
     s = stats(z)
     alertes = []
     if corriges > len(z) * 0.05:

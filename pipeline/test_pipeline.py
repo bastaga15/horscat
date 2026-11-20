@@ -1,7 +1,7 @@
 """Tests hors-ligne des parsers et de la géométrie. Lancer : python -m pytest"""
 import pytest
 import wiki
-from build_cols import categories, chain, despike, hav, resample, stats
+from build_cols import categories, chain, du_pied_au_sommet, despike, hav, resample, stats
 
 
 def test_categories():
@@ -128,3 +128,9 @@ def test_calendrier_fige():
     assert plus["jours"][:-1] == cal["jours"] and plus["jours"][-1] == "c1-nouveau"
     with pytest.raises(SystemExit):  # retirer un col déjà programmé casserait une réponse passée
         etendre(cal, cols[1:])
+
+
+def test_du_pied_au_sommet():
+    assert du_pied_au_sommet([600, 550, 500, 520, 600, 700, 800]) == [500, 520, 600, 700, 800]  # descente initiale coupée
+    assert du_pied_au_sommet([300, 400, 500, 450, 600]) == [300, 400, 500, 450, 600]  # replat en montée : on ne touche à rien
+    assert du_pied_au_sommet([300, 400, 500, 600, 700, 700, 690]) == [300, 400, 500, 600, 700]  # après le col : coupé
