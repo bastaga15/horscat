@@ -1,4 +1,4 @@
-"""Favicon HorsCat : la tête du chat du logo, couleur encre, sur un carré arrondi jaune maillot.
+"""Images de la marque : favicon (tête du chat sur jaune maillot) et logo transparent pour l’image de partage.
 Usage (depuis la racine) : python docs/marque/favicon.py docs/marque/logohorscat.jpg static
 Écrit aussi docs/marque/favicon-apercu.png (512 px), pour juger le rendu en grand."""
 import math, sys
@@ -49,3 +49,10 @@ icone(64).save(out / "favicon.png")
 icone(180, marge=0.08, rayon=0).convert("RGB").save(out / "apple-touch-icon.png")  # iOS arrondit lui-même
 icone(512).save(Path(__file__).parent / "favicon-apercu.png")
 print("ok", ENCRE, JAUNE)
+
+# Logo à fond transparent pour l'image de partage (src/lib/server/og) : le blanc devient transparent, l'encre et les couleurs restent.
+logo = np.asarray(Image.open(src).convert("RGB").crop((470, 200, 1950, 1530)).resize((440, 395), Image.LANCZOS)).astype(float)
+alpha = 1 - logo.min(axis=2) / 255
+couleur = np.where(alpha[..., None] > 0.01, (logo - 255 * (1 - alpha[..., None])) / np.maximum(alpha[..., None], 0.01), 0)
+rgba = np.dstack([np.clip(couleur, 0, 255), alpha * 255]).astype(np.uint8)
+Image.fromarray(rgba, "RGBA").save(Path(__file__).parents[2] / "src" / "lib" / "server" / "og" / "logo.png")

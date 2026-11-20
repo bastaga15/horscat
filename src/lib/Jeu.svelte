@@ -217,6 +217,17 @@
 <svelte:head>
 	<title>HorsCat étape {data.numero}{data.aujourdhui ? '' : ` du ${dateCarte}`} · le jeu des cols</title>
 	<meta name="description" content="Chaque jour, un profil de col français. Trois essais pour le trouver." />
+	<!-- aperçu des liens partagés (WhatsApp, iMessage, X…) : le profil de l'étape, sans la réponse -->
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="HorsCat" />
+	<meta property="og:title" content="HorsCat · Étape {data.numero} : quel est ce col ?" />
+	<meta property="og:description" content="Un profil, trois essais. Trouve le col du jour." />
+	<meta property="og:url" content="{page.url.origin}{page.url.pathname}" />
+	<meta property="og:image" content="{page.url.origin}/og/{data.numero}.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Profil de l'étape {data.numero} de HorsCat, coloré selon la pente" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <div class="ecran" class:fini>
