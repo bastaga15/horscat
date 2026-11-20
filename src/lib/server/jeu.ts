@@ -9,6 +9,8 @@ export const ESSAIS_MAX = 3;
 
 /** Indices à la demande, du plus vague au plus précis. Gratuits, mais comptés dans le score partagé. */
 export const INDICES: { libelle: string; valeur: (c: Col) => string }[] = [
+	// meilleure catégorie obtenue au Tour (13 HC, 15 en 1re, 4 en 2e sur 32 cols : indice vague)
+	{ libelle: 'Catégorie', valeur: (c) => (c.categorie === 'HC' ? 'Hors catégorie' : `${c.categorie}${c.categorie === '1' ? 're' : 'e'}`) },
 	{ libelle: 'Massif', valeur: (c) => c.massif },
 	{ libelle: 'Sommet', valeur: (c) => `${Math.round(c.altitude)} m` },
 	{ libelle: 'Départ', valeur: (c) => c.versant.depart.replace(/ \(.*\)$/, '') }

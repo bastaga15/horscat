@@ -180,6 +180,15 @@ def candidats(complet):
             yield {**c, "titre": titre, "infobox": ib, "versant": v}
 
 
+ORDRE_CAT = ["HC", "1", "2", "3", "4"]
+
+
+def categories(brut):
+    """« HC, {{1er}} / 2{{e}} » -> ["HC", "1", "2"] (sans doublon, de la plus dure à la plus facile)."""
+    vues = set(re.findall(r"HC|[1-4]", re.sub(r"\{\{(\d?)(?:er|e)\}\}", r"\1", brut)))
+    return [k for k in ORDRE_CAT if k in vues] or ["?"]
+
+
 def construire(c):
     ib, v = c["infobox"], c["versant"]
     sommet = (ib["lon"], ib["lat"])
@@ -216,7 +225,8 @@ def construire(c):
         "massif": c["massif"],
         "altitude": ib["altitude"] or round(z[-1]),
         "lat": round(ib["lat"], 5), "lon": round(ib["lon"], 5),
-        "categories": re.sub(r"\{\{(\d)(?:er|e)\}\}", r"\1", c["categories"]),
+        "categories": categories(c["categories"]),  # toutes celles connues au Tour, de la plus dure à la plus facile
+        "categorie": categories(c["categories"])[0],
         "passages_tour": c["total"],
         "annees_tour": c["annees"],
         "versant": {"depart": v["depart"], **s, "pente_max_wiki": v["pente_max"]},

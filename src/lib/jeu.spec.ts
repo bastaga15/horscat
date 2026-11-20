@@ -2,19 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { flecheEmoji, normaliser, statsApresPartie, statsVides, suggestions, textePartage, type IndiceClient } from './jeu.ts';
 
 const cols = [
-	{ nom: 'Col du Tourmalet' },
-	{ nom: 'Col de Menté' },
-	{ nom: 'Col de la Croix-de-Fer' },
-	{ nom: "L'Alpe d'Huez" },
-	{ nom: 'Col de la Colombière' },
-	{ nom: 'Col du Grand Colombier' },
-	{ nom: 'Mont Ventoux' }
+	{ nom: 'Col du Tourmalet', massif: 'Pyrénées' },
+	{ nom: 'Col de Menté', massif: 'Pyrénées' },
+	{ nom: 'Col de la Croix-de-Fer', massif: 'Alpes' },
+	{ nom: "L'Alpe d'Huez", massif: 'Alpes' },
+	{ nom: 'Col de la Colombière', massif: 'Alpes' },
+	{ nom: 'Col du Grand Colombier', massif: 'Jura' },
+	{ nom: 'Mont Ventoux', massif: 'Alpes' },
+	{ nom: 'Puy de Dôme', massif: 'Massif central' }
 ];
-const noms = (s: string) => suggestions(s, cols).map((c) => c.nom);
+const noms = (s: string) => suggestions(s, cols).map((x) => x.col.nom);
 
 describe('recherche', () => {
 	it('ignore accents, casse et tirets', () => {
-		expect(normaliser("Col de la Croix-de-Fer")).toBe('col de la croix de fer');
+		expect(normaliser('Col de la Croix-de-Fer')).toBe('col de la croix de fer');
 		expect(noms('mente')).toEqual(['Col de Menté']);
 		expect(noms('CROIX DE')).toEqual(['Col de la Croix-de-Fer']);
 		expect(noms('huez')).toEqual(["L'Alpe d'Huez"]);
@@ -25,6 +26,18 @@ describe('recherche', () => {
 		expect(noms('col')[0]).toMatch(/Colombi/); // « col » matche tout, Colombière/Colombier passent devant
 		expect(noms('')).toEqual([]);
 		expect(noms('zzz')).toEqual([]);
+	});
+
+	it('trouve un bout de nom au milieu d’un mot', () => {
+		expect(noms('lomb')).toEqual(['Col de la Colombière', 'Col du Grand Colombier']);
+	});
+
+	it('le début d’un massif liste tous ses cols, après ceux dont le nom correspond', () => {
+		const r = suggestions('alp', cols);
+		expect(r.map((x) => x.col.nom)).toEqual(["L'Alpe d'Huez", 'Col de la Colombière', 'Col de la Croix-de-Fer', 'Mont Ventoux']);
+		expect(r.map((x) => x.parMassif)).toEqual([false, true, true, true]);
+		expect(noms('pyr')).toEqual(['Col de Menté', 'Col du Tourmalet']);
+		expect(noms('massif c')).toEqual(['Puy de Dôme']);
 	});
 });
 

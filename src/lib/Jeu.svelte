@@ -292,7 +292,7 @@
 	<h2>Comment jouer</h2>
 	<p>Un col français par jour, tiré du Tour de France. Trois essais pour le trouver à partir de son profil.</p>
 	<p>Après chaque essai : la distance jusqu'au bon col, la direction à suivre (la flèche pointe vers lui) et s'il est plus haut ou plus bas.</p>
-	<p>Bloqué ? Demande un indice : le massif, puis l'altitude du sommet, puis la ville de départ. Ils sont gratuits mais comptés dans ton score (💡).</p>
+	<p>Bloqué ? Demande un indice : la catégorie, puis le massif, puis l'altitude du sommet, puis la ville de départ. Ils sont gratuits mais comptés dans ton score (💡).</p>
 	<p>Le profil est celui du versant le plus dur. Les altitudes sont comptées depuis le pied.</p>
 	<button popovertarget="regles" popovertargetaction="hide">Compris</button>
 </div>

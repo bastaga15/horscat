@@ -1,7 +1,14 @@
 """Tests hors-ligne des parsers et de la géométrie. Lancer : python -m pytest"""
 import pytest
 import wiki
-from build_cols import chain, despike, hav, resample, stats
+from build_cols import categories, chain, despike, hav, resample, stats
+
+
+def test_categories():
+    assert categories("HC, {{1er}}") == ["HC", "1"]
+    assert categories("1{{e}} / 2{{e}} / 3{{e}}") == ["1", "2", "3"]
+    assert categories("2{{e}}, 1, HC, 1") == ["HC", "1", "2"]
+    assert categories("?{{e}}") == ["?"]
 
 
 def test_chain_oriente_les_voies():

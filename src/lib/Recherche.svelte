@@ -1,5 +1,6 @@
 <!-- Champ de saisie avec suggestions (combobox ARIA) : flèches, Entrée, Échap, clic. -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { suggestions } from './jeu.ts';
 
 	type ColNom = { id: string; nom: string; massif: string };
@@ -26,6 +27,7 @@
 			ouvert = true;
 			const n = liste.length || 1;
 			actif = (actif + (e.key === 'ArrowDown' ? 1 : -1) + n) % n;
+			tick().then(() => document.getElementById(`${uid}-opt-${actif}`)?.scrollIntoView({ block: 'nearest' }));
 		} else if (e.key === 'Escape') {
 			ouvert = false;
 		}
@@ -36,7 +38,7 @@
 	class="recherche"
 	onsubmit={(e) => {
 		e.preventDefault();
-		if (liste[actif]) choisir(liste[actif]);
+		if (liste[actif]) choisir(liste[actif].col);
 	}}
 >
 	<label for="{uid}-champ" class="sr-only">Nom du col</label>
@@ -68,7 +70,10 @@
 	</div>
 	{#if ouvert && liste.length}
 		<ul id="{uid}-liste" role="listbox" aria-label="Suggestions">
-			{#each liste as c, i (c.id)}
+			{#each liste as { col: c, parMassif }, i (c.id)}
+				{#if parMassif && !liste[i - 1]?.parMassif}
+					<li class="groupe" role="presentation">Tous les cols : {c.massif}</li>
+				{/if}
 				<li id="{uid}-opt-{i}" role="option" aria-selected={i === actif}>
 					<button type="button" tabindex="-1" onclick={() => choisir(c)} onmouseenter={() => (actif = i)}>
 						<span>{c.nom}</span>
@@ -135,6 +140,22 @@
 		border: 2px solid var(--encre);
 		border-radius: var(--rayon);
 		box-shadow: 0 12px 28px oklch(0.3 0.04 60 / 0.18);
+		max-block-size: min(50vh, 340px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+	.groupe {
+		margin: 6px 12px 2px;
+		padding-block-start: 8px;
+		border-block-start: 1px solid var(--filet);
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--discret);
+	}
+	.groupe:first-child {
+		margin-block-start: 0;
+		padding-block-start: 2px;
+		border: 0;
 	}
 	li button {
 		display: flex;

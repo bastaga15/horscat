@@ -45,7 +45,8 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
   - [x] Recherche avec suggestions, sans accents ni tirets (`src/lib/Recherche.svelte`, combobox accessible). Pas de Fuse.js : 30 lignes suffisent.
   - [x] Indices : distance, boussole vers le bon col, écart d'altitude, pastille « Bon massif »
   - [x] **3 essais** (6 au départ, trop généreux), révélation (nom, massif, départ, altitude, profil en altitudes réelles, lien Wikipédia)
-  - [x] Indices à la demande, gratuits mais comptés dans le partage (💡) : massif, puis altitude du sommet, puis ville de départ
+  - [x] Indices à la demande, gratuits mais comptés dans le partage (💡) : catégorie (meilleure au Tour), puis massif, puis altitude du sommet, puis ville de départ
+  - [x] Recherche : le début d'un massif (« alp », « pyr ») liste tous ses cols, après ceux dont le nom correspond ; liste défilante
   - [x] Abandon (confirmation en deux clics, compte comme une défaite)
   - [x] Ordinateur : tout tient dans l'écran sans défiler (vérifié à 1366×650, 1440×790, 1920×950) ; règles dans une bulle (popover)
   - [ ] Décider si un indice doit coûter un essai (aujourd'hui gratuit)
@@ -68,6 +69,18 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
 - [x] **Anti-triche léger** : la réponse n'apparaît ni dans le bundle ni dans les données de la page ; correction côté serveur. Limite assumée : annoncer le dernier essai d'emblée révèle le col, comme l'abandon.
   - [ ] Retirer ou protéger `/labo` avant le lancement public (envoie tous les profils)
 - [ ] **Lancement** : r/pedale, r/peloton, X vélo FR, groupes WhatsApp de club, forums vélo
+
+## Prochaines idées (20/11/2026)
+
+- [ ] **Difficulté de chaque col** : score de notoriété = passages au Tour depuis 1980 (déjà en base) + vues de la page Wikipédia (API Pageviews, gratuite). Trois niveaux : facile (Tourmalet, Alpe d'Huez, Ventoux…), moyen, expert (Néronne, Entremont…).
+  - Calendrier façon mots croisés du NYT : facile le lundi, de plus en plus dur dans la semaine, le dimanche pour les experts.
+  - Afficher le niveau du jour sur la carte (« Carte n°31 · ●●○ »).
+- [ ] **Mode facile** pour ne pas décourager les débutants : même col du jour, mais en QCM (4 propositions, dont 3 leurres du même massif), avec le massif donné d'entrée. Score partagé marqué « facile ».
+- [ ] **Carte postale à la révélation** : photo du sommet + crédit, une anecdote, et parfois un easter egg (« le créateur a crampé à 2 km du sommet du Tourmalet »).
+  - Photos : récupérées automatiquement depuis Wikimedia Commons à partir de l'image de l'infobox (29 cols sur 32), avec auteur et licence (CC BY-SA : crédit obligatoire).
+  - Anecdotes et easter eggs : fichier écrit à la main `data/recits.json` (`{ id: { anecdote, clin_doeil } }`), jamais généré. Premier jet des anecdotes à partir de Wikipédia, relu à la main ; easter eggs écrits par le créateur.
+  - Place à l'écran : panneau de droite en fin de partie ; la liste des essais s'y résume en une ligne de pastilles pour garder l'écran unique.
+- [ ] **Mode photo** (V2) : deviner le col depuis la vue au sommet (panneau flouté), comme jeu du jour séparé, ou comme dernier indice (photo floutée).
 
 ## V2 : rétention (si la V1 prend)
 

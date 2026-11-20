@@ -22,22 +22,37 @@ export function normaliser(s: string): string {
 
 const MOTS_VIDES = new Set(['col', 'du', 'de', 'des', 'la', 'le', 'les', 'l', 'd', 'mont', 'cote', 'pas', 'montee', 'a']);
 
-/** Cols dont le nom contient tous les mots tapés (début de mot), les plus pertinents d'abord. */
-export function suggestions<T extends { nom: string }>(saisie: string, cols: T[], max = 6): T[] {
-	const mots = normaliser(saisie).split(' ').filter(Boolean);
+export type Suggestion<T> = { col: T; parMassif: boolean };
+
+/** Cols correspondant à la saisie, par ordre de pertinence :
+ *  0. un mot significatif du nom commence par la saisie (« galib » -> Galibier)
+ *  1. tous les mots tapés commencent un mot du nom (y compris « col », « de »…)
+ *  2. le nom contient la saisie n'importe où (« lomb » -> Colombière)
+ *  3. le massif commence par la saisie (« alp » -> tous les cols des Alpes), signalé par `parMassif`. */
+export function suggestions<T extends { nom: string; massif?: string }>(saisie: string, cols: T[], max = 40): Suggestion<T>[] {
+	const q = normaliser(saisie);
+	const mots = q.split(' ').filter(Boolean);
 	if (!mots.length) return [];
+	const debutDeMot = (texte: string, sauf = new Set<string>()) =>
+		mots.every((m) => normaliser(texte).split(' ').some((n) => !sauf.has(n) && n.startsWith(m)));
 	return cols
-		.map((c) => {
-			const motsNom = normaliser(c.nom).split(' ');
-			const ok = mots.every((m) => motsNom.some((n) => n.startsWith(m)));
-			// bonus quand un mot « significatif » (pas « col », « de »…) commence par la saisie
-			const fort = motsNom.some((n) => !MOTS_VIDES.has(n) && n.startsWith(mots[0]));
-			return { c, ok, score: (fort ? 0 : 1) * 100 + motsNom.length };
+		.map((col) => {
+			const nom = normaliser(col.nom);
+			const rang = debutDeMot(col.nom, MOTS_VIDES)
+				? 0
+				: debutDeMot(col.nom)
+					? 1
+					: nom.includes(q)
+						? 2
+						: col.massif && debutDeMot(col.massif)
+							? 3
+							: -1;
+			return { col, rang, mots: nom.split(' ').length };
 		})
-		.filter((x) => x.ok)
-		.sort((a, b) => a.score - b.score || a.c.nom.localeCompare(b.c.nom, 'fr'))
+		.filter((x) => x.rang >= 0)
+		.sort((a, b) => a.rang - b.rang || (a.rang < 2 ? a.mots - b.mots : 0) || a.col.nom.localeCompare(b.col.nom, 'fr'))
 		.slice(0, max)
-		.map((x) => x.c);
+		.map((x) => ({ col: x.col, parMassif: x.rang === 3 }));
 }
 
 const FLECHES = ['⬆️', '↗️', '➡️', '↘️', '⬇️', '↙️', '⬅️', '↖️'];
