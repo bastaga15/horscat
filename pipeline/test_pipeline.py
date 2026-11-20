@@ -59,6 +59,7 @@ def test_infobox_col():
     ib = wiki.parse_infobox(txt)
     assert ib["altitude"] == 2115 and ib["lon"] == pytest.approx(0.145, abs=1e-3)
     assert ib["versants"][0] == {"depart": "Luz-Saint-Sauveur", "km": 18.3, "pente_moy": 7.7, "pente_max": 10.2}
+    assert ib["image"] is None
     assert ib["versants"][1]["depart"] == "Sainte-Marie-de-Campan" and ib["versants"][1]["pente_moy"] is None
     assert wiki.parse_infobox("pas d'infobox") is None
 
@@ -80,3 +81,14 @@ def test_despike_tunnel():
     assert out[:3] == z[:3] and out[-2:] == z[-2:]
     assert all(abs(b - a) <= 20 for a, b in zip(out, out[1:]))
     assert despike([1000, 1010, 1020]) == ([1000, 1010, 1020], 0)
+
+
+def test_zone_et_difficulte():
+    from build_cols import noter_difficulte, zone
+    assert zone({"massif": "Alpes", "departement": "Vaucluse"}) == "Alpes du Sud et Provence"
+    assert zone({"massif": "Alpes", "departement": "Savoie"}) == "Alpes du Nord"
+    assert zone({"massif": "Jura", "departement": "Ain"}) == "Jura"
+    cols = [{"id": str(i), "annees_tour": [1990] * i, "vues_wiki_12m": 100 * i} for i in range(6)]
+    noter_difficulte(cols)
+    assert [c["difficulte"] for c in cols] == [3, 3, 2, 2, 1, 1]  # les plus connus = faciles
+    assert cols[5]["notoriete"] == 100 and cols[0]["notoriete"] == 0

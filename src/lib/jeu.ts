@@ -68,19 +68,54 @@ export function carre(i: IndiceClient): string {
 	return '🟥';
 }
 
-export function textePartage(numero: number, essais: IndiceClient[], essaisMax: number, nbIndices: number, url: string): string {
-	const gagne = essais.some((e) => e.trouve);
-	const lignes = essais.map((e) => (e.trouve ? carre(e) : `${carre(e)} ${flecheEmoji(e.cap)} ${e.distanceKm} km`));
-	const titre = `HorsCat n°${numero} · ${gagne ? essais.length : 'X'}/${essaisMax}${nbIndices ? ` · 💡${nbIndices}` : ''} 🏔️`;
-	return [titre, ...lignes, url].join('\n');
+export type Mode = 'classique' | 'facile';
+
+/** Points selon l'essai gagnant (1er, 2e, 3e), moins le coût des indices pris ; 0 si raté. */
+export const POINTS_ESSAI: Record<Mode, number[]> = { classique: [100, 70, 40], facile: [30, 15] };
+export const POINTS_MIN = 5;
+
+export function points(mode: Mode, essais: IndiceClient[], bonus: Bonus[]): number {
+	const rang = essais.findIndex((e) => e.trouve);
+	if (rang < 0) return 0;
+	return Math.max(POINTS_MIN, POINTS_ESSAI[mode][rang] - bonus.reduce((s, b) => s + b.cout, 0));
+}
+
+/** Ce que rapporterait une bonne réponse au prochain essai. */
+export function pointsEnJeu(mode: Mode, essais: IndiceClient[], bonus: Bonus[]): number {
+	const base = POINTS_ESSAI[mode][essais.length] ?? 0;
+	return Math.max(POINTS_MIN, base - bonus.reduce((s, b) => s + b.cout, 0));
+}
+
+export function textePartage(p: { numero: number; mode: Mode; essais: IndiceClient[]; essaisMax: number; bonus: Bonus[]; url: string }): string {
+	const gagne = p.essais.some((e) => e.trouve);
+	const lignes = p.essais.map((e) => (e.trouve ? carre(e) : `${carre(e)} ${flecheEmoji(e.cap)} ${e.distanceKm} km`));
+	const titre = [
+		`HorsCat n°${p.numero}${p.mode === 'facile' ? ' (facile)' : ''}`,
+		`${gagne ? p.essais.length : 'X'}/${p.essaisMax}`,
+		...(p.bonus.length ? [`💡${p.bonus.length}`] : []),
+		`${points(p.mode, p.essais, p.bonus)} pts 🏔️`
+	].join(' · ');
+	return [titre, ...lignes, p.url].join('\n');
 }
 
 /** Ce que le serveur dévoile en fin de partie (voir `revelation` dans lib/server/jeu.ts). */
-export type Revelation = { nom: string; massif: string; altitude: number; depart: string; piedAltitude: number; source: string };
+export type Photo = { url: string; page: string; auteur: string; licence: string };
+export type Revelation = {
+	nom: string;
+	massif: string;
+	altitude: number;
+	depart: string;
+	categorie: string;
+	piedAltitude: number;
+	source: string;
+	photo: Photo | null;
+	anecdote: string | null;
+	clinDoeil: string | null;
+};
 
 // --- Persistance locale (stats, partie en cours) ---------------------------------
-export type Bonus = { libelle: string; valeur: string };
-export type Partie = { numero: number; essais: IndiceClient[]; bonus: Bonus[]; revelation: Revelation | null };
+export type Bonus = { cle: string; libelle: string; valeur: string; cout: number };
+export type Partie = { numero: number; mode: Mode; essais: IndiceClient[]; bonus: Bonus[]; revelation: Revelation | null };
 /** dernierCompte : dernière carte comptée, pour ne jamais compter deux fois (rejouer, recharger). */
 export type Stats = {
 	jouees: number;
@@ -92,7 +127,7 @@ export type Stats = {
 	repartition: number[];
 };
 
-const clePartie = (numero: number) => `horscat:partie:${numero}`;
+const clePartie = (numero: number, mode: Mode = 'classique') => `horscat:partie:${numero}${mode === 'facile' ? ':facile' : ''}`;
 const CLE_STATS = 'horscat:stats';
 export const statsVides = (essaisMax: number): Stats => ({
 	jouees: 0,
@@ -120,14 +155,16 @@ function ecrire(cle: string, v: unknown) {
 	}
 }
 
-export function chargerPartie(numero: number): Partie {
-	const p = lire<Partie>(clePartie(numero));
-	return { numero, essais: p?.essais ?? [], bonus: p?.bonus ?? [], revelation: p?.revelation ?? null };
+export function chargerPartie(numero: number, mode: Mode = 'classique'): Partie {
+	const p = lire<Partie>(clePartie(numero, mode));
+	// une ancienne sauvegarde sans `cle` d'indice est ignorée (format d'avant les indices au choix)
+	const bonus = (p?.bonus ?? []).filter((b) => b.cle);
+	return { numero, mode, essais: p?.essais ?? [], bonus, revelation: p?.revelation ?? null };
 }
-export const sauverPartie = (p: Partie) => ecrire(clePartie(p.numero), p);
-export function effacerPartie(numero: number) {
+export const sauverPartie = (p: Partie) => ecrire(clePartie(p.numero, p.mode), p);
+export function effacerPartie(numero: number, mode: Mode = 'classique') {
 	try {
-		localStorage.removeItem(clePartie(numero));
+		localStorage.removeItem(clePartie(numero, mode));
 	} catch {
 		/* stockage bloqué */
 	}

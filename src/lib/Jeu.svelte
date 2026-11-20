@@ -1,7 +1,8 @@
-<!-- Une partie complète (col du jour ou archive). Les données viennent de donneesJeu() côté serveur. -->
+<!-- Une partie complète (col du jour ou archive), en mode classique ou facile. Données : donneesJeu() côté serveur. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
+	import CartePostale from '#lib/CartePostale.svelte';
 	import ProfilCol from '#lib/ProfilCol.svelte';
 	import Recherche from '#lib/Recherche.svelte';
 	import { CARTE, LEGENDE } from '#lib/theme.ts';
@@ -11,10 +12,13 @@
 		chargerStats,
 		effacerPartie,
 		enregistrerFin,
+		points,
+		pointsEnJeu,
 		sauverPartie,
 		textePartage,
 		type Bonus,
 		type IndiceClient,
+		type Mode,
 		type Revelation,
 		type Stats
 	} from '#lib/jeu.ts';
@@ -23,8 +27,10 @@
 		numero: number;
 		date: string;
 		aujourdhui: boolean;
+		niveau: number;
 		essaisMax: number;
-		nbIndices: number;
+		essaisFacile: number;
+		indices: { cle: string; libelle: string; cout: number }[];
 		msAvantMinuit: number;
 		profil: number[];
 		stats: { km: number; dPlus: number; penteMoy: number; penteMax: number | null };
@@ -32,9 +38,11 @@
 	};
 	let { data }: { data: Donnees } = $props();
 
+	let mode = $state<Mode>('classique');
 	let essais = $state<IndiceClient[]>([]);
 	let bonus = $state<Bonus[]>([]);
 	let revelation = $state<Revelation | null>(null);
+	let facile = $state<{ massif: string; choix: { id: string; nom: string }[] } | null>(null);
 	let stats = $state<Stats | null>(null);
 	let pret = $state(false);
 	let envoi = $state(false);
@@ -43,17 +51,46 @@
 	let confirmeAbandon = $state(false);
 	let resteMs = $state(0);
 
+	const max = $derived(mode === 'facile' ? data.essaisFacile : data.essaisMax);
 	const gagne = $derived(essais.some((e) => e.trouve));
 	const fini = $derived(revelation !== null);
-	const abandon = $derived(fini && !gagne && essais.length < data.essaisMax);
+	const abandon = $derived(fini && !gagne && essais.length < max);
+	const pts = $derived(points(mode, essais, bonus));
+	const enJeu = $derived(pointsEnJeu(mode, essais, bonus));
+	// en mode facile, le massif est donné d'entrée (sans coût)
+	const indicesVisibles = $derived<Bonus[]>(
+		mode === 'facile' && facile ? [{ cle: 'massif', libelle: 'Massif', valeur: facile.massif, cout: 0 }, ...bonus] : bonus
+	);
+	const NIVEAUX = ['', 'Facile', 'Moyen', 'Expert'];
 	const fmt = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
-	const dateCarte = $derived(new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${data.date}T12:00:00Z`)).replace(/^1 /, '1er '));
+	const dateCarte = $derived(
+		new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${data.date}T12:00:00Z`)).replace(/^1 /, '1er ')
+	);
 
-	onMount(() => {
-		const p = chargerPartie(data.numero);
+	function charger(m: Mode) {
+		mode = m;
+		const p = chargerPartie(data.numero, m);
 		essais = p.essais;
 		bonus = p.bonus;
 		revelation = p.revelation;
+		erreur = '';
+		confirmeAbandon = false;
+		if (m === 'facile' && !facile) appel('facile', {}).then((res) => res && (facile = res));
+		try {
+			localStorage.setItem('horscat:mode', m);
+		} catch {
+			/* stockage bloqué */
+		}
+	}
+
+	onMount(() => {
+		let m: Mode = 'classique';
+		try {
+			if (localStorage.getItem('horscat:mode') === 'facile') m = 'facile';
+		} catch {
+			/* stockage bloqué */
+		}
+		charger(m);
 		stats = chargerStats(data.essaisMax);
 		pret = true;
 
@@ -64,9 +101,9 @@
 		return () => clearInterval(t);
 	});
 
-	const sauver = () => sauverPartie({ numero: data.numero, essais, bonus, revelation });
+	const sauver = () => sauverPartie({ numero: data.numero, mode, essais, bonus, revelation });
 
-	/** Appel à l'API du jeu ; lève une erreur lisible par le joueur. */
+	/** Appel à l'API du jeu ; renvoie null et affiche une erreur lisible en cas d'échec. */
 	async function appel(route: string, corps: object) {
 		envoi = true;
 		erreur = '';
@@ -89,12 +126,13 @@
 
 	function terminer(r: Revelation, trouve: boolean) {
 		revelation = r;
-		// seules les parties du jour comptent ; une archive affiche les stats sans les modifier
-		stats = data.aujourdhui ? enregistrerFin(data.essaisMax, data.numero, trouve, essais.length) : chargerStats(data.essaisMax);
+		// seul le col du jour en mode classique compte ; archives et mode facile affichent les stats sans les modifier
+		const compte = data.aujourdhui && mode === 'classique';
+		stats = compte ? enregistrerFin(data.essaisMax, data.numero, trouve, essais.length) : chargerStats(data.essaisMax);
 	}
 
 	function rejouer() {
-		effacerPartie(data.numero);
+		effacerPartie(data.numero, mode);
 		essais = [];
 		bonus = [];
 		revelation = null;
@@ -102,15 +140,16 @@
 	}
 
 	async function proposer(c: { id: string }) {
-		const res = await appel('essai', { id: c.id, rang: essais.length + 1 });
+		const res = await appel('essai', { id: c.id, rang: essais.length + 1, mode });
 		if (!res) return;
 		essais = [...essais, res.indice];
 		if (res.revelation) terminer(res.revelation, res.indice.trouve);
 		sauver();
 	}
 
-	async function demanderIndice() {
-		const res = await appel('indice', { rang: bonus.length + 1 });
+	async function prendreIndice(cle: string) {
+		if (bonus.some((b) => b.cle === cle)) return;
+		const res = await appel('indice', { cle });
 		if (!res) return;
 		bonus = [...bonus, res];
 		sauver();
@@ -129,7 +168,7 @@
 	}
 
 	async function partager() {
-		const texte = textePartage(data.numero, essais, data.essaisMax, bonus.length, page.url.origin);
+		const texte = textePartage({ numero: data.numero, mode, essais, essaisMax: max, bonus, url: page.url.origin });
 		try {
 			if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: texte });
 			else {
@@ -167,6 +206,10 @@
 			<div class="cartouche" class:archive={!data.aujourdhui}>
 				<p class="numero">Carte n°{data.numero}</p>
 				<p class="date">{data.aujourdhui ? dateCarte : `Archive du ${dateCarte}`}</p>
+				<p class="niveau" aria-label="Difficulté : {NIVEAUX[data.niveau]}">
+					<span aria-hidden="true">{'▲'.repeat(data.niveau)}<span class="vide">{'▲'.repeat(3 - data.niveau)}</span></span>
+					{NIVEAUX[data.niveau]}
+				</p>
 			</div>
 		</nav>
 	</header>
@@ -183,9 +226,9 @@
 				<div><dt>Pente moyenne</dt><dd>{fmt(data.stats.penteMoy)} %</dd></div>
 				<div><dt>Max sur 1 km</dt><dd>{fmt(data.stats.penteMax ?? 0)} %</dd></div>
 			</dl>
-			{#if bonus.length && !revelation}
+			{#if indicesVisibles.length && !revelation}
 				<ul class="bonus" aria-label="Indices obtenus">
-					{#each bonus as b (b.libelle)}<li><span>{b.libelle}</span> {b.valeur}</li>{/each}
+					{#each indicesVisibles as b (b.cle)}<li><span>{b.libelle}</span> {b.valeur}</li>{/each}
 				</ul>
 			{/if}
 		</div>
@@ -214,56 +257,54 @@
 	<aside class="panneau">
 		{#if pret}
 			{#if !fini}
+				<div class="modes" role="group" aria-label="Mode de jeu">
+					<button aria-pressed={mode === 'classique'} onclick={() => charger('classique')}>Classique</button>
+					<button aria-pressed={mode === 'facile'} onclick={() => charger('facile')}>Facile</button>
+				</div>
+
 				<section aria-label="Ton essai">
 					<p class="compteur">
-						Essai {essais.length + 1} sur {data.essaisMax}
+						<span>Essai {essais.length + 1} sur {max} · <strong>{enJeu} pts</strong> en jeu</span>
 						<span aria-hidden="true">
-							{#each Array(data.essaisMax) as _, i (i)}<span class="pic" class:utilise={i < essais.length}>▲</span>{/each}
+							{#each Array(max) as _, i (i)}<span class="pic" class:utilise={i < essais.length}>▲</span>{/each}
 						</span>
 					</p>
-					<Recherche cols={data.cols} exclus={essais.map((e) => e.id)} desactive={envoi} onchoix={proposer} />
-					<div class="secondaires">
-						<button onclick={demanderIndice} disabled={envoi || bonus.length >= data.nbIndices}>
-							{bonus.length >= data.nbIndices ? 'Plus d’indice' : `Un indice (${bonus.length + 1}/${data.nbIndices})`}
-						</button>
+
+					{#if mode === 'classique'}
+						<Recherche cols={data.cols} exclus={essais.map((e) => e.id)} desactive={envoi} onchoix={proposer} />
+						<div class="indices" role="group" aria-label="Indices (chacun coûte des points)">
+							{#each data.indices as i (i.cle)}
+								{@const pris = bonus.some((b) => b.cle === i.cle)}
+								<button onclick={() => prendreIndice(i.cle)} disabled={envoi || pris} aria-pressed={pris}>
+									<span>{i.libelle}</span><small>−{i.cout} pts</small>
+								</button>
+							{/each}
+						</div>
+					{:else if facile}
+						<div class="qcm" role="group" aria-label="Quatre propositions">
+							{#each facile.choix as c (c.id)}
+								{@const tente = essais.some((e) => e.id === c.id)}
+								<button onclick={() => proposer(c)} disabled={envoi || tente} class:rate={tente}>{c.nom}</button>
+							{/each}
+						</div>
+					{:else}
+						<p class="chargement">Préparation des propositions…</p>
+					{/if}
+
+					<div class="pied-jeu">
+						{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 						<button class="abandon" class:confirme={confirmeAbandon} onclick={abandonner} disabled={envoi}>
 							{confirmeAbandon ? 'Sûr ? Voir la réponse' : 'Abandonner'}
 						</button>
 					</div>
-					{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 				</section>
-			{:else}
-				<section class="fin" aria-live="polite">
-					<h2>{titreFin}</h2>
-					<p>
-						{#if gagne}{revelation?.nom}, {revelation?.altitude} m.{:else}C'était {revelation?.nom} ({revelation?.altitude} m).{/if}
-						<a href={revelation?.source} target="_blank" rel="noopener">Fiche Wikipédia</a>
-					</p>
-					<button class="partager" onclick={partager}>{copie ? 'Copié, à toi de le coller !' : 'Partager mon score'}</button>
-					<p class="prochain">
-						{#if data.aujourdhui}Prochain col dans <strong>{hms(resteMs)}</strong>{:else}Archive : ne compte pas dans tes stats.{/if}
-						<button class="rejouer" onclick={rejouer}>Rejouer</button>
-					</p>
-					{#if stats}
-						<dl class="stats">
-							<div><dt>Parties</dt><dd>{stats.jouees}</dd></div>
-							<div><dt>Victoires</dt><dd>{stats.jouees ? Math.round((stats.gagnees / stats.jouees) * 100) : 0} %</dd></div>
-							<div><dt>Série</dt><dd>{stats.serie}</dd></div>
-							<div><dt>Record</dt><dd>{stats.meilleureSerie}</dd></div>
-						</dl>
-					{/if}
-				</section>
-			{/if}
 
-			{#if essais.length}
-				<ol class="essais" aria-label="Tes essais">
-					{#each essais as e, i (e.id)}
-						<li class:trouve={e.trouve}>
-							<span class="pastille" style:background={couleur(e)} aria-hidden="true"></span>
-							<span class="nom"><span class="rang">{i + 1}.</span> {e.nom}</span>
-							{#if e.trouve}
-								<span class="bravo">C'est lui !</span>
-							{:else}
+				{#if essais.length}
+					<ol class="essais" aria-label="Tes essais">
+						{#each essais as e, i (e.id)}
+							<li>
+								<span class="pastille" style:background={couleur(e)} aria-hidden="true"></span>
+								<span class="nom"><span class="rang">{i + 1}.</span> {e.nom}</span>
 								<span class="dist">{e.distanceKm} km</span>
 								<span class="boussole" role="img" aria-label="Le bon col est vers {versOu(e.cap)}">
 									<svg viewBox="-12 -12 24 24" width="26" height="26" style:transform="rotate({e.cap}deg)">
@@ -277,23 +318,54 @@
 											? 'plus haut'
 											: 'plus bas'}{/if}{#if e.memeMassif}<span class="massif">Bon massif</span>{/if}
 								</span>
+							</li>
+						{/each}
+					</ol>
+				{/if}
+			{:else if revelation}
+				<section class="fin" aria-live="polite">
+					<div class="resume">
+						<div class="titre-fin">
+							<h2>{titreFin}</h2>
+							<p class="score"><strong>{pts}</strong> pts</p>
+						</div>
+						<p class="ligne-essais">
+							{#each essais as e (e.id)}<span class="pastille" style:background={couleur(e)} title={e.nom}></span>{/each}
+							{#if bonus.length}<span>💡 {bonus.length} indice{bonus.length > 1 ? 's' : ''}</span>{/if}
+							{#if mode === 'facile'}<span class="etiquette">Mode facile</span>{/if}
+							<a href={revelation.source} target="_blank" rel="noopener">Fiche Wikipédia</a>
+						</p>
+						<div class="actions">
+							<button class="partager" onclick={partager}>{copie ? 'Copié, colle-le à tes potes !' : 'Partager mon score'}</button>
+							<button class="rejouer" onclick={rejouer}>Rejouer</button>
+						</div>
+						<p class="prochain">
+							{#if data.aujourdhui}Prochain col dans <strong>{hms(resteMs)}</strong>{:else}Archive : ne compte pas dans tes stats.{/if}
+							{#if stats && stats.jouees}
+								<span class="stats-ligne">
+									{stats.jouees} partie{stats.jouees > 1 ? 's' : ''} · {Math.round((stats.gagnees / stats.jouees) * 100)} % · série {stats.serie} · record {stats.meilleureSerie}
+								</span>
 							{/if}
-						</li>
-					{/each}
-				</ol>
+						</p>
+					</div>
+					<CartePostale col={revelation} numero={data.numero} date={data.date} remplir />
+				</section>
 			{/if}
 		{/if}
 	</aside>
 
-	<footer>Données : © contributeurs OpenStreetMap (ODbL), altimétrie © IGN, Wikipédia (CC BY-SA).</footer>
+	<footer>Données : © contributeurs OpenStreetMap (ODbL), altimétrie © IGN, Wikipédia (CC BY-SA), photos Wikimedia Commons.</footer>
 </div>
 
 <div id="regles" popover>
 	<h2>Comment jouer</h2>
 	<p>Un col français par jour, tiré du Tour de France. Trois essais pour le trouver à partir de son profil.</p>
 	<p>Après chaque essai : la distance jusqu'au bon col, la direction à suivre (la flèche pointe vers lui) et s'il est plus haut ou plus bas.</p>
-	<p>Bloqué ? Demande un indice : la catégorie, puis le massif, puis l'altitude du sommet, puis la ville de départ. Ils sont gratuits mais comptés dans ton score (💡).</p>
-	<p>Le profil est celui du versant le plus dur. Les altitudes sont comptées depuis le pied.</p>
+	<p>
+		Points : 100 au premier essai, 70 au deuxième, 40 au troisième. Les indices se paient : difficulté −10, massif −15, sommet −20, départ −40.
+	</p>
+	<p>Mode facile : le massif est donné, quatre propositions, deux essais. Ça ne compte pas dans tes stats.</p>
+	<p>Facile le lundi, de plus en plus dur jusqu'au week-end.</p>
 	<button popovertarget="regles" popovertargetaction="hide">Compris</button>
 </div>
 
@@ -319,15 +391,15 @@
 		inline-size: auto;
 		mix-blend-mode: multiply; /* le fond blanc du logo se fond dans le papier */
 	}
+	.accueil {
+		display: flex;
+	}
 	.tete-droite {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: flex-end;
 		gap: 0 16px;
-	}
-	.accueil {
-		display: flex;
 	}
 	.lien {
 		padding: 0;
@@ -341,9 +413,6 @@
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
-	.cartouche.archive {
-		background: var(--papier-fonce);
-	}
 	.cartouche {
 		padding: 6px 12px;
 		border: 2px solid var(--encre);
@@ -351,6 +420,9 @@
 		background: var(--carton);
 		text-align: end;
 		box-shadow: 3px 3px 0 var(--encre);
+	}
+	.cartouche.archive {
+		background: var(--papier-fonce);
 	}
 	.cartouche p {
 		margin: 0;
@@ -361,9 +433,18 @@
 		font-size: 1.2rem;
 		line-height: 1.1;
 	}
-	.date {
+	.date,
+	.niveau {
 		color: var(--discret);
 		font-size: 0.85rem;
+		line-height: 1.25;
+	}
+	.niveau {
+		font-weight: 700;
+		color: var(--encre-douce);
+	}
+	.niveau .vide {
+		color: var(--filet);
 	}
 
 	.planche {
@@ -462,13 +543,38 @@
 		flex-direction: column;
 		gap: 12px;
 	}
+	.modes {
+		display: flex;
+		align-self: start;
+		padding: 3px;
+		background: var(--papier-fonce);
+		border: 1.5px solid var(--encre);
+		border-radius: 999px;
+	}
+	.modes button {
+		min-block-size: 36px;
+		padding: 0 16px;
+		font-weight: 700;
+		color: var(--encre-douce);
+		background: none;
+		border: 0;
+		border-radius: 999px;
+	}
+	.modes button[aria-pressed='true'] {
+		color: var(--carton);
+		background: var(--encre);
+	}
 	.compteur {
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
+		gap: 8px;
 		margin: 0 0 8px;
 		font-weight: 700;
-		font-size: 1.1rem;
+		font-size: 1.05rem;
+	}
+	.compteur strong {
+		font-style: italic;
 	}
 	.pic {
 		margin-inline-start: 4px;
@@ -477,23 +583,76 @@
 	.pic.utilise {
 		color: var(--encre);
 	}
-	.secondaires {
-		display: flex;
-		gap: 8px;
+	.indices {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 6px;
 		margin-block-start: 10px;
 	}
-	.secondaires button {
-		flex: 1;
-		min-block-size: 44px;
+	.indices button {
+		display: grid;
+		gap: 0;
+		min-block-size: 48px;
+		padding: 4px 6px;
 		font-weight: 700;
 		color: var(--encre);
 		background: var(--carton);
 		border: 1.5px solid var(--encre);
 		border-radius: var(--rayon);
 	}
-	.secondaires button:disabled {
-		opacity: 0.45;
+	.indices small {
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--rouge);
+	}
+	.indices button[aria-pressed='true'] {
+		background: var(--jaune);
+		opacity: 0.7;
+	}
+	.indices button:disabled {
 		cursor: default;
+	}
+	.qcm {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+	}
+	.qcm button {
+		min-block-size: 56px;
+		padding: 6px 10px;
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: var(--encre);
+		background: var(--carton);
+		border: 2px solid var(--encre);
+		border-radius: var(--rayon);
+		box-shadow: 2px 2px 0 var(--encre);
+	}
+	.qcm button.rate {
+		color: var(--discret);
+		text-decoration: line-through;
+		box-shadow: none;
+		border-color: var(--filet);
+	}
+	.chargement {
+		color: var(--discret);
+	}
+	.pied-jeu {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-block-start: 10px;
+	}
+	.abandon {
+		margin-inline-start: auto;
+		min-block-size: 40px;
+		padding: 0 14px;
+		font-weight: 700;
+		color: var(--encre-douce);
+		background: none;
+		border: 1.5px solid var(--filet);
+		border-radius: var(--rayon);
 	}
 	.abandon.confirme {
 		color: var(--carton);
@@ -501,7 +660,7 @@
 		border-color: var(--rouge);
 	}
 	.erreur {
-		margin: 10px 0 0;
+		margin: 0;
 		color: var(--rouge);
 		font-weight: 600;
 	}
@@ -525,13 +684,9 @@
 		border-radius: var(--rayon);
 		animation: arrivee 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 	}
-	.essais li.trouve {
-		grid-template-areas: 'pastille nom dist boussole';
-		border: 2px solid var(--vert);
-		background: oklch(0.95 0.05 145);
-	}
 	.pastille {
 		grid-area: pastille;
+		display: inline-block;
 		inline-size: 14px;
 		block-size: 14px;
 		border-radius: 50%;
@@ -576,12 +731,6 @@
 		background: var(--jaune);
 		border-radius: 999px;
 	}
-	.bravo {
-		grid-column: 3 / -1;
-		font-weight: 800;
-		font-style: italic;
-		color: oklch(0.42 0.12 148);
-	}
 	@keyframes arrivee {
 		from {
 			opacity: 0;
@@ -590,30 +739,69 @@
 	}
 
 	.fin {
-		padding: 16px 18px;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+	.resume {
+		padding: 12px 16px;
 		background: var(--carton);
 		border: 2px solid var(--encre);
 		border-radius: var(--rayon);
 	}
-	.fin h2 {
+	.titre-fin {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px;
+	}
+	.titre-fin h2 {
 		margin: 0;
-		font-size: 1.7rem;
+		font-size: 1.6rem;
 		font-weight: 800;
 		font-style: italic;
 		line-height: 1.1;
 	}
-	.fin > p {
-		margin: 4px 0 0;
+	.score {
+		margin: 0;
+		white-space: nowrap;
+		font-weight: 700;
 	}
-	.fin a {
+	.score strong {
+		font-size: 1.8rem;
+		font-weight: 800;
+		font-style: italic;
+		font-variant-numeric: tabular-nums;
+	}
+	.ligne-essais {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 10px;
+		margin: 4px 0 0;
+		font-size: 0.9rem;
+		color: var(--encre-douce);
+	}
+	.ligne-essais a {
+		margin-inline-start: auto;
 		color: var(--bleu);
 		font-weight: 600;
 	}
+	.etiquette {
+		padding: 0 8px;
+		font-weight: 700;
+		background: var(--papier-fonce);
+		border-radius: 999px;
+	}
+	.actions {
+		display: flex;
+		gap: 8px;
+		margin-block: 10px 6px;
+	}
 	.partager {
-		inline-size: 100%;
-		min-block-size: 52px;
-		margin-block: 14px 4px;
-		font-size: 1.2rem;
+		flex: 1;
+		min-block-size: 48px;
+		font-size: 1.15rem;
 		font-weight: 800;
 		font-style: italic;
 		color: var(--encre);
@@ -626,36 +814,30 @@
 		transform: translate(2px, 2px);
 		box-shadow: 1px 1px 0 var(--encre);
 	}
-	.prochain {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		margin: 0;
-		color: var(--encre-douce);
-	}
 	.rejouer {
-		flex: none;
-		min-block-size: 40px;
-		padding: 0 14px;
+		min-block-size: 48px;
+		padding: 0 16px;
 		font-weight: 700;
 		color: var(--encre);
 		background: none;
 		border: 1.5px solid var(--encre);
 		border-radius: var(--rayon);
 	}
+	.prochain {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 2px 12px;
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--encre-douce);
+	}
 	.prochain strong {
 		font-variant-numeric: tabular-nums;
 		color: var(--encre);
 	}
-	.stats {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 8px;
-		margin: 10px 0 0;
-		padding-block-start: 10px;
-		border-block-start: 1px solid var(--filet);
-		text-align: center;
+	.stats-ligne {
+		color: var(--discret);
 	}
 
 	footer {
@@ -701,7 +883,7 @@
 		.ecran {
 			block-size: 100dvh;
 			max-inline-size: 1360px;
-			grid-template-columns: minmax(0, 1.6fr) minmax(340px, 1fr);
+			grid-template-columns: minmax(0, 1.6fr) minmax(360px, 1fr);
 			grid-template-rows: auto minmax(0, 1fr) auto;
 			grid-template-areas: 'tete tete' 'planche panneau' 'pied pied';
 			gap: 12px 28px;
@@ -721,6 +903,11 @@
 		.panneau {
 			min-block-size: 0;
 			padding-block-start: 4px;
+		}
+		/* la carte postale prend la hauteur restante : sa photo s'étire ou se tasse */
+		.fin {
+			flex: 1;
+			min-block-size: 0;
 		}
 	}
 

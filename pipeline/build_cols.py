@@ -4,6 +4,8 @@ Usage : python build_cols.py
 Les réponses Wikipédia / BRouter / IGN sont mises en cache dans pipeline/.cache/.
 """
 import json, math, re, sys, time, unicodedata
+from datetime import date, timedelta
+from urllib.parse import quote
 from pathlib import Path
 import requests
 import wiki
@@ -16,7 +18,7 @@ STEP = 100  # m entre deux points du profil
 
 # --- Curation manuelle -------------------------------------------------------
 QUOTAS = {"Alpes": 11, "Pyrénées": 9, "Massif central": 3, "Vosges": 3, "Jura": 3}
-FORCER = {"Mont Ventoux", "Puy de Dôme", "Pas de Peyrol"}  # noms (colonne « Ascension » des listes) ajoutés d'office
+FORCER = {"Mont Ventoux", "Puy de Dôme", "Pas de Peyrol", "col d'Izoard", "col de Vars"}  # noms (colonne « Ascension » des listes) ajoutés d'office
 EXCLURE = set()                     # noms à écarter
 VERSANT = {                         # nom -> ville de départ imposée (sinon : versant au plus fort D+)
     "Mont Ventoux": "Bédoin",
@@ -28,6 +30,12 @@ VERSANT_MANUEL = {                  # cols sans versant exploitable sur Wikipéd
     # On enchaîne donc les voies OSM de la route, de La Font de l'Arbre au sommet. km=None : tout le tracé.
     "Puy de Dôme": {"depart": "Orcines", "km": None, "pente_moy": None, "pente_max": None,
                     "osm_ways": [302749564, 1204679025, 1204679026, 256294430, 226352324, 1185916632, 302428400]},
+}
+ZONE_FORCEE = {                     # cols à cheval sur deux zones : on suit le versant choisi
+    "col du Galibier": "Alpes du Nord",  # versant de Valloire (Savoie)
+}
+DIFFICULTE_FORCEE = {               # 1 facile, 2 moyen, 3 expert
+    "Mont Ventoux": 1,  # sa page « Cyclisme au mont Ventoux » est moins vue que la montagne elle-même
 }
 CORRECTIONS = {                     # chiffres Wikipédia faux, remplacés par des valeurs relevées à la main (Climbfinder, 11/2026)
     "col des Saisies": {"km": 14.6, "pente_moy": 5.5},
@@ -180,6 +188,82 @@ def candidats(complet):
             yield {**c, "titre": titre, "infobox": ib, "versant": v}
 
 
+# Les Alpes en deux zones : « Alpes » seul rangeait le Ventoux avec les géants savoyards, et une zone
+# « Autres » trahirait les cols isolés. Le sud correspond à la région Provence-Alpes-Côte d'Azur (+ Drôme).
+ALPES_SUD = {"Hautes-Alpes", "Alpes-de-Haute-Provence", "Alpes-Maritimes", "Vaucluse", "Drôme", "Var", "Bouches-du-Rhône", "Piémont", "Italie"}
+
+
+def zone(c):
+    if c.get("nom") in ZONE_FORCEE:
+        return ZONE_FORCEE[c["nom"]]
+    if c["massif"] != "Alpes":
+        return c["massif"]
+    return "Alpes du Sud et Provence" if c.get("departement") in ALPES_SUD else "Alpes du Nord"
+
+
+def get_poli(url, params=None):
+    """GET avec pause et nouvelles tentatives sur 429/5xx (APIs Wikimedia)."""
+    for attempt in range(5):
+        r = requests.get(url, params=params, headers=UA, timeout=30)
+        if r.status_code not in (429, 502, 503, 504):
+            break
+        time.sleep(int(r.headers.get("Retry-After", 0) or 0) or 2 ** (attempt + 1))
+    time.sleep(0.3)
+    return r
+
+
+def vues_wikipedia(titre):
+    """Vues de la page Wikipédia FR sur les 12 derniers mois complets (API Pageviews de Wikimedia)."""
+    fin = date.today().replace(day=1) - timedelta(days=1)  # dernier jour du mois précédent
+    debut = date(fin.year, 1, 1) if fin.month == 12 else date(fin.year - 1, fin.month + 1, 1)
+    t = quote(titre.replace(" ", "_"), safe="")
+
+    def fetch():
+        r = get_poli(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/{t}/monthly/{debut:%Y%m%d}00/{fin:%Y%m%d}00")
+        if r.status_code == 404:  # page sans statistiques
+            return 0
+        r.raise_for_status()
+        return sum(i["views"] for i in r.json()["items"])
+    return _cached_json(f"vues/{t}_{fin:%Y%m}", fetch)
+
+
+def photo_commons(fichier):
+    """Vignette 1000 px + crédits d'une image de Wikimedia Commons (licence libre : crédit obligatoire)."""
+    if not fichier:
+        return None
+
+    def fetch():
+        r = get_poli("https://commons.wikimedia.org/w/api.php", params={
+            "action": "query", "titles": f"File:{fichier}", "prop": "imageinfo", "iiprop": "url|extmetadata",
+            "iiurlwidth": 1000, "format": "json", "formatversion": 2})
+        r.raise_for_status()
+        page = r.json()["query"]["pages"][0]
+        if "imageinfo" not in page:
+            return None
+        info = page["imageinfo"][0]
+        meta = {k: re.sub(r"<[^>]+>", "", str(v.get("value", ""))).strip() for k, v in info.get("extmetadata", {}).items()}
+        return {
+            "url": info["thumburl"],
+            "page": info["descriptionurl"],
+            "auteur": meta.get("Artist") or "Auteur inconnu",
+            "licence": meta.get("LicenseShortName") or "",
+        }
+    return _cached_json(f"commons/{fichier}", fetch)
+
+
+def noter_difficulte(cols):
+    """Notoriété 0-100 = moyenne des rangs (passages au Tour depuis 1980, vues Wikipédia), puis 3 niveaux par tiers :
+    1 facile (les plus connus), 2 moyen, 3 expert."""
+    n = len(cols)
+    rang = lambda cle: {c["id"]: i / max(n - 1, 1) for i, c in enumerate(sorted(cols, key=cle))}
+    r_tour = rang(lambda c: sum(a >= 1980 for a in c["annees_tour"]))
+    r_vues = rang(lambda c: c["vues_wiki_12m"])
+    for c in cols:
+        c["notoriete"] = round(50 * (r_tour[c["id"]] + r_vues[c["id"]]))
+    for i, c in enumerate(sorted(cols, key=lambda c: -c["notoriete"])):
+        c["difficulte"] = DIFFICULTE_FORCEE.get(c.get("nom"), 1 + (3 * i) // n)
+
+
 ORDRE_CAT = ["HC", "1", "2", "3", "4"]
 
 
@@ -222,7 +306,7 @@ def construire(c):
     col = {
         "id": re.sub(r"[^a-z0-9]+", "-", ascii_nom.lower()).strip("-"),
         "nom": nom,
-        "massif": c["massif"],
+        "massif": zone(c),
         "altitude": ib["altitude"] or round(z[-1]),
         "lat": round(ib["lat"], 5), "lon": round(ib["lon"], 5),
         "categories": categories(c["categories"]),  # toutes celles connues au Tour, de la plus dure à la plus facile
@@ -232,6 +316,8 @@ def construire(c):
         "versant": {"depart": v["depart"], **s, "pente_max_wiki": v["pente_max"]},
         "profil": [round(e) for e in z],  # altitude tous les STEP m
         "source": f"https://fr.wikipedia.org/wiki/{c['titre'].replace(' ', '_')}",
+        "vues_wiki_12m": vues_wikipedia(c["titre"]),
+        "photo": photo_commons(ib.get("image")),
     }
     return col, "; ".join(alertes) or None
 
@@ -252,6 +338,7 @@ def main():
                 compte[c["massif"]] += 1
             if alerte:
                 probs.append((col["nom"], alerte))
+    noter_difficulte(cols)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(cols, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n{len(cols)} cols -> {OUT}  ({len(probs)} à vérifier)")

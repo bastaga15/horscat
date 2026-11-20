@@ -68,9 +68,11 @@ def parse_list_rows(text):
         years = []
         for y, n in re.findall(r"\|((?:18|19|20)\d\d)\]\](?:\s*\(x(\d)\))?", cells[-2]):
             years += [int(y)] * int(n or 1)
+        dep = LINK.search(cells[1])  # 1er département cité, ex. « [[Isère (département)|Isère]] »
         rows.append({
             "page": m.group(1).strip(),
             "nom": (m.group(2) or m.group(1)).strip(),
+            "departement": re.sub(r" \(département\)$", "", (dep.group(2) or dep.group(1)).strip()) if dep else None,
             "categories": cells[-4],
             "total": int(total.group()),
             "annees": years,
@@ -136,4 +138,5 @@ def parse_infobox(text):
                 "pente_moy": _num(fields.get(f"déclivité_moy{i}")),
                 "pente_max": _num(fields.get(f"déclivité_max{i}")),
             })
-    return {"altitude": _num(fields.get("altitude")), "lat": lat, "lon": lon, "versants": versants}
+    image = re.sub(r"^(Fichier|File|Image)\s*:", "", fields.get("image", "")).strip() or None
+    return {"altitude": _num(fields.get("altitude")), "lat": lat, "lon": lon, "versants": versants, "image": image}

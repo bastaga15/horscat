@@ -72,14 +72,17 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
 
 ## Prochaines idées (20/11/2026)
 
-- [ ] **Difficulté de chaque col** : score de notoriété = passages au Tour depuis 1980 (déjà en base) + vues de la page Wikipédia (API Pageviews, gratuite). Trois niveaux : facile (Tourmalet, Alpe d'Huez, Ventoux…), moyen, expert (Néronne, Entremont…).
-  - Calendrier façon mots croisés du NYT : facile le lundi, de plus en plus dur dans la semaine, le dimanche pour les experts.
-  - Afficher le niveau du jour sur la carte (« Carte n°31 · ●●○ »).
-- [ ] **Mode facile** pour ne pas décourager les débutants : même col du jour, mais en QCM (4 propositions, dont 3 leurres du même massif), avec le massif donné d'entrée. Score partagé marqué « facile ».
-- [ ] **Carte postale à la révélation** : photo du sommet + crédit, une anecdote, et parfois un easter egg (« le créateur a crampé à 2 km du sommet du Tourmalet »).
-  - Photos : récupérées automatiquement depuis Wikimedia Commons à partir de l'image de l'infobox (29 cols sur 32), avec auteur et licence (CC BY-SA : crédit obligatoire).
-  - Anecdotes et easter eggs : fichier écrit à la main `data/recits.json` (`{ id: { anecdote, clin_doeil } }`), jamais généré. Premier jet des anecdotes à partir de Wikipédia, relu à la main ; easter eggs écrits par le créateur.
-  - Place à l'écran : panneau de droite en fin de partie ; la liste des essais s'y résume en une ligne de pastilles pour garder l'écran unique.
+- [x] **Zones** : « Alpes » coupé en « Alpes du Nord » et « Alpes du Sud et Provence » (le Ventoux n'est pas un col savoyard). Izoard et Vars ajoutés d'office pour que la zone sud ne contienne pas le Ventoux seul (sinon l'indice massif le trahit). Base : 34 cols.
+- [x] **Difficulté de chaque col** : notoriété = rang des passages au Tour depuis 1980 + rang des vues Wikipédia FR sur 12 mois (API Pageviews). Tiers : 13 faciles, 10 moyens, 11 experts. Ventoux forcé en facile (sa page « Cyclisme au mont Ventoux » est moins vue que la montagne).
+  - [x] Calendrier façon mots croisés du NYT : facile lundi-mardi, moyen mercredi-vendredi, expert le week-end ; pas de répétition dans un niveau avant d'en avoir fait le tour
+  - [x] Niveau du jour dans le cartouche (▲▲▲)
+- [x] **Mode facile** : même col, massif donné, 4 propositions (3 leurres du même massif ou les plus proches), 2 essais, 30/15 pts ; ne compte pas dans les stats ; servi à la demande par `POST /api/facile`
+- [x] **Indices au choix avec points** : difficulté (catégorie) −10, massif −15, sommet −20, départ −40. Score : 100/70/40 selon l'essai, plancher 5, 0 si raté. Points en jeu affichés en direct.
+- [x] **Carte postale à la révélation**, style carte cycliste d'époque : photo virée sépia, bandeau jaune « Souvenir du… », timbre dentelé (catégorie), cachet HorsCat (n° et date), anecdote à la machine à écrire, P.-S. manuscrit (easter egg)
+  - Photos : Wikimedia Commons via l'image de l'infobox (31 cols sur 34), auteur et licence affichés
+  - Anecdotes : `data/recits.json`, une par col, chaque fait prouvé par un extrait copié de Wikipédia (champ `extrait`). Relire les plus faibles : Peyresourde, Colombière (ton blagueur), Aspin, Télégraphe (le nom se devine), Soulor.
+  - Easter eggs : `data/clins-doeil.json`, `{ "<id>": "texte" }`, écrits par le créateur. Un seul pour l'instant (Tourmalet).
+- [ ] Mode facile : sa propre série de stats ?
 - [ ] **Mode photo** (V2) : deviner le col depuis la vue au sommet (panneau flouté), comme jeu du jour séparé, ou comme dernier indice (photo floutée).
 
 ## V2 : rétention (si la V1 prend)

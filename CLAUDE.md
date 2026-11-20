@@ -11,7 +11,8 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 
 ## Données
 
-- `data/cols.json` est **généré** par `pipeline/build_cols.py`. Ne jamais l'éditer à la main : corriger le pipeline ou ses constantes de curation (`FORCER`, `EXCLURE`, `VERSANT`, `VERSANT_MANUEL`, `CORRECTIONS`), puis relancer.
+- `data/recits.json` (anecdotes) et `data/clins-doeil.json` (easter eggs du créateur) sont **écrits à la main** et facultatifs. Chaque anecdote doit être prouvée par son champ `extrait`, copié mot pour mot de Wikipédia. Ne jamais inventer un fait ni un easter egg à la place du créateur.
+- `data/cols.json` est **généré** par `pipeline/build_cols.py`. Ne jamais l'éditer à la main : corriger le pipeline ou ses constantes de curation (`FORCER`, `EXCLURE`, `VERSANT`, `VERSANT_MANUEL`, `CORRECTIONS`, `ZONE_FORCEE`, `DIFFICULTE_FORCEE`), puis relancer.
 - Toute correction manuelle porte sa source et sa date en commentaire.
 - Sources autorisées : Wikipédia (CC BY-SA), OSM (ODbL), IGN Géoplateforme, BRouter.
 - **Interdit d'aspirer** Climbfinder, ProCyclingStats, cols-cyclisme.com, CyclingCols ou PJAMM : leurs CGU l'interdisent. On peut les consulter à la main pour vérifier un chiffre.
@@ -21,7 +22,8 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 
 - La liste complète des cols avec leurs profils ne doit **jamais** partir au client hors du labo. Elle reste dans `src/lib/server/`.
 - Le client reçoit le profil du jour **relatif au pied** (pied = 0), ses stats et la liste `{id, nom, massif}` pour la recherche. Rien d'autre : pas de coordonnées, pas d'altitude absolue.
-- Les essais sont corrigés par `POST /api/essai`. La révélation (`revelation()` dans `lib/server/jeu.ts`) n'est renvoyée que si le col est trouvé, au dernier essai (3e) ou sur abandon (`POST /api/abandon`). Les indices (`INDICES`, du plus vague au plus précis) passent par `POST /api/indice`.
+- Les essais sont corrigés par `POST /api/essai`. La révélation (`revelation()` dans `lib/server/jeu.ts`) n'est renvoyée que si le col est trouvé, au dernier essai (3e) ou sur abandon (`POST /api/abandon`). Les indices (`INDICES`, au choix, chacun avec son coût en points) passent par `POST /api/indice`.
+- Les 4 propositions du mode facile ne sont jamais dans les données de la page : elles passent par `POST /api/facile`, à la demande.
 - `verifierNumero` accepte le col du jour et les archives, et **refuse les cols à venir** : ils trahiraient les réponses des jours suivants.
 - Stats : seul le col du jour compte, une seule fois (`dernierCompte`). Les archives et les parties rejouées ne modifient rien.
 - Toute nouvelle donnée envoyée au client se vérifie avec : « un joueur peut-il en déduire le col du jour ? »

@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { flecheEmoji, normaliser, statsApresPartie, statsVides, suggestions, textePartage, type IndiceClient } from './jeu.ts';
+import {
+	flecheEmoji,
+	normaliser,
+	points,
+	pointsEnJeu,
+	statsApresPartie,
+	statsVides,
+	suggestions,
+	textePartage,
+	type Bonus,
+	type IndiceClient
+} from './jeu.ts';
 
 const cols = [
 	{ nom: 'Col du Tourmalet', massif: 'Pyrénées' },
@@ -45,12 +56,28 @@ it('flèches sur 8 directions', () => {
 	expect([0, 44, 46, 90, 180, 270, 359, -90].map(flecheEmoji)).toEqual(['⬆️', '↗️', '↗️', '➡️', '⬇️', '⬅️', '⬆️', '⬅️']);
 });
 
-it('texte de partage', () => {
+describe('points et partage', () => {
 	const e = (km: number, trouve = false): IndiceClient => ({ id: 'x', nom: 'X', trouve, distanceKm: km, cap: 90, ecartAltitude: 0, memeMassif: false });
-	expect(textePartage(3, [e(420), e(80), e(0, true)], 3, 0, 'https://horscat.fr')).toBe(
-		'HorsCat n°3 · 3/3 🏔️\n🟥 ➡️ 420 km\n🟧 ➡️ 80 km\n🟩\nhttps://horscat.fr'
-	);
-	expect(textePartage(3, [e(20)], 3, 2, 'u').split('\n')[0]).toBe('HorsCat n°3 · X/3 · 💡2 🏔️');
+	const b = (cout: number): Bonus => ({ cle: `k${cout}`, libelle: 'L', valeur: 'v', cout });
+
+	it('100/70/40 selon l’essai, moins les indices, plancher à 5, 0 si raté', () => {
+		expect(points('classique', [e(0, true)], [])).toBe(100);
+		expect(points('classique', [e(80), e(0, true)], [b(15)])).toBe(55);
+		expect(points('classique', [e(80), e(9), e(0, true)], [b(15), b(40)])).toBe(5);
+		expect(points('classique', [e(80), e(9), e(3)], [])).toBe(0);
+		expect(points('facile', [e(9), e(0, true)], [])).toBe(15);
+		expect(pointsEnJeu('classique', [e(80)], [b(10)])).toBe(60);
+	});
+
+	it('texte de partage', () => {
+		const url = 'https://horscat.fr';
+		expect(textePartage({ numero: 3, mode: 'classique', essais: [e(420), e(80), e(0, true)], essaisMax: 3, bonus: [], url })).toBe(
+			'HorsCat n°3 · 3/3 · 40 pts 🏔️\n🟥 ➡️ 420 km\n🟧 ➡️ 80 km\n🟩\nhttps://horscat.fr'
+		);
+		expect(textePartage({ numero: 3, mode: 'facile', essais: [e(20)], essaisMax: 2, bonus: [b(10), b(15)], url }).split('\n')[0]).toBe(
+			'HorsCat n°3 (facile) · X/2 · 💡2 · 0 pts 🏔️'
+		);
+	});
 });
 
 describe('stats', () => {
