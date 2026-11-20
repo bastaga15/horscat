@@ -13,7 +13,6 @@
 		effacerPartie,
 		enregistrerFin,
 		points,
-		pointsEnJeu,
 		sauverPartie,
 		textePartage,
 		type Bonus,
@@ -30,7 +29,7 @@
 		niveau: number;
 		essaisMax: number;
 		essaisFacile: number;
-		indices: { cle: string; libelle: string; cout: number }[];
+		indices: { cle: string; libelle: string }[];
 		msAvantMinuit: number;
 		profil: number[];
 		stats: { km: number; dPlus: number; penteMoy: number; penteMax: number | null };
@@ -56,11 +55,6 @@
 	const fini = $derived(revelation !== null);
 	const abandon = $derived(fini && !gagne && essais.length < max);
 	const pts = $derived(points(mode, essais, bonus));
-	const enJeu = $derived(pointsEnJeu(mode, essais, bonus));
-	// en mode facile, le massif est donné d'entrée (sans coût)
-	const indicesVisibles = $derived<Bonus[]>(
-		mode === 'facile' && facile ? [{ cle: 'massif', libelle: 'Massif', valeur: facile.massif, cout: 0 }, ...bonus] : bonus
-	);
 	const NIVEAUX = ['', 'Facile', 'Moyen', 'Expert'];
 	const fmt = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
 	const dateCarte = $derived(
@@ -226,10 +220,9 @@
 				<div><dt>Pente moyenne</dt><dd>{fmt(data.stats.penteMoy)} %</dd></div>
 				<div><dt>Max sur 1 km</dt><dd>{fmt(data.stats.penteMax ?? 0)} %</dd></div>
 			</dl>
-			{#if indicesVisibles.length && !revelation}
-				<ul class="bonus" aria-label="Indices obtenus">
-					{#each indicesVisibles as b (b.cle)}<li><span>{b.libelle}</span> {b.valeur}</li>{/each}
-				</ul>
+			{#if mode === 'facile' && facile && !revelation}
+				<!-- mode facile : le massif est donné d'entrée -->
+				<ul class="bonus" aria-label="Indice donné"><li><span>Massif</span> {facile.massif}</li></ul>
 			{/if}
 		</div>
 		<div class="zone-profil">
@@ -264,7 +257,7 @@
 
 				<section aria-label="Ton essai">
 					<p class="compteur">
-						<span>Essai {essais.length + 1} sur {max} · <strong>{enJeu} pts</strong> en jeu</span>
+						<span>Essai {essais.length + 1} sur {max}</span>
 						<span aria-hidden="true">
 							{#each Array(max) as _, i (i)}<span class="pic" class:utilise={i < essais.length}>▲</span>{/each}
 						</span>
@@ -272,14 +265,22 @@
 
 					{#if mode === 'classique'}
 						<Recherche cols={data.cols} exclus={essais.map((e) => e.id)} desactive={envoi} onchoix={proposer} />
-						<div class="indices" role="group" aria-label="Indices (chacun coûte des points)">
-							{#each data.indices as i (i.cle)}
-								{@const pris = bonus.some((b) => b.cle === i.cle)}
-								<button onclick={() => prendreIndice(i.cle)} disabled={envoi || pris} aria-pressed={pris}>
-									<span>{i.libelle}</span><small>−{i.cout} pts</small>
-								</button>
-							{/each}
-						</div>
+						<section class="indices" aria-labelledby="titre-indices">
+							<p class="indices-titre"><span id="titre-indices">Un indice ?</span> <small>Chacun fait baisser ton score.</small></p>
+							<div class="grille-indices">
+								{#each data.indices as i (i.cle)}
+									{@const b = bonus.find((x) => x.cle === i.cle)}
+									{#if b}
+										<p class="indice revele"><span>{i.libelle}</span><strong>{b.valeur}</strong></p>
+									{:else}
+										<button class="indice" onclick={() => prendreIndice(i.cle)} disabled={envoi}>
+											<span>{i.libelle}</span><strong aria-hidden="true">?</strong>
+											<span class="sr-only">: révéler</span>
+										</button>
+									{/if}
+								{/each}
+							</div>
+						</section>
 					{:else if facile}
 						<div class="qcm" role="group" aria-label="Quatre propositions">
 							{#each facile.choix as c (c.id)}
@@ -340,7 +341,7 @@
 							<button class="rejouer" onclick={rejouer}>Rejouer</button>
 						</div>
 						<p class="prochain">
-							{#if data.aujourdhui}Prochain col dans <strong>{hms(resteMs)}</strong>{:else}Archive : ne compte pas dans tes stats.{/if}
+							<span>{#if data.aujourdhui}Prochain col dans <strong>{hms(resteMs)}</strong>{:else}Archive : ne compte pas dans tes stats.{/if}</span>
 							{#if stats && stats.jouees}
 								<span class="stats-ligne">
 									{stats.jouees} partie{stats.jouees > 1 ? 's' : ''} · {Math.round((stats.gagnees / stats.jouees) * 100)} % · série {stats.serie} · record {stats.meilleureSerie}
@@ -361,11 +362,8 @@
 	<h2>Comment jouer</h2>
 	<p>Un col français par jour, tiré du Tour de France. Trois essais pour le trouver à partir de son profil.</p>
 	<p>Après chaque essai : la distance jusqu'au bon col, la direction à suivre (la flèche pointe vers lui) et s'il est plus haut ou plus bas.</p>
-	<p>
-		Points : 100 au premier essai, 70 au deuxième, 40 au troisième. Les indices se paient : difficulté −10, massif −15, sommet −20, départ −40.
-	</p>
+	<p>Bloqué ? Demande un indice : la difficulté, le massif, l'altitude ou la ville de départ. Chacun fait baisser ton score.</p>
 	<p>Mode facile : le massif est donné, quatre propositions, deux essais. Ça ne compte pas dans tes stats.</p>
-	<p>Facile le lundi, de plus en plus dur jusqu'au week-end.</p>
 	<button popovertarget="regles" popovertargetaction="hide">Compris</button>
 </div>
 
@@ -573,9 +571,6 @@
 		font-weight: 700;
 		font-size: 1.05rem;
 	}
-	.compteur strong {
-		font-style: italic;
-	}
 	.pic {
 		margin-inline-start: 4px;
 		color: var(--filet);
@@ -584,33 +579,58 @@
 		color: var(--encre);
 	}
 	.indices {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 6px;
-		margin-block-start: 10px;
+		margin-block-start: 14px;
 	}
-	.indices button {
-		display: grid;
-		gap: 0;
-		min-block-size: 48px;
-		padding: 4px 6px;
+	.indices-titre {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		margin: 0 0 6px;
 		font-weight: 700;
+	}
+	.indices-titre small {
+		font-weight: 500;
+		color: var(--discret);
+	}
+	.grille-indices {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 6px;
+	}
+	/* une case par indice : « ? » tant qu'il n'est pas demandé, la réponse à la place ensuite */
+	.indice {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px;
+		min-block-size: 44px;
+		margin: 0;
+		padding: 8px 12px;
+		font: inherit;
+		text-align: start;
 		color: var(--encre);
 		background: var(--carton);
-		border: 1.5px solid var(--encre);
+		border: 1.5px dashed var(--encre-douce);
 		border-radius: var(--rayon);
 	}
-	.indices small {
-		font-size: 0.75rem;
+	.indice span {
+		color: var(--encre-douce);
 		font-weight: 600;
-		color: var(--rouge);
 	}
-	.indices button[aria-pressed='true'] {
+	.indice strong {
+		font-weight: 800;
+	}
+	button.indice:hover:not(:disabled) {
+		border-style: solid;
+		background: var(--papier-fonce);
+	}
+	.indice.revele {
+		border: 1.5px solid var(--encre);
 		background: var(--jaune);
-		opacity: 0.7;
 	}
-	.indices button:disabled {
-		cursor: default;
+	.indice.revele span {
+		color: var(--encre);
+		font-weight: 500;
 	}
 	.qcm {
 		display: grid;
@@ -902,7 +922,6 @@
 		}
 		.panneau {
 			min-block-size: 0;
-			padding-block-start: 4px;
 		}
 		/* la carte postale prend la hauteur restante : sa photo s'étire ou se tasse */
 		.fin {

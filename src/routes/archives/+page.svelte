@@ -6,6 +6,7 @@
 
 	type Etat = { libelle: string; classe: string };
 	let etats = $state<Record<number, Etat>>({});
+	const NIVEAUX = ['', 'Facile', 'Moyen', 'Expert'];
 
 	const fmtDate = (d: string) =>
 		new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)).replace(/ 1 /, ' 1er ');
@@ -45,6 +46,10 @@
 				<a href={c.numero === data.jour ? '/' : `/archives/${c.numero}`} class={e?.classe}>
 					<span class="n">n°{c.numero}</span>
 					<span class="date">{c.numero === data.jour ? "Aujourd'hui" : fmtDate(c.date)}</span>
+					<span class="niveau" aria-label="Difficulté : {NIVEAUX[c.niveau]}"
+						><span aria-hidden="true">{'▲'.repeat(c.niveau)}<span class="vide">{'▲'.repeat(3 - c.niveau)}</span></span>
+						{NIVEAUX[c.niveau]}</span
+					>
 					<span class="etat">{e?.libelle ?? ' '}</span>
 				</a>
 			</li>
@@ -123,6 +128,14 @@
 	.date {
 		color: var(--discret);
 		font-size: 0.9rem;
+	}
+	.niveau {
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--encre-douce);
+	}
+	.niveau .vide {
+		color: var(--filet);
 	}
 	.etat {
 		margin-block-start: 6px;

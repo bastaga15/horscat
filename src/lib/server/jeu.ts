@@ -14,7 +14,7 @@ export type Mode = 'classique' | 'facile';
 export const INDICES: { cle: string; libelle: string; cout: number; valeur: (c: Col) => string }[] = [
 	{ cle: 'difficulte', libelle: 'Difficulté', cout: 10, valeur: (c) => (c.categorie === 'HC' ? 'Hors catégorie' : `${c.categorie}${c.categorie === '1' ? 're' : 'e'} catégorie`) },
 	{ cle: 'massif', libelle: 'Massif', cout: 15, valeur: (c) => c.massif },
-	{ cle: 'sommet', libelle: 'Sommet', cout: 20, valeur: (c) => `${Math.round(c.altitude)} m` },
+	{ cle: 'sommet', libelle: 'Altitude', cout: 20, valeur: (c) => `${Math.round(c.altitude)} m` },
 	{ cle: 'depart', libelle: 'Départ', cout: 40, valeur: (c) => c.versant.depart.replace(/ \(.*\)$/, '') }
 ];
 
@@ -157,7 +157,8 @@ export function donneesJeu(numero: number) {
 		niveau: niveauDuNumero(numero),
 		essaisMax: ESSAIS_MAX,
 		essaisFacile: ESSAIS_FACILE,
-		indices: INDICES.map(({ cle, libelle, cout }) => ({ cle, libelle, cout })),
+		// pas de coût affiché : le barème se découvre en jouant
+		indices: INDICES.map(({ cle, libelle }) => ({ cle, libelle })),
 		msAvantMinuit: aujourdhui ? msAvantMinuit() : 0,
 		// altitudes relatives au pied : le profil seul ne doit pas trahir l'altitude du col
 		profil: col.profil.map((z) => z - pied),

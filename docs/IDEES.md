@@ -83,6 +83,8 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
   - Anecdotes : `data/recits.json`, une par col, chaque fait prouvé par un extrait copié de Wikipédia (champ `extrait`). Relire les plus faibles : Peyresourde, Colombière (ton blagueur), Aspin, Télégraphe (le nom se devine), Soulor.
   - Easter eggs : `data/clins-doeil.json`, `{ "<id>": "texte" }`, écrits par le créateur. Un seul pour l'instant (Tourmalet).
 - [ ] Mode facile : sa propre série de stats ?
+- [x] Indices : cases « ? » qui affichent la réponse sur place ; aucun coût ni point affiché pendant la partie (le barème se découvre), score seulement en fin de partie et dans le partage
+- [~] **Style de la carte postale : 4 variantes à départager** sur `/labo/cartes?col=mont-ventoux` (sépia, bons baisers, affiche, carte de route). Choix en attente ; ensuite, supprimer les variantes non retenues.
 - [ ] **Mode photo** (V2) : deviner le col depuis la vue au sommet (panneau flouté), comme jeu du jour séparé, ou comme dernier indice (photo floutée).
 
 ## V2 : rétention (si la V1 prend)

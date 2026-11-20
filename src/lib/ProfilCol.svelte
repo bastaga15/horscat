@@ -120,9 +120,22 @@
 				<text x={x(k)} y={H - 10} text-anchor="middle" font-size="12" fill={T.discret}>{fmtKm(k)}</text>
 			{/each}
 
-			<g class="sommet" transform="translate({sommet[0]} {sommet[1]})">
-				<path d="M0,-12 L6,-2 L-6,-2 Z" fill={T.encre} />
-				<text x="-10" y="-6" text-anchor="end" font-size="15" font-style="italic" font-weight="600" fill={T.encre}>{texteSommet}</text>
+			<g class="sommet">
+				<path d="M0,-12 L6,-2 L-6,-2 Z" fill={T.encre} transform="translate({sommet[0]} {sommet[1]})" />
+				<!-- au-dessus du point le plus haut du profil (pas seulement du sommet), avec un halo papier : jamais coupée par la ligne -->
+				<text
+					x={sommet[0] - 10}
+					y={Math.min(sommet[1], y(zMax)) - 9}
+					text-anchor="end"
+					font-size="15"
+					font-style="italic"
+					font-weight="600"
+					fill={T.encre}
+					stroke={T.papier}
+					stroke-width="4"
+					stroke-linejoin="round"
+					paint-order="stroke">{texteSommet}</text
+				>
 			</g>
 		</svg>
 	{/if}
