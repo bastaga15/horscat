@@ -6,9 +6,9 @@ export type Col = (typeof data)[number];
 export const COLS: Col[] = data;
 
 // Contenus écrits à la main, facultatifs (le jeu marche sans) :
-// - recits.json : anecdotes vérifiées sur Wikipédia ;
+// - recits.json : histoire + anecdote de chaque col, chaque fait prouvé par un extrait de Wikipédia ;
 // - clins-doeil.json : les easter eggs du créateur, { "<id>": "texte" }.
 const optionnel = import.meta.glob('../../../data/{recits,clins-doeil}.json', { eager: true, import: 'default' });
 const lire = <T>(nom: string): T => (Object.entries(optionnel).find(([chemin]) => chemin.endsWith(nom))?.[1] ?? {}) as T;
-export const RECITS = lire<Record<string, { anecdote: string; extrait?: string }>>('/recits.json');
+export const RECITS = lire<Record<string, { histoire?: string; anecdote?: string }>>('/recits.json');
 export const CLINS_DOEIL = lire<Record<string, string>>('/clins-doeil.json');

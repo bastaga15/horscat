@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import CartePostale from '#lib/CartePostale.svelte';
+	import CarteCol from '#lib/CarteCol.svelte';
 	import ProfilCol from '#lib/ProfilCol.svelte';
 	import Recherche from '#lib/Recherche.svelte';
 	import { CARTE, LEGENDE } from '#lib/theme.ts';
@@ -190,7 +190,7 @@
 	<meta name="description" content="Chaque jour, un profil de col français. Trois essais pour le trouver." />
 </svelte:head>
 
-<div class="ecran">
+<div class="ecran" class:fini>
 	<header>
 		<a href="/" class="accueil"><img src="/logo.webp" alt="HorsCat, retour au col du jour" width="520" height="440" /></a>
 		<nav class="tete-droite" aria-label="Navigation">
@@ -349,7 +349,7 @@
 							{/if}
 						</p>
 					</div>
-					<CartePostale col={revelation} numero={data.numero} date={data.date} remplir />
+					<CarteCol col={revelation} remplir />
 				</section>
 			{/if}
 		{/if}
@@ -908,6 +908,10 @@
 			grid-template-areas: 'tete tete' 'planche panneau' 'pied pied';
 			gap: 12px 28px;
 			padding: 10px 32px 10px;
+		}
+		/* à la révélation, la photo et l'histoire du col prennent plus de place */
+		.ecran.fini {
+			grid-template-columns: minmax(0, 1.2fr) minmax(400px, 1fr);
 		}
 		header img {
 			block-size: 72px;

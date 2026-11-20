@@ -1,138 +1,520 @@
 {
  "mont-ventoux": {
-  "anecdote": "En 1955, Géminiani prévient Ferdi Kübler : ce col « n'est pas un col comme les autres ». Réponse, tout sourire : « Ferdi non plus, pas un coureur comme les autres ».",
-  "extrait": "Raphaël Géminiani, au moment où Ferdi Kübler attaquait au virage du Saint-Estève, lui avait pourtant dit « Attention Ferdi, le Ventoux n'est pas un col comme les autres », ce en quoi Ferdi Kübler lui avait répondu en souriant « Ferdi non plus, pas un coureur comme les autres »."
+  "histoire": "Le Tour le découvre le 22 juillet 1951 et Lucien Lazaridès devient le premier coureur de l'histoire à le franchir. Par Bédoin, la montée emblématique aligne 21,4 km à 7,4 % : une forêt à 9,2 % de moyenne jusqu'au chalet Reynard, puis des cailloux à perte de vue, le vent et la stèle de Tom Simpson, mort ici en 1967. Charly Gaul, Eddy Merckx et Bernard Thévenet y ont gagné.",
+  "histoire_extraits": [
+   "Le peloton franchit pour la première fois le Ventoux le 22 juillet 1951 au cours de l'étape Montpellier-Avignon (224 km) par Malaucène. C'est Lucien Lazaridès qui devient le premier coureur de l'histoire à le franchir",
+   "La route passant par Bédoin est la plus empruntée par le Tour de France et la plus emblématique des ascensions. À partir de la sortie du village, au rond-point (309 m) séparant les routes D19 et D974, ce sont 21,4 km et 1 588 m de dénivelé avec une pente moyenne de 7,4 % jusqu'au sommet de la route (1 897 m).",
+   "L'épingle marque l'entrée dans la forêt et la pente se durcit, il faut mettre un braquet plus adapté, les 9,5 km séparant l'épingle du chalet Reynard sont à 9,2 % de moyenne.",
+   "À partir de ce chalet, il reste près de 6,2 km avec des cailloux à perte de vue. Les pourcentages sont moindres par rapport à la forêt mais on est parfois exposé au vent",
+   "Au kilomètre 20 environ, on passe devant la stèle dédiée à Tom Simpson, cycliste britannique décédé le 13 juillet 1967 sur le Tour de France d'un collapsus cardiaque.",
+   "Charly Gaul surnommé l'Ange de la montagne, remporte en 1 h 02 min 09 s, soit à plus de 20 km/h, la première étape contre la montre en montagne du Tour de France.",
+   "J’en garde un bon souvenir notamment grâce à ma victoire d’étape lors du Tour 1970.",
+   "le trio voit surgir Bernard Thévenet qui les rejoint et les lâche. Il gagne avec plus de trois minutes d'avance."
+  ],
+  "anecdote": "En 1955, Géminiani prévient Ferdi Kübler : « Attention Ferdi, [ce col] n'est pas un col comme les autres ». Réponse, tout sourire : « Ferdi non plus, pas un coureur comme les autres ». Il chutera deux fois dans la descente.",
+  "anecdote_extraits": [
+   "Raphaël Géminiani, au moment où Ferdi Kübler attaquait au virage du Saint-Estève, lui avait pourtant dit « Attention Ferdi, le Ventoux n'est pas un col comme les autres », ce en quoi Ferdi Kübler lui avait répondu en souriant « Ferdi non plus, pas un coureur comme les autres ».",
+   "L'étape du 18 juillet 1955, Marseille-Avignon (198 km) se déroule sous la canicule",
+   "Ferdi Kübler ayant trop présumé de ses forces dans l'ascension chute deux fois dans la descente."
+  ]
  },
  "pas-de-peyrol": {
-  "anecdote": "Ici, la route hiberne : coupée d'octobre-novembre jusqu'à la mi-mai environ, elle demande ensuite un mois de travail à la fraise pour être dégagée.",
-  "extrait": "La route est généralement coupée entre octobre-novembre et le milieu du mois de mai (les dates varient en fonction de la météo). Un mois de travail est nécessaire pour dégager la route à l'aide d'une fraise."
+  "histoire": "Plus haut col routier du Massif central, il se faufile à 1 588 mètres entre le puy Mary et le puy de la Tourte. Le Tour l'a franchi treize fois et y a jugé une arrivée en 2020. Cinq routes y mènent ; par Salers, le final est effrayant, avec un kilomètre à presque 13 % et un passage à 15 %. Au sommet, un escalier te hisse à pied jusqu'au puy Mary.",
+  "histoire_extraits": [
+   "Le pas de Peyrol (1 588 mètres) est un col situé dans la région française de l'Auvergne-Rhône-Alpes, dans les monts du Cantal, entre le puy Mary et le puy de la Tourte. Il est connu pour être le plus haut col routier du Massif central.",
+   "Le pas de Peyrol a été franchi treize fois par le Tour de France cycliste. Précédé par le col de Néronne, il sert d'arrivée en 2020.",
+   "Il existe cinq façons de grimper le pas de Peyrol à vélo :",
+   "depuis le versant Ouest, au départ de Salers (933 m)",
+   "En revanche, pour les deux ultimes kilomètres, le final est effrayant puisqu'on compte un kilomètre à presque 13 % de moyenne avec un passage à 15 % avant d'arriver à une épingle.",
+   "À partir du col, on peut monter à pied au sommet du puy Mary en empruntant un escalier en béton."
+  ],
+  "anecdote": "Ici, la route hiberne : coupée entre octobre-novembre et la mi-mai, elle demande ensuite un mois de travail à la fraise pour être dégagée. En moyenne, elle ne rouvre que vers le 20 mai.",
+  "anecdote_extraits": [
+   "La route est généralement coupée entre octobre-novembre et le milieu du mois de mai (les dates varient en fonction de la météo). Un mois de travail est nécessaire pour dégager la route à l'aide d'une fraise.",
+   "Sur les 50 dernières années, le pas de Peyrol est ouvert en moyenne à partir du 20 mai."
+  ]
  },
  "puy-de-dome": {
-  "anecdote": "Tour 1975 : Lucien Van Impe gagne l'étape, mais l'histoire retient surtout le coup de poing au foie qu'un spectateur assène à Eddy Merckx.",
-  "extrait": "Lucien Van Impe gagna à son tour l'étape en 1975 mais l'événement marquant fut le coup de poing au foie donné par un spectateur à Eddy Merckx."
+  "histoire": "Ce volcan, l'un des plus jeunes de la chaîne des Puys, a vu Fausto Coppi gagner en 1952 la première arrivée du Tour à son sommet, puis le duel Anquetil-Poulidor de 1964, quand Anquetil craqua dans le dernier kilomètre. Le Tour y est revenu en 2023 après 35 ans d'absence. Attention : depuis 2012, la route du sommet est interdite aux vélos, sauf manifestation organisée.",
+  "histoire_extraits": [
+   "Âgé d'environ 11 000 ans, c'est un des volcans les plus jeunes de la chaîne des Puys.",
+   "La première arrivée eut lieu en 1952 avec la victoire indiscutable de Fausto Coppi.",
+   "L'année la plus mémorable restera sans doute 1964 avec le mano a mano opposant Jacques Anquetil et Raymond Poulidor.",
+   "le fait marquant fut surtout qu'Anquetil craqua dans le dernier kilomètre et Poulidor revint à 14 s au classement général.",
+   "c'est finalement en 2023 que le Tour fait son retour au puy de Dôme, après 35 ans d'absence sur l'épreuve.",
+   "Depuis la mise en service du chemin de fer à crémaillère le 26 mai 2012, il est interdit de rejoindre le sommet du puy de Dôme à vélo par la route, en dehors d'une manifestation ou d'une compétition ciblées et organisées en lien avec le conseil départemental du Puy-de-Dôme."
+  ],
+  "anecdote": "En 1862, on voulut saluer Napoléon III par une éruption artificielle : 6 000 fagots, 20 chars de bois, 8 tonnes de résine et d'huile. Résultat : une grosse fumée qui cachait entièrement les flammes.",
+  "anecdote_extraits": [
+   "En 1862, une éruption artificielle devait saluer la venue de Napoléon III et de l'Impératrice : 6 000 fagots, 20 chars de bois, 8 tonnes de résine et d'huile furent installés sur les pentes. Mais le résultat ne fut qu'une grosse fumée, le nuage produit par l'huile et les résines dissimulant entièrement les flammes ."
+  ]
  },
  "col-du-tourmalet": {
-  "anecdote": "Tour 1913 : fourche brisée dans la descente, Eugène Christophe marche quatorze kilomètres jusqu'à Sainte-Marie-de-Campan et répare lui-même son vélo dans une forge.",
-  "extrait": "De nombreuses légendes ont marqué l'histoire de ce col, on cite encore aujourd'hui le courage exemplaire d'Eugène Christophe, dans le Tour de France 1913, qui, après avoir brisé sa fourche au début de la descente du col, marcha pendant quatorze kilomètres jusqu'à Sainte-Marie-de-Campan où il effectua lui-même sa réparation dans la forge d'Alexandre Torné."
+  "histoire": "C'est le col le plus souvent franchi par le Tour : 86 passages depuis 1910, quand Octave Lapize le passe en tête et traite les organisateurs d'assassins. En 1913, fourche brisée, Eugène Christophe marche quatorze kilomètres jusqu'à Sainte-Marie-de-Campan et la répare lui-même dans une forge. Au sommet, Le Géant, un coureur nu en danseuse, t'attend une partie de l'année.",
+  "histoire_extraits": [
+   "Octave Lapize passa en tête le col du Tourmalet le 21 juillet 1910, au cours de la grande étape Luchon - Bayonne (325 km), pour la première ascension de l'histoire du Tour. À cette occasion, il lança aux organisateurs : « vous êtes des assassins ! ». Depuis, le Tour de France l'a franchi à 86 reprises, soit plus d'une année sur deux. C'est le col qui a été le plus souvent franchi par la course, tous massifs montagneux confondus.",
+   "le courage exemplaire d'Eugène Christophe, dans le Tour de France 1913, qui, après avoir brisé sa fourche au début de la descente du col, marcha pendant quatorze kilomètres jusqu'à Sainte-Marie-de-Campan où il effectua lui-même sa réparation dans la forge d'Alexandre Torné.",
+   "Se trouve également, une partie de l'année, une sculpture représentant un coureur nu en danseuse : Le Géant."
+  ],
+  "anecdote": "Bien avant les cyclistes, Béatrix Ire de Bigorre le franchissait déjà en 1088 : elle partait de Bagnères percevoir des impôts à Barèges. Pas vraiment pour le plaisir de la grimpe.",
+  "anecdote_extraits": [
+   "le col du Tourmalet est franchi en 1088 par Béatrix Ire de Bigorre, qui part de Bagnères percevoir des impôts à Barèges."
+  ]
  },
  "col-de-peyresourde": {
+  "histoire": "De tout temps passage principal entre le Louron, le Larboust et Luchon, le col a vu sa route tracée côté Larboust dès le XVIIIe siècle. Au Tour, c'est un classique : 71 passages depuis 1910, et même ses deux versants à un jour d'écart en 2012. Laurent Jalabert le résume : « Il se grimpe vite et devient l’un des plus durs des Pyrénées ».",
+  "histoire_extraits": [
+   "Le col a été de tous temps le passage principal entre le Louron, le Larboust et Luchon. Côté Larboust, la route a été tracée au XVIIIe siècle par ordre de l'intendant de la généralité de Gascogne, Antoine Mégret d'Étigny.",
+   "Avec 71 passages crédités depuis celui de 1910, c'est devenu un classique. En 2012, il est franchi par chacun des deux versants à un jour d'écart",
+   "Laurent Jalabert a dicté ses impressions sur le col de Peyresourde",
+   "Il se grimpe vite et devient l’un des plus durs des Pyrénées."
+  ],
   "anecdote": "Son nom signifie littéralement « pierre sourde » : inutile de lui crier dessus dans la montée, elle ne t'entendra pas.",
-  "extrait": "Le nom signifie littéralement « pierre sourde »."
+  "anecdote_extraits": [
+   "Le nom signifie littéralement « pierre sourde »."
+  ]
  },
  "col-d-aspin": {
-  "anecdote": "« Il y a cinq ou six ans, on ne traversait [ce col] qu'à cheval » : grâce aux routes thermales de l'Empereur, s'émerveille un orateur, on y passe désormais en voiture à quatre chevaux.",
-  "extrait": "Écoutez ceci : il y a cinq ou six ans, on ne traversait le col d'Aspin qu'à cheval. Maintenant, grâce à l'Empereur, qui a eu personnellement l'idée des routes thermales, nous passons au col de Torte et au col d'Aspin, à 1 800 mètres au-dessus du niveau de la mer ; à Tourmalet, ainsi qu'au col de Geyresourde, qui descend par Luchon ; nous passons a 2 000 mètres d'altitude avec des voitures à quatre chevaux, aussi facilement que vous traversez en Daumont la place de la Concorde."
+  "histoire": "Le Tour l'a emprunté à 78 reprises : un pilier des Pyrénées. Côté Arreau, la route monte en lacets à travers des prairies bucoliques bordées de feuillus ; côté Sainte-Marie-de-Campan, elle passe par Payolle puis grimpe en lacets dans une forêt de conifères jusqu'au sommet. En 2023, la Polonaise Katarzyna Niewiadoma l'a passé en tête au Tour de France Femmes.",
+  "histoire_extraits": [
+   "Le Tour de France l'a emprunté à 78 reprises.",
+   "Sur le versant est, depuis la bifurcation (697 m) entre les routes D929 et la D918 à la sortie d'Arreau",
+   "La particularité de ce versant du col d’Aspin est la présence de feuillus au bord de la route à intervalles irréguliers, dans une montée en lacets à travers les prairies bucoliques.",
+   "Sur le versant ouest, depuis l'église de Sainte-Marie-de-Campan (851 m)",
+   "Mais après avoir dépassé la station (1 093 mètres d’altitude en son centre), un kilomètre affiché à 9 % après la carrière de marbre d'Espiadet annonce un final nettement plus difficile avec une ascension en lacets dans une forêt de conifères jusqu’au sommet",
+   "Le col est franchi lors de l'avant-dernière étape du Tour de France Femmes 2023.",
+   "C'est la Polonaise Katarzyna Niewiadoma qui le passe en tête."
+  ],
+  "anecdote": "En 1868, un orateur s'émerveille devant le corps législatif : « il y a cinq ou six ans, on ne traversait [ce col] qu'à cheval ». Grâce aux routes thermales, on passe désormais ces sommets en voiture à quatre chevaux.",
+  "anecdote_extraits": [
+   "Achille Jubinal, lors de la séance du corps législatif du 22 juin 1868, s'exclame :",
+   "Écoutez ceci : il y a cinq ou six ans, on ne traversait le col d'Aspin qu'à cheval. Maintenant, grâce à l'Empereur, qui a eu personnellement l'idée des routes thermales, nous passons au col de Torte et au col d'Aspin",
+   "nous passons a 2 000 mètres d'altitude avec des voitures à quatre chevaux"
+  ]
  },
  "l-alpe-d-huez": {
-  "anecdote": "Michel Pollentier gagne ici après une longue échappée, puis devient le premier maillot jaune disqualifié pour fraude : on découvre au contrôle la poire d'« urine propre » cachée sous son aisselle.",
-  "extrait": "Le millésime suivant est marqué par un nouveau succès d'Hennie Kuiper mais après un coup de théâtre : Michel Pollentier, coureur belge de 27 ans, vainqueur de l'étape après une très longue échappée, est le premier maillot jaune pris en flagrant délit de fraude et disqualifié quand la poire d'« urine propre » qu'il cache sous son aisselle lors du contrôle antidopage est découverte."
+  "histoire": "Vingt et un virages numérotés à rebours, 13,8 km à 7,9 % : c'est l'une des montées les plus connues du Tour. En 1952, Fausto Coppi y remporte la toute première arrivée au sommet de l'histoire de la Grande Boucle. À chaque virage, un panneau donne les noms des vainqueurs d'étape, et le virage 7 est surnommé « virage des hollandais », pour ses supporters bataves.",
+  "histoire_extraits": [
+   "La montée de l'Alpe d'Huez est constituée de 21 virages numérotés en ordre décroissant par des panneaux indicateurs",
+   "L'ascension présente un profil de 13,8 km à 7,9 % de moyenne.",
+   "La montée est un des passages les plus connus du Tour de France cycliste.",
+   "Alpe d'Huez a inauguré en 1952 la toute première arrivée au sommet de l'histoire de la grande boucle par une victoire de Fausto Coppi",
+   "À chaque virage, un panneau indicateur donne les noms des cyclistes ayant remporté l'étape.",
+   "alors que le virage 7 est surnommé « virage des hollandais » pour la présence de supporters bataves"
+  ],
+  "anecdote": "En 1978, Michel Pollentier gagne ici après une longue échappée, puis devient le premier maillot jaune disqualifié pour fraude : au contrôle, on découvre la poire d'« urine propre » cachée sous son aisselle.",
+  "anecdote_extraits": [
+   "Le millésime suivant est marqué par un nouveau succès d'Hennie Kuiper mais après un coup de théâtre : Michel Pollentier, coureur belge de 27 ans, vainqueur de l'étape après une très longue échappée, est le premier maillot jaune pris en flagrant délit de fraude et disqualifié quand la poire d'« urine propre » qu'il cache sous son aisselle lors du contrôle antidopage est découverte.",
+   "L'étape de 1977"
+  ]
  },
  "col-du-soulor": {
-  "anecdote": "Souvent gravi, rarement récompensé : entre 1973 et 2025, seules quinze de ses ascensions ont compté pour le Grand Prix de la montagne, l'Aubisque raflant sinon les points.",
-  "extrait": "Le col du Soulor a fait l'objet de nombreuses ascensions dans le Tour de France, mais seulement quinze classées entre 1973 et 2025 pour le grand prix de la montagne (dans le cas contraire, les points de la montagne étant attribués seulement au col d'Aubisque)."
+  "histoire": "Sur l'ancienne route thermale des Pyrénées, entre Argelès-Gazost et Laruns, le col fait passer du val d'Azun à la vallée de l'Ouzom, à dix kilomètres de l'Aubisque. Le Tour l'a gravi très souvent, mais quinze ascensions seulement ont été classées entre 1973 et 2025 : le reste du temps, les points allaient au voisin. Au sommet, fromage et miel t'attendent sur le parking.",
+  "histoire_extraits": [
+   "il est le passage entre le val d'Azun et la vallée de l'Ouzom. Il est franchi par la route départementale D 918 (l'ancienne route thermale des Pyrénées) qui relie Argelès-Gazost (Hautes-Pyrénées) à Laruns (Pyrénées-Atlantiques) en passant par le col d'Aubisque (1 709 m), célèbre col du Tour de France. Ce dernier se trouve à dix kilomètres à l'ouest du col du Soulor.",
+   "Le col du Soulor a fait l'objet de nombreuses ascensions dans le Tour de France, mais seulement quinze classées entre 1973 et 2025 pour le grand prix de la montagne (dans le cas contraire, les points de la montagne étant attribués seulement au col d'Aubisque).",
+   "Le parking de la station, placé au col, sert de lieu de vente de produits régionaux (fromage, miel, artisanat)."
+  ],
+  "anecdote": "Son nom est tout un programme : en toponymie pyrénéenne, il désigne les flancs exposés au plein soleil de la journée. Pense à la crème solaire.",
+  "anecdote_extraits": [
+   "Soulor est fréquent en toponymie pyrénéenne où il désigne les flancs exposés au plein soleil de la journée (à l'est, soleil levant) : eth soulor."
+  ]
  },
  "col-du-galibier": {
-  "anecdote": "Première au Tour, 10 juillet 1911 : Émile Georget, seul à passer sans mettre pied à terre dans la neige, lance « Ça vous en bouche un coin » et traite les organisateurs de « bandits ».",
-  "extrait": "Il est escaladé pour la première fois le 10 juillet 1911, Émile Georget étant le seul à le franchir sans mettre pied à terre dans les neiges en lançant aux témoins « Ça vous en bouche un coin » tout en qualifiant de « bandits » les organisateurs qui ont osé faire passer les coureurs par ce col."
+  "histoire": "Le 10 juillet 1911, le Tour l'escalade pour la première fois : Émile Georget est le seul à le franchir sans mettre pied à terre dans la neige, et traite les organisateurs de « bandits ». Avec 65 passages, c'est le col alpestre le plus souvent emprunté par l'épreuve, classé hors catégorie depuis 1979. Au sommet, la vue file des glaciers des Écrins et de la Meije jusqu'au mont Blanc.",
+  "histoire_extraits": [
+   "Il est escaladé pour la première fois le 10 juillet 1911, Émile Georget étant le seul à le franchir sans mettre pied à terre dans les neiges",
+   "tout en qualifiant de « bandits » les organisateurs qui ont osé faire passer les coureurs par ce col.",
+   "Le col du Galibier a été franchi au total à 65 reprises par le Tour de France, dont 38 depuis 1947, ce qui en fait le col alpestre le plus souvent emprunté par l'épreuve",
+   "Il est classé hors catégorie depuis 1979.",
+   "De là, on peut voir les glaciers de la Barre des Écrins et de la Meije (massif des Écrins) au sud, le mont Blanc au nord"
+  ],
+  "anecdote": "Pas de raccourci pour toi : le tunnel percé sous le sommet est interdit aux vélos, qui doivent franchir le vrai col et ne peuvent pas escamoter le dernier kilomètre, le plus dur de l'ascension.",
+  "anecdote_extraits": [
+   "Depuis 2002, le tunnel, rénové, est rouvert au trafic automobile (l'ouvrage a une longueur de 370 mètres pour une largeur de 4 mètres qui autorise seulement une circulation alternée par feux tricolores), mais toujours interdit aux vélos, qui doivent franchir le vrai col et ne peuvent pas escamoter le dernier kilomètre, le plus dur de l'ascension."
+  ]
  },
  "col-de-la-madeleine": {
-  "anecdote": "Le Tour n'a pas traîné : deux jours à peine après l'inauguration de la route, les coureurs de la 56e édition la franchissaient déjà, sur l'étape Chamonix-Briançon de 220 km.",
-  "extrait": "Deux jours après l’inauguration, le col a été franchi par les coureurs du tour de France lors de sa cinquante-sixième édition, au cours de l’étape de 220 kilomètres entre Chamonix et Briançon."
+  "histoire": "Il a fallu attendre 1968 pour qu'une vraie route relie ici Maurienne et Tarentaise, jusque-là reliées par des chemins muletiers. Le Tour n'a pas traîné : deux jours après l'inauguration, en 1969, ses coureurs le franchissaient déjà. Classé hors catégorie depuis 1995, il offre depuis La Chambre 19 km à 8 %, et au sommet, des chalets vendent du beaufort.",
+  "histoire_extraits": [
+   "Il faut attendre 1968 pour que soit établie une véritable liaison routière entre les vallées de Maurienne et de Tarentaise qui ne communiquaient entre elles que par des chemins muletiers depuis les temps préhistoriques.",
+   "L’inauguration a eu lieu le 6 juillet 1969 par Joseph Fontanet",
+   "Deux jours après l’inauguration, le col a été franchi par les coureurs du tour de France lors de sa cinquante-sixième édition, au cours de l’étape de 220 kilomètres entre Chamonix et Briançon. Il est classé hors catégorie depuis 1995.",
+   "Sur le versant sud, l’ascension débute à La Chambre dans la vallée de la Maurienne. Depuis le centre-ville de cette commune, on compte 19 km à 8 % de moyenne.",
+   "Le col comporte plusieurs chalets dont certains vendent des fromages locaux, principalement du Beaufort et des tommes de brebis."
+  ],
+  "anecdote": "À la fin du XIVe siècle, l'abbaye de Tamié louait ses alpages à perpétuité, de façon quasiment gratuite : il suffisait de lui offrir chaque année, symboliquement, un mouton.",
+  "anecdote_extraits": [
+   "Vers la fin du XIVe siècle, l'abbaye de Tamié a procédé à l'albergement de ses biens collectivement à des particuliers du lieu, forme de location perpétuelle et quasiment gratuite, sauf à faire don symboliquement chaque année d'un mouton.",
+   "Vers 1235, [ils] acceptent l'alpéage des deux versants du col de la Madeleine (La Chambre et Doucy)"
+  ]
  },
  "col-d-aubisque": {
-  "anecdote": "Tour 2007 : Mickael Rasmussen s'impose au sommet devant Leipheimer et Contador... puis se fait exclure par sa propre équipe le soir même de sa victoire.",
-  "extrait": "Mickael Rasmussen (Rabobank) s'est imposé au col devant Levi Leipheimer et Alberto Contador (tous deux chez Discovery Channel) avant d'être exclu par sa propre équipe, le soir même de sa victoire."
+  "histoire": "Route thermale voulue par l'impératrice Eugénie et achevée en 1864, la montée fait partie de la « légende du Tour » : en 1910, la course ose enfin la haute montagne avec la première grande étape pyrénéenne, et l'a franchie depuis 74 fois. Par Laruns, tu passes Eaux-Bonnes et Gourette, puis une route en balcon face au pic de Ger, jusqu'aux vélos géants aux couleurs du Tour.",
+  "histoire_extraits": [
+   "La route du col d'Aubisque est une route thermale, construite grâce à l'impératrice Eugénie, femme de Napoléon III",
+   "Cette route thermale no 3 est terminée en 1864",
+   "Le col d'Aubisque fait partie intégrante de la « légende du Tour ». Alors que les organisateurs des premiers tours n'osaient pas aborder la haute montagne, le pas est franchi en 1910 avec la première grande étape pyrénéenne.",
+   "Depuis, le Tour de France l'a franchi à 74 reprises",
+   "L’ascension du col d’Aubisque par le versant ouest débute à Laruns",
+   "Mais à la sortie des Eaux-Bonnes",
+   "La partie qui sépare Gourette de l’hôtel des Crêtes Blanches est une route en balcon permettant de découvrir la station et le pic de Ger.",
+   "des sculptures géantes de vélos aux couleurs du Tour de France (un jaune, un blanc à pois rouges, un vert)"
+  ],
+  "anecdote": "Une légende locale raconte qu'une vieille dame surprise par un ours lui jeta son bâton si fort qu'il transperça le pic de Ger. Le trou y serait toujours, avec son visage gravé dans la pierre.",
+  "anecdote_extraits": [
+   "elle fut surprise par un ours également désemparé. De peur, elle lui jeta son bâton avec force et transperça le pic de Ger à près de 2 500 mètres d'altitude.",
+   "En effet, sous le sommet du pic de Ger, le trou subsiste toujours et en son contrebas le visage de la dame avec son châle et les lèvres toutes gercées par le froid.",
+   "qu'une dame âgée, dénommée Clara, fut surprise à plus de deux mille mètres d'altitude par le froid et la neige."
+  ]
  },
  "col-du-telegraphe": {
+  "histoire": "Souvent, c'est le prélude au Galibier : depuis Saint-Michel-de-Maurienne, 12,1 km à 7 % plutôt réguliers, avec une multitude de lacets en forêt et un fort qui surveille la vallée de la Maurienne. Classé 31 fois au Tour, le col a même vu son passage de 1996 neutralisé à cause de la neige.",
+  "histoire_extraits": [
+   "Grimpé par le versant nord, le col du Télégraphe constitue bien souvent le prélude à l'ascension du col du Galibier. Depuis Saint-Michel de Maurienne (715 m), il présente un profil de 12,1 km à 7 % plutôt régulier dans l'ensemble.",
+   "Après cela, la route circule en forêt avec une multitude de lacets.",
+   "Le fort du Télégraphe à proximité du col profitait pleinement de sa position stratégique au-dessus de la vallée de la Maurienne.",
+   "Le col du Télégraphe a été classé au total à 31 reprises pour le maillot à pois du Tour de France",
+   "Son passage en 1996 a été neutralisé en raison de la neige."
+  ],
   "anecdote": "Il doit son nom à une tour de Chappe, à bras articulés, construite en 1807 au bord de la falaise.",
-  "extrait": "Le col est appelé ainsi en raison d’une tour du télégraphe de Chappe, à bras articulés, construite en 1807 au bord de la falaise."
+  "anecdote_extraits": [
+   "Le col est appelé ainsi en raison d’une tour du télégraphe de Chappe, à bras articulés, construite en 1807 au bord de la falaise."
+  ]
  },
  "col-de-la-colombiere": {
-  "anecdote": "Il ne connaît pas sa propre taille : 1 607, 1 613 ou 1 618 mètres, son altitude change selon la source consultée.",
-  "extrait": "L'altitude du col présente différentes valeurs selon les sources : 1 607, 1 613 ou 1 618 mètres."
+  "histoire": "Escaladé 23 fois par le Tour, classé en 1re catégorie depuis 1978, le col compte parmi les grandes difficultés alpestres de l'épreuve, surtout quand il tombe en fin d'étape entre les Aravis et Joux Plane. Par Scionzier, la route découvre Le Reposoir et sa chartreuse, puis finit par une rampe rectiligne à 10 % sur les 1 500 derniers mètres.",
+  "histoire_extraits": [
+   "Escaladé à 23 reprises, ce col classé en 1re catégorie depuis 1978 figure au nombre des principales difficultés alpestres du Tour de France, notamment lorsqu'il est escaladé en fin de parcours, entre le col des Aravis et le col de Joux Plane.",
+   "Mais la montée débute véritablement à partir de Scionzier pour une distance de 16,3 km.",
+   "Le paysage est désormais découvert, permettant d’observer entièrement Le Reposoir et sa chartreuse",
+   "il faut grimper une pénible route à flanc de montagne avec notamment un pourcentage de 10 % enregistré sur les 1 500 derniers mètres, et de surcroît rectiligne."
+  ],
+  "anecdote": "Il ne connaît pas sa propre taille : selon les sources, il culmine à 1 607, 1 613 ou 1 618 mètres. Et le repère le plus proche, sur la chapelle, ne colle avec aucune de ces valeurs.",
+  "anecdote_extraits": [
+   "L'altitude du col présente différentes valeurs selon les sources : 1 607, 1 613 ou 1 618 mètres.",
+   "Aucun repère géodésique ou altimétrique n'est situé exactement au col, le plus proche étant le repère de nivèlement placé sur la chapelle située à quelques mètres au nord et au-dessus du col et qui indique une altitude de 1 615,884 mètres.",
+   "Cette valeur altimétrique de 1 615,884 à la chapelle située au-dessus du col entre en contradiction avec celle supérieure de 1 618, voire celle de 1 613 qui est bien inférieure mais d'une valeur qui serait encore trop élevée pour une altitude réelle du col."
+  ]
  },
  "col-du-glandon": {
+  "histoire": "Ouverte en 1898, la route n'a rejoint celle de la Croix-de-Fer qu'en 1912. Le Tour l'a franchi 24 fois depuis 1947, et son versant nord, classé hors catégorie, garde le pire pour la fin : trois derniers kilomètres en lacets à plus de 10 % de moyenne, avec un passage à 13 %. Au col, un mémorial rappelle les combats du maquis de l'Oisans en 1944.",
+  "histoire_extraits": [
+   "La route du col a été ouverte en 1898 et n'a été reliée à celle du col de la Croix-de-Fer qu'en 1912",
+   "Depuis 1947, le col du Glandon a été franchi au total à 24 reprises par le Tour de France",
+   "Le versant nord est classé hors catégorie",
+   "les trois derniers kilomètres, sous forme d'une série de lacets, présentent une moyenne supérieure à 10 % dont un bref passage à 13 %",
+   "Entre juillet et août 1944, alors que le débarquement de Provence se prépare, plusieurs groupes du maquis de l'Oisans combattent sur le col",
+   "(un mémorial sur le col rappelle les combats)"
+  ],
   "anecdote": "Une voie romaine secondaire passait déjà par ici : près du col, on a retrouvé un objet en bronze et un aureus de Caligula.",
-  "extrait": "Une voie romaine secondaire est établie. Des objets attestant son existence, un objet en bronze et un aureus de Caligula, sont retrouvés à proximité du col du Glandon."
+  "anecdote_extraits": [
+   "Une voie romaine secondaire est établie. Des objets attestant son existence, un objet en bronze et un aureus de Caligula, sont retrouvés à proximité du col du Glandon."
+  ]
  },
  "col-des-aravis": {
+  "histoire": "Point de passage le plus bas de sa chaîne, à 1 486 mètres, il relie La Clusaz à La Giettaz. Le Tour l'a franchi 42 fois, le plus souvent en 2e catégorie, et les cyclosportifs de la Time Megève Mont Blanc s'y frottent chaque année. Côté La Clusaz, les derniers kilomètres déroulent de grands lacets à travers les alpages.",
+  "histoire_extraits": [
+   "Le col des Aravis est le col séparant la commune de La Clusaz en Haute-Savoie de celle de La Giettaz en Savoie. Il est traversé par la route départementale D 909 et constitue le point de passage le plus bas traversant la chaîne des Aravis, à 1 486 mètres d'altitude.",
+   "le col des Aravis est en outre franchi parfois par le Tour de France et chaque année par les cyclosportifs sur la Time Megève Mont Blanc.",
+   "Le col des Aravis a été franchi au total à 42 reprises par le Tour de France, dont 19 depuis 1947. Régulièrement classé en 2e catégorie",
+   "Jusqu’à La Clusaz, ce versant est plutôt roulant",
+   "Les ultimes kilomètres sont marqués par de grands lacets à travers les alpages."
+  ],
   "anecdote": "Gare à la descente : vers La Giettaz, la route est particulièrement sinueuse et cache deux courts tunnels obscurs, à aborder avec prudence.",
-  "extrait": "La descente jusqu’à La Giettaz est technique puisque particulièrement sinueuse avec de surcroît deux courts tunnels obscurs qu’il vaut mieux aborder avec prudence."
+  "anecdote_extraits": [
+   "La descente jusqu’à La Giettaz est technique puisque particulièrement sinueuse avec de surcroît deux courts tunnels obscurs qu’il vaut mieux aborder avec prudence."
+  ]
  },
  "cormet-de-roselend": {
+  "histoire": "Entre Beaufortain et massif du Mont-Blanc, à deux pas de l'Italie, la route grimpe à 1 968 mètres. Côté Beaufortain, elle a été aménagée à la fin des années 1950, en même temps que la mise en eau du barrage voisin. Le Tour l'a franchi quinze fois, le plus souvent en 1re catégorie. Profite de l'été : il est fermé de la mi-octobre à la mi-mai.",
+  "histoire_extraits": [
+   "est un col situé en France, à 1 968 mètres d'altitude, entre le massif du Beaufortain au sud et le massif du Mont-Blanc au nord, à proximité de l'Italie.",
+   "Ce col est franchi, côté Beaufortain, par la route départementale 925 aménagée à la fin des années 1950 simultanément à la mise en eau du barrage de Roselend",
+   "est franchi au total à quinze reprises par le Tour de France. Il est classé en 1re catégorie, sauf en 2018, en 2021 et en 2025",
+   "Ces accès routiers sont fermés à la circulation entre la mi-octobre et la mi-mai en raison de l'enneigement."
+  ],
   "anecdote": "Son premier mot dit déjà tout : en beaufortain, patois du savoyard, il signifie « col », et viendrait probablement du latin culmen, « faîte » ou « sommet ».",
-  "extrait": "Le mot « cormet » — signifiant « col » en beaufortain, un patois du savoyard — vient probablement du latin culmen signifiant « faîte » ou « sommet »."
+  "anecdote_extraits": [
+   "Le mot « cormet » — signifiant « col » en beaufortain, un patois du savoyard — vient probablement du latin culmen signifiant « faîte » ou « sommet »."
+  ]
  },
  "col-de-marie-blanque": {
-  "anecdote": "Méfiance : par l'ouest, depuis Escot, les quatre derniers kilomètres ne repassent jamais sous les 9 % et opposent des rampes à plus de 15 %.",
-  "extrait": "par l'ouest, au départ du village d'Escot, la montée de 9,5 km présente une dénivellation de 715 mètres. Ce sont cependant les quatre derniers kilomètres (à partir du camping du Mont-Bleu) qui offrent les pentes les plus redoutables, celle-ci ne repassant jamais sous les 9 % avant le sommet, et opposant des rampes à plus de 15 %."
+  "histoire": "Entre vallée d'Aspe et vallée d'Ossau, dans le parc national des Pyrénées, il paraît modeste avec ses 1 035 mètres. Méfiance : depuis Escot, les quatre derniers kilomètres ne repassent jamais sous les 9 %, avec des rampes à plus de 15 %. Le Tour l'a découvert en 1978 et l'a même emprunté lors de deux étapes successives en 1987.",
+  "histoire_extraits": [
+   "(altitude : 1 035 m) est un col des Pyrénées françaises situé dans le département des Pyrénées-Atlantiques. Il se trouve sur la route de liaison entre les deux vallées voisines, la vallée d'Aspe et la vallée d'Ossau.",
+   "Dans le périmètre du parc national des Pyrénées",
+   "par l'ouest, au départ du village d'Escot, la montée de 9,5 km présente une dénivellation de 715 mètres. Ce sont cependant les quatre derniers kilomètres (à partir du camping du Mont-Bleu) qui offrent les pentes les plus redoutables, celle-ci ne repassant jamais sous les 9 % avant le sommet, et opposant des rampes à plus de 15 %.",
+   "Le Tour de France l'emprunte régulièrement, dont la première lors du Tour 1978",
+   "Le tour 1987 l'emprunte lors de deux étapes successives."
+  ],
+  "anecdote": "Son nom désignerait en béarnais le vautour percnoptère, et non, comme le veut une légende reprise par des journalistes, la dernière pleureuse chargée de déclamer des poésies aux enterrements.",
+  "anecdote_extraits": [
+   "Le nom du col vient de l'occitan béarnais Maria Blanca qui signifie « Marie Blanche », terme utilisé pour désigner le vautour percnoptère ou percnoptère d'Égypte.",
+   "Malgré la légende reprise par certains journalistes, il est peu probable qu'il tire son nom de Marie Asserquet, surnommée Marie Blanque (Maria Blanca en occitan béarnais), considérée comme la dernière auroustère (pleureuse chargée de déclamer des poésies lors des enterrements)."
+  ]
  },
  "col-de-la-croix-de-fer": {
-  "anecdote": "Critérium du Dauphiné 2023 : Jonas Vingegaard s'impose au sommet et y assure sa victoire finale, sur l'arrivée la plus haute de l'histoire de la course.",
-  "extrait": "Le col était au programme des éditions de 2008, 2009, 2011 et constituait l'arrivée de la 7e étape du Critérium du Dauphiné 2023 remportée par Jonas Vingegaard qui y assure ainsi sa victoire sur cette édition. Il s'agit de l'arrivée la plus haute dans l'histoire du Critérium du Dauphiné."
+  "histoire": "Chemin muletier pendant des siècles, la route n'atteint le sommet qu'en 1900, puis rejoint le Glandon en 1912, inaugurée un 14 juillet. Depuis 1947, le Tour l'a emprunté 22 fois, avec Gino Bartali, Fausto Coppi ou Bernard Hinault en tête au sommet. Par Allemond, tu longes cascades et barrages avant de finir au milieu des alpages, chez les marmottes.",
+  "histoire_extraits": [
+   "le chemin muletier qui emprunta le col durant plusieurs siècles a finalement été transformé en route, d'abord en 1900 de Saint-Sorlin-d'Arves jusqu'au col, puis en 1912 pour son prolongement jusqu'au col du Glandon (inauguration le 14 juillet 1912).",
+   "Le Tour de France a emprunté 22 fois ce col depuis 1947.",
+   "1948 : Gino Bartali",
+   "1952 : Fausto Coppi",
+   "1986 : Bernard Hinault",
+   "Il est marqué par quelques cascades sur le bord de la route.",
+   "Deux lacets à 6 % entrecoupés d’un long pont permettent de se hisser jusqu’au barrage du Verney, au-dessus d’Allemond.",
+   "Après, la route grimpe sur une petite série d’épingles jusqu’au barrage de Grand'Maison et son lac.",
+   "la route grimpe dans des pourcentages avoisinant les 6 à 7 % au milieu des alpages où des marmottes sont présentes."
+  ],
+  "anecdote": "Il s'appelait autrefois col d'Olle. Et un constructeur de vélos anglais, Genesis, lui a rendu hommage à sa manière en donnant son nom à sa gamme de vélos gravel.",
+  "anecdote_extraits": [
+   "L'ancien nom du col était col d'Olle",
+   "Le constructeur de vélo anglais Genesis a rendu hommage à sa manière à ce col, en donnant ce nom à sa gamme de vélo gravel."
+  ]
  },
  "col-des-saisies": {
-  "anecdote": "Ici, on a vu tomber des parachutes : le 1er août 1944, ce vaste col tenu par les résistants est le théâtre d'un important parachutage d'armes et de matériel.",
-  "extrait": "De grande taille et totalement sécurisé par les résistants, le col est choisi pour être le 1er août 1944 le théâtre d'un important parachutage d'armes et de matériel."
+  "histoire": "Alpage mentionné dès le XIIIe siècle, le col fait passer du Beaufortain au val d'Arly. Le 1er août 1944, ce vaste plateau tenu par la Résistance accueille un important parachutage d'armes ; en 1992, il reçoit les épreuves olympiques de ski de fond et de biathlon. Le Tour l'a franchi 14 fois. Monte par Beaufort : cascades au bord de la route, puis vue sur le mont Blanc.",
+  "histoire_extraits": [
+   "sont avant tout un alpage, mentionné dès le XIIIe siècle.",
+   "Il permet le passage entre la vallée du Beaufortain et celle du val d'Arly.",
+   "De grande taille et totalement sécurisé par les résistants, le col est choisi pour être le 1er août 1944 le théâtre d'un important parachutage d'armes et de matériel.",
+   "est à l'origine du choix pour l'organisation d'épreuves (ski de fond et biathlon) lors des Jeux olympiques d'hiver de 1992",
+   "a été franchi au total à 14 reprises par le Tour de France.",
+   "Par son versant sud, l’ascension commence au carrefour (701 m) des routes D925 et D218b entre Villard-sur-Doron et Beaufort",
+   "L’une des particularités de ce versant est en effet la multitude de cours d’eau et cascades descendant de la montagne",
+   "dans le hameau de la Raie, la vue se dégage sur le mont Blanc et les sommets du massif du Beaufortain."
+  ],
+  "anecdote": "Une légende veut que son nom vienne des douaniers qui « saisissaient » les biens des mauvais payeurs montés à la foire. Raté : une forme ancienne est attestée dès 1520, et le nom désignerait plutôt un « rocher ».",
+  "anecdote_extraits": [
+   "les douaniers et gendarmes réclamaient des comptes aux mauvais payeurs et « saisissaient » leurs biens",
+   "Cependant l'ancienne forme Sayssies est mentionnée déjà en 1520, soit bien avant cette période",
+   "qui désigne un « rocher », ou encore le « pays des rochers »."
+  ]
  },
  "col-de-mente": {
-  "anecdote": "Le moment le plus marquant de ses passages au Tour : en 1971, Luis Ocaña, maillot jaune sur le dos, chute dans la descente et doit abandonner l'épreuve.",
-  "extrait": "L'événement le plus marquant des différents passages du Tour de France au col de Menté eut lieu en 1971, lorsque Luis Ocaña chuta dans la descente du col et fut contraint d'abandonner l'épreuve alors qu'il portait le maillot jaune."
+  "histoire": "Le Tour l'a franchi 23 fois depuis 1966, mais un jour reste gravé : en 1971, Luis Ocaña, maillot jaune, chute dans la descente et doit abandonner. Une plaque le rappelle dans une épingle à 3,5 km du sommet. En 2012, Thomas Voeckler y développe 442 watts pendant plus de 28 minutes pour défendre son maillot à pois. Côté est, la route serpente entre prairies, brebis et patous.",
+  "histoire_extraits": [
+   "Le Tour de France a franchi le col à 23 reprises, la première ayant eu lieu lors du Tour 1966.",
+   "L'événement le plus marquant des différents passages du Tour de France au col de Menté eut lieu en 1971, lorsque Luis Ocaña chuta dans la descente du col et fut contraint d'abandonner l'épreuve alors qu'il portait le maillot jaune.",
+   "C'est sur ce versant, dans une épingle à 3,5 km du sommet, que se situe une plaque rappelant la chute qui fut fatale au maillot jaune de Luis Ocaña lors du Tour de France 1971.",
+   "En 2012, Thomas Voeckler réalise une performance inédite dans le col de Menté : 442 watts sur 28 minutes et 20 secondes, pour défendre son maillot à pois face à Fredrik Kessiakoff",
+   "Après ce village la route serpente à travers les prairies où il est fréquent de voir des troupeaux de brebis gardés par des patous.",
+   "Sur le versant oriental"
+  ],
+  "anecdote": "En 1844, un ivrogne meurt en le franchissant. L'abbé Paul Mothe, de Ger de Boutx, en tire un poème d'une trentaine de vers : « Complainte sur la mort d'un ivrogne ».",
+  "anecdote_extraits": [
+   "L'abbé Paul Mothe, de Ger de Boutx, a composé un poème d'une trentaine de vers, sous le titre Complainte sur la mort d'un ivrogne, mort au passage de Menté en 1844."
+  ]
  },
  "col-de-joux-plane": {
-  "anecdote": "Il n'a jamais accueilli d'arrivée du Tour : on le franchit toujours en cours d'étape, avant de plonger vers Morzine, à moins de 15 km au pied de la descente.",
-  "extrait": "Le col a toujours été franchi en cours d'étape, l'arrivée étant placée à Morzine, située à moins de 15 km au pied de la descente."
+  "histoire": "Classé hors catégorie depuis 1987, le col a été franchi 11 fois par le Tour, toujours en cours d'étape avant de plonger vers l'arrivée de Morzine : une descente rapide et technique qui fait souvent la décision. Depuis Samoëns, compte 11,65 km à 8,5 %, dont 6,25 km finaux à 9,1 % sans aucun répit. En 2025, Anna van der Breggen l'a passé en tête au Tour de France Femmes.",
+  "histoire_extraits": [
+   "a été franchi au total à 11 reprises par le Tour de France. Il est classé hors catégorie depuis 1987.",
+   "Le col a toujours été franchi en cours d'étape, l'arrivée étant placée à Morzine, située à moins de 15 km au pied de la descente.",
+   "Cette descente, réputée rapide et technique, renforce le rôle déterminant du col, pour la victoire d'étape et la lutte pour le classement général.",
+   "démarrant juste à côté du centre-ville de Samoëns, à la place des 7 Monts (698 m), pour 11,65 km à 8,5 % de moyenne.",
+   "Désormais, il n’existe plus de répit jusqu’au sommet de la route, avec une dernière partie de 6,25 km à 9,1 %.",
+   "il est franchi en tête, depuis le versant côté Samoëns, par la Néerlandaise Anna van der Breggen.",
+   "pour la première fois au programme du Tour de France Femmes en 2025"
+  ],
+  "anecdote": "Il mène aussi une carrière virtuelle : sa route figure parmi les pistes de rallye reproduites dans le jeu Richard Burns Rally sur PS2.",
+  "anecdote_extraits": [
+   "est l'une des pistes de rallyes reproduites dans le jeu Richard Burns Rally sur PS2."
+  ]
  },
  "col-d-azet": {
-  "anecdote": "Le Tour ne l'a emprunté qu'en 1997, Marco Pantani en tête, alors qu'une étape s'était déjà terminée à la station de Val-Louron dès 1991.",
-  "extrait": "Le Tour de France a emprunté ce col pour la première fois en 1997 (Marco Pantani y passant en tête), même si une étape s'est déjà terminée en 1991 à la station de Val-Louron."
+  "histoire": "Le Tour l'a franchi pour la première fois en 1997, Marco Pantani en tête, puis y est revenu en 1999, 2001, 2005, 2013, 2014, 2016, 2018, 2021 et 2022. Entre la vallée d'Aure et celle du Louron, ses deux versants affichent une pente moyenne soutenue, de plus de 7 %. Les randonneurs du GR 10, eux, passent juste au nord du col.",
+  "histoire_extraits": [
+   "Le Tour de France a emprunté ce col pour la première fois en 1997 (Marco Pantani y passant en tête)",
+   "Le col a été par la suite emprunté en 1999, 2001, 2005, 2013, 2014, 2016, 2018, 2021 et 2022.",
+   "il relie Saint-Lary-Soulan, dans la vallée d'Aure, à Génos et Loudenvielle dans la vallée du Louron.",
+   "Les voies d'accès au col présentent toutes deux une pente moyenne soutenue (plus de 7 %).",
+   "Le GR 10 passe à proximité nord du col."
+  ],
+  "anecdote": "Le Tour connaissait déjà le coin avant d'y passer : une étape s'était terminée dès 1991 à la station de Val-Louron, à quelques centaines de mètres du col.",
+  "anecdote_extraits": [
+   "même si une étape s'est déjà terminée en 1991 à la station de Val-Louron.",
+   "et de la station de sports d'hiver de Val-Louron, à quelques centaines de mètres à l'est du col."
+  ]
  },
  "col-du-soudet": {
-  "anecdote": "Son nom béarnais est issu du basque Sodeytu, « aspect nuageux » : la cime de cette montagne est souvent couverte de nuages.",
-  "extrait": "Le nom béarnais Soudet est issu du basque Sodeytu, de so signifiant « aspect » et odeytu « nuagueux », du fait que la cime de cette montagne est souvent couverte de nuages."
+  "histoire": "Entre Béarn et Pays basque, tout près de la frontière espagnole et de La Pierre Saint-Martin, la montée est un long effort : depuis Arette, 22 km à 5,5 %, dont 14,7 km à 7,3 % à partir de La Mouline. Le Tour l'a découvert en 1987 ; en 1995, l'étape fut neutralisée après l'accident de Fabio Casartelli.",
+  "histoire_extraits": [
+   "les provinces du Béarn et du Pays basque",
+   "près de la frontière franco-espagnole, à quelques kilomètres du gouffre de La Pierre Saint-Martin et de la station de sports d'hiver dite aussi La Pierre Saint-Martin.",
+   "d'Arette et de La Mouline, ascension de 22 km à 5,5 % (1 220 m de dénivelé) dont 14,7 km à 7,3 % (dénivelé de 1 090 m), à partir de La Mouline.",
+   "a été escaladé pour la première fois dans le Tour en 1987.",
+   "(dont une étape neutralisée en 1995, à la suite de l'accident de Fabio Casartelli)"
+  ],
+  "anecdote": "Son nom béarnais vient du basque Sodeytu, « aspect nuageux » : la cime de cette montagne est souvent couverte de nuages. Prévois un coupe-vent.",
+  "anecdote_extraits": [
+   "Le nom béarnais Soudet est issu du basque Sodeytu, de so signifiant « aspect » et odeytu « nuagueux », du fait que la cime de cette montagne est souvent couverte de nuages."
+  ]
  },
  "cote-de-la-croix-neuve": {
-  "anecdote": "14 juillet 1995 : Laurent Jalabert gagne l'étape à Mende. L'impact populaire est tel que la côte porte aussi, depuis 2005, le nom de « Montée Jalabert ».",
-  "extrait": "Le 14 juillet 1995, la 12e étape du Tour de France 1995 voit la victoire de Laurent Jalabert un peu plus haut que la fin de la montée, sur l'Aérodrome de Mende - Brenoux. L'impact populaire est tel que la côte est, depuis 2005, également nommée Montée Jalabert en guise de commémoration de cette brillante victoire."
+  "histoire": "Courte mais brutale : 3,1 km à 10,1 % de moyenne au-dessus de Mende, sur la route du mont Mimat. Le Tour y revient régulièrement : en 2010, Joaquim Rodríguez y bat Alberto Contador au sprint, et en 2015, Steve Cummings coiffe au poteau Romain Bardet et Thibaut Pinot, pourtant en tête en haut de la montée.",
+  "histoire_extraits": [
+   "constitue la route pour aller sur le mont Mimat (qui surplombe la ville de Mende)",
+   "Sa déclivité moyenne est de 10,1 % et sa longueur de 3,1 kilomètres.",
+   "voit cette fois-ci la victoire de l'Espagnol Joaquim Rodríguez au sprint devant Alberto Contador",
+   "voit la victoire du Britannique Steve Cummings, coiffant au poteau les deux Français Romain Bardet et Thibaut Pinot, pourtant en tête en haut de la côte de la Croix Neuve"
+  ],
+  "anecdote": "14 juillet 1995 : Laurent Jalabert gagne l'étape à Mende. L'impact populaire est tel que la montée porte aussi, depuis 2005, le nom de « Montée Jalabert ».",
+  "anecdote_extraits": [
+   "Le 14 juillet 1995, la 12e étape du Tour de France 1995 voit la victoire de Laurent Jalabert",
+   "L'impact populaire est tel que la côte est, depuis 2005, également nommée Montée Jalabert en guise de commémoration de cette brillante victoire."
+  ]
  },
  "planche-des-belles-filles": {
-  "anecdote": "Tour 2020, veille de Paris : Primož Roglič, en jaune depuis près de deux semaines, perd ici son maillot au profit de son compatriote Tadej Pogačar, vainqueur final le lendemain.",
-  "extrait": "L'ascension de la Planche se montre de nouveau décisive lors de cette édition puisque le Slovène Primož Roglič, porteur du maillot jaune depuis près de deux semaines, le perd au profit de son compatriote Tadej Pogačar, vainqueur final le lendemain."
+  "histoire": "Révélée par la cyclosportive des Trois Ballons, la montée est devenue un incontournable du Tour à partir de 2012, quand Christopher Froome y gagne et que Bradley Wiggins prend un maillot jaune qu'il ne quittera plus. En 2020, Tadej Pogačar y renverse Primož Roglič la veille de Paris. Courte mais féroce : 5,9 km à 8,5 %, avec un mur final à 20 %, voire 24 % en version longue.",
+  "histoire_extraits": [
+   "La montée est révélée aux professionnels par la cyclosportive Les Trois Ballons qui est pratiquée depuis les années 1990.",
+   "Elle est devenue, en moins d'une décennie, un « classique », voire un « incontournable » du Tour de France.",
+   "C'est le Britannique Christopher Froome qui remporte l'étape et son leader Bradley Wiggins prend à Fabian Cancellara le maillot jaune qu'il ne quittera plus jusqu'à Paris.",
+   "le Slovène Primož Roglič, porteur du maillot jaune depuis près de deux semaines, le perd au profit de son compatriote Tadej Pogačar, vainqueur final le lendemain.",
+   "Cette ascension, dans sa configuration classique, est longue de 5,9 km à 8,5 % de déclivité moyenne",
+   "les coureurs doivent franchir un mur final à 20 % pour parvenir sur la ligne d'arrivée.",
+   "avec notamment un dernier mur à 24 % sur les 200 derniers mètres avant l'arrivée"
+  ],
+  "anecdote": "Avec six arrivées en dix ans, « seuls les Champs-Élysées ont accueilli plus d’arrivées d’étapes que [cette montée] », savoure le président du département. Pas mal pour un sommet de 1 140 mètres.",
+  "anecdote_extraits": [
+   "Enfin il précise qu'avec six arrivées en dix ans, « seuls les Champs-Élysées ont accueilli plus d’arrivées d’étapes que la Planche ».",
+   "Yves Krattinger, président du département",
+   "matérialisée à 1 140 mètres d’altitude"
+  ]
  },
  "col-de-la-faucille": {
-  "anecdote": "Bourse à la longue-vue, 1823 : un banquier genevois braquait sa lunette sur le col. Chiffon blanc au fouet du cocher de la diligence ? La rente avait monté à Paris.",
-  "extrait": "Ainsi le banquier genevois Laviron s'était fait installer en 1823 dans sa maison une lunette grossissante visant le col de la Faucille. Il s'était mis d'accord avec le cocher parisien de la diligence : si à Paris le cours de la rente à 3 % avait progressé, le cocher ajoutait un chiffon blanc à son fouet."
+  "histoire": "Au début du XIXe siècle, c'est par ici que passait la diligence venant de Paris. Au XXe, une course de côte automobile y jugeait son arrivée. Le Tour y est passé 41 fois, et Puck Pieterse l'a franchi en tête au Tour de France Femmes 2026. En montant de Gex, arrête-toi au parking du Pailly, à 1,7 km du sommet : la vue sur le mont Blanc y est parfaitement dégagée.",
+  "histoire_extraits": [
+   "Au début du XIXe siècle, le col de la Faucille était toujours le lieu de passage de la diligence venant de Paris",
+   "qui se déroula entre les années 1900 et 1970, était une compétition automobile dont l'arrivée était jugée au col.",
+   "À ce jour, il y est passé 41 fois",
+   "a été gravi par Gex lors de la 3e étape du Tour de France Femmes 2026. Puck Pieterse est passée en tête",
+   "Lorsque l'on monte de Gex",
+   "puis de s'arrêter sur le côté gauche à 1,7 km du sommet dans un autre tournant au petit parking du Pailly d'où la vue sur le mont Blanc est parfaitement dégagée."
+  ],
+  "anecdote": "En 1823, un banquier genevois guettait le col à la lunette : un chiffon blanc au fouet du cocher signalait que la rente montait à Paris. Il achetait aussitôt, avant que ses confrères n'apprennent la nouvelle.",
+  "anecdote_extraits": [
+   "Ainsi le banquier genevois Laviron s'était fait installer en 1823 dans sa maison une lunette grossissante visant le col de la Faucille.",
+   "si à Paris le cours de la rente à 3 % avait progressé, le cocher ajoutait un chiffon blanc à son fouet. Le banquier se dépêchait alors d'acheter des titres de rente, qu'il revendait plus tard aux autres banquiers genevois qui eux n'apprenaient la nouvelle qu'une fois la diligence arrivée place du Molard à Genève."
+  ]
  },
  "col-du-ballon-d-alsace": {
-  "anecdote": "Petit secret topographique : ce n'est pas réellement un col ! Il passe tout près du sommet, alors que d'autres passages existent à des altitudes moindres.",
-  "extrait": "Topographiquement, ce passage n'est pas réellement un col : en effet, il est proche du sommet alors que des passages existent à des altitudes moindres."
+  "histoire": "La première route par ici a été voulue par Louis XV. Le Tour y grimpe dès 1905 par Saint-Maurice-sur-Moselle, la « montée historique » : 9 km d'une régularité parfaite, autour de 7 %, des prairies à la forêt puis aux chaumes. Une borne rappelle René Pottier, en tête en 1905 et 1906, et Eddy Merckx ou Bernard Thévenet y sont aussi passés les premiers.",
+  "histoire_extraits": [
+   "La première de ces voies de communication a été voulue par le roi Louis XV.",
+   "Le versant nord qui débute à Saint-Maurice-sur-Moselle (551 m) est couramment appelé la « montée historique » car il fut le premier versant du Ballon d’Alsace escaladé par le Tour de France en 1905. Il totalise 9 kilomètres d’ascension avec des pourcentages très réguliers d’environ 7 % à chaque kilomètre.",
+   "la route passe au milieu de prairies",
+   "Ensuite, la route serpente en épingles dans la forêt avant d’arriver à un paysage de chaumes",
+   "Une borne René Pottier marque le passage de ce cycliste en tête de la course en 1905 et 1906.",
+   "1969 : Eddy Merckx",
+   "1972 : Bernard Thévenet"
+  ],
+  "anecdote": "Pour un géographe, ce n'est pas vraiment un col : la route passe tout près du sommet alors que des passages plus bas existent. Mais ils sont trop raides, ou trop loin des grands axes.",
+  "anecdote_extraits": [
+   "Topographiquement, ce passage n'est pas réellement un col : en effet, il est proche du sommet alors que des passages existent à des altitudes moindres. Mais l'escarpement de ces derniers (passage dans le versant est, extrêmement raide et soumis à un enneigement long et important, accessible seulement à pied), ou leur éloignement des axes de circulation"
+  ]
  },
  "col-du-grand-ballon": {
-  "anecdote": "La fin se corse après le col Amic (6,6 km à 7,8 %) et la forêt réserve une surprise : deux courtes portions pavées.",
-  "extrait": "Arrivé au col Amic (828 m) après 9,3 km d’ascension, il reste 6,6 km à 7,8 % de moyenne. Cette dernière partie est plus difficile. Dans la forêt, se trouvent deux courtes portions pavées."
+  "histoire": "Sur la route des Crêtes, le col a vu passer le Tour neuf fois, avec en tête Lucien Van Impe en 1969, Laurent Fignon en 1992 ou Valentin Paret-Peintre en 2026. Depuis Willer-sur-Thur, 15,9 km à 6,1 % : deux courtes portions pavées en forêt, puis la route sort sur les chaumes pour le passage le plus raide, à plus de 9 %.",
+  "histoire_extraits": [
+   "est un col du massif des Vosges, sur la route des Crêtes.",
+   "a été franchi neuf fois par le Tour de France",
+   "1969 : Lucien Van Impe",
+   "1992 : Laurent Fignon",
+   "2026 : Valentin Paret-Peintre",
+   "Depuis Willer-sur-Thur (369 m), l’ascension est longue de 15,9 km à 6,1 %.",
+   "Dans la forêt, se trouvent deux courtes portions pavées.",
+   "où la route sort de la forêt pour laisser place aux chaumes. C’est juste après ce lieu que se situe le secteur le plus raide de la montée avec des pentes à plus de 9 % sur un kilomètre."
+  ],
+  "anecdote": "Il porte le nom du plus haut sommet des Vosges, mais se contente de le contourner par l'est. Et comme il n'est pas essentiel au transport, il n'est généralement pas déneigé l'hiver.",
+  "anecdote_extraits": [
+   "Il doit son nom au Grand Ballon, plus haut sommet du massif des Vosges, qu'il contourne par l'est. Il ne s'agit pas d'un col essentiel pour le transport, aussi n'est-il généralement pas déneigé pendant l'hiver."
+  ]
  },
  "col-du-grand-colombier": {
-  "anecdote": "Au Tour de l'Avenir (1978, 1979, 1998), il a piégé du monde : à chaque fois, des coureurs surpris par la difficulté, sans le bon braquet, ont mis pied à terre.",
-  "extrait": "Les coureurs du Tour de l'Avenir l'ont grimpé en 1978, 1979 et 1998 par Virieu-le-Petit. À chaque fois, certains coureurs, surpris par la difficulté et n'ayant donc pas choisi un braquet adapté, ont mis pied à terre."
+  "histoire": "Le Tour ne l'avait jamais emprunté avant 2012 : Thomas Voeckler y passe alors en tête de la première ascension du massif du Jura classée hors catégorie. Tadej Pogačar y a gagné en 2020. Les cyclistes le tiennent pour l'un des plus difficiles de France, avec un passage à 22 % côté Virieu-le-Petit. Au sommet, la vue plonge sur la vallée du Rhône et le lac du Bourget.",
+  "histoire_extraits": [
+   "le Tour de France ne l'avait jamais emprunté jusqu'en 2012",
+   "Il était classé hors catégorie, ce qui en fait la première ascension du massif du Jura à être classée à ce niveau",
+   "C'est le Français Thomas Voeckler qui est passé en tête au sommet.",
+   "Le Slovène Tadej Pogačar remporte l'étape.",
+   "Il est néanmoins considéré par les cyclistes comme étant l'un des plus difficiles de France",
+   "On commence en effet un secteur forestier de 4,4 km à plus de 12 % très difficile, comprenant notamment un court passage à 22 %",
+   "la D 120C après Virieu-le-Petit",
+   "Le point de vue depuis le sommet permet de voir en contrebas la vallée du Rhône, le lac du Bourget"
+  ],
+  "anecdote": "Depuis 1992, une confrérie, les « Fêlés du [col] », réunit plusieurs centaines de cyclos de toute l'Europe qui l'ont gravi par 2, 3 ou 4 de ses routes d'accès dans la même journée. Tu postules ?",
+  "anecdote_extraits": [
+   "Une confrérie cycliste, les « Fêlés du Grand Colombier », regroupe depuis 1992 plusieurs centaines de cyclos de toute l'Europe ayant réalisé l'ascension 2, 3 ou 4 de ses routes d'accès dans la même journée."
+  ]
  },
  "col-du-berthiand": {
-  "anecdote": "Charly Gaul y a laissé sa marque : le Luxembourgeois s'y illustra au Circuit des Six-Provinces 1954, puis au Tour des provinces du Sud-Est 1955.",
-  "extrait": "Dans un passé plus lointain, le coureur cycliste luxembourgeois Charly Gaul s'y illustra, en particulier lors du Circuit des Six-Provinces 1954 mais également lors du Tour des provinces du Sud-Est 1955."
+  "histoire": "Petit par l'altitude (780 m), costaud par la pente : par Serrières-sur-Ain, la montée fait environ 6 km à 7,8 %, avec un maximum à 15 %, au-dessus des gorges de l'Ain. Le Tour y est passé quatre fois, et le grand Charly Gaul s'y était illustré dès le Circuit des Six-Provinces 1954.",
+  "histoire_extraits": [
+   "est un col de montagne routier à 780 m d'altitude, situé dans la montagne de Berthiand qui domine les gorges de l'Ain",
+   "L'ascension par Serrières-sur-Ain fait environ 6 km et la déclivité est de 7,8 % avec un maximum à 15 %.",
+   "Le Tour de France est passé quatre fois",
+   "le coureur cycliste luxembourgeois Charly Gaul s'y illustra, en particulier lors du Circuit des Six-Provinces 1954"
+  ],
+  "anecdote": "Son nom viendrait de Bertoldingos, « chez les Bertoldingi », dérivé du nom de famille Bertoald. Autrement dit, tu grimpes chez les descendants d'un certain Bertoald.",
+  "anecdote_extraits": [
+   "serait issu de Bertoldingos (« chez les Bertoldingi »), dérivation du nom de famille Bertoald."
+  ]
  },
  "col-d-entremont": {
-  "anecdote": "Il trône sur la ligne de partage des eaux : d'un côté le bassin de la Loire (par l'Alagnon), de l'autre celui de la Dordogne (par la Santoire).",
-  "extrait": "Il se situe sur la ligne de partage des eaux entre les bassins de la Loire (du côté de l'Alagnon) et de la Dordogne (du côté de la Santoire)."
+  "histoire": "Perché à 1 206 mètres dans le Cantal, entre Dienne et Murat, le col a vu passer le Tour en 1963 et 1965, puis en 1985, 2004 et 2008. Il est revenu en 2026, avec une subtilité : les points de la montagne se jouaient au sommet de la côte de Murat, quelques centaines de mètres avant le col.",
+  "histoire_extraits": [
+   "est un col du Massif central situé à 1 206 m d'altitude en Auvergne-Rhône-Alpes entre les communes de Dienne et Murat (Cantal).",
+   "Il est emprunté par le Tour de France en 1963, 1965 (hors GPM) puis par la 15e étape du Tour de France 1985 en 3e catégorie, par la 10e étape du Tour de France 2004 en 3e catégorie et par la 7e étape du Tour de France 2008 en 2e catégorie.",
+   "Le Tour de France y passe de nouveau lors de la 10e étape du Tour de France 2026 en venant de Murat. Les points du Grand Prix de la montagne sont attribués au sommet de la côte de Murat, à quelques centaines de mètres avant le col"
+  ],
+  "anecdote": "Une goutte de pluie tombée ici hésite entre deux destins : d'un côté le bassin de la Loire, par l'Alagnon, de l'autre celui de la Dordogne, par la Santoire.",
+  "anecdote_extraits": [
+   "Il se situe sur la ligne de partage des eaux entre les bassins de la Loire (du côté de l'Alagnon) et de la Dordogne (du côté de la Santoire)."
+  ]
  },
  "col-de-neronne": {
-  "anecdote": "Un maquis s'entraînait dans les burons tout proches : après un important parachutage d'armes le 14 juillet 1944 (opération Cadillac), plus de 1 000 hommes furent opérationnels.",
-  "extrait": "Initié par des ouvriers qui construisaient le barrage de l'Aigle, un maquis de Résistants dirigé notamment par André Decelle (alias commandant Didier)  se retrouvait et s'entraînait dans les burons près du col. Après un important parachutage d'armes le 14 juillet 1944 dans le cadre de l'opération Cadillac, plus de 1 000 hommes furent progressivement opérationnels."
+  "histoire": "Dans le parc naturel régional des volcans d'Auvergne, en lisière de la forêt communale du Falgoux, le col culmine à 1 241 mètres entre Saint-Paul-de-Salers et Le Falgoux. Le Tour l'a emprunté en 1959, sans qu'il compte pour le classement de la montagne, puis à 4 reprises.",
+  "histoire_extraits": [
+   "À une altitude de 1 241 mètres, il se trouve en région Auvergne-Rhône-Alpes, dans le département du Cantal, en limite des communes de Saint-Paul-de-Salers et du Falgoux.",
+   "Il se trouve en lisière de la forêt communale du Falgoux et dans le parc naturel régional des volcans d'Auvergne.",
+   "Il est emprunté par le Tour de France en 1959, sans toutefois compter pour le classement de la montagne, puis à 4 reprises."
+  ],
+  "anecdote": "Le 14 juillet 1944, un important parachutage d'armes arme le maquis qui s'entraînait dans les burons du col : plus de 1 000 hommes. L'un de ces burons est aujourd'hui un musée de la Résistance.",
+  "anecdote_extraits": [
+   "un maquis de Résistants dirigé notamment par André Decelle (alias commandant Didier)  se retrouvait et s'entraînait dans les burons près du col.",
+   "Après un important parachutage d'armes le 14 juillet 1944 dans le cadre de l'opération Cadillac, plus de 1 000 hommes furent progressivement opérationnels.",
+   "Un des burons est devenu un musée de la Résistance"
+  ]
  },
  "col-d-izoard": {
-  "anecdote": "1953 : absent du Tour, Fausto Coppi regarde passer Louison Bobet dans la Casse déserte et lance à sa « Dame blanche » : « Il est beau Louison ». Petit signe amical en retour.",
-  "extrait": "En 1953, Coppi, qui ne participe pas au tour de France (le président de la Fédération sportive de cyclisme italien ayant refusé son chantage de choisir lui-même ses équipiers), est posté à la Casse déserte et, en voyant Bobet passer, se tourne vers sa compagne, la « Dame blanche » et s'exclame « Il est beau Louison », le champion français lui adressant un petit signe amical."
+  "histoire": "Tracée de 1893 à 1897 par le général baron Berge, la route traverse sur le versant sud la Casse déserte, un cirque presque lunaire où des pinacles rocheux émergent des éboulis. Le Tour l'a franchi 36 fois, en hors catégorie lors de ses sept derniers passages, et Warren Barguil y a signé en 2017 le record du versant sud, en 38 minutes 15 secondes.",
+  "histoire_extraits": [
+   "La route a été construite en 1893-1897 par le général baron Berge",
+   "Au niveau du site de la Casse déserte, un cirque quasiment lunaire aux pentes nues et désolées, montre un relief ruiniforme constitué de pinacles cargneulo-dolomitiques",
+   "qui émergent de longs éboulis cryoclastiques",
+   "a été franchi au total à 36 reprises par le Tour de France, dont 26 depuis 1947, et il a été classé hors catégorie lors de ses sept derniers passages. Sur le Tour de France 2017, Warren Barguil a battu le record de l'ascension sur son versant sud avec un temps de 38 minutes 15 secondes."
+  ],
+  "anecdote": "En 1953, Fausto Coppi, absent du Tour, attend Louison Bobet dans la Casse déserte. En le voyant passer, il lance à sa compagne : « Il est beau Louison ». Le Français lui répond d'un petit signe amical.",
+  "anecdote_extraits": [
+   "En 1953, Coppi, qui ne participe pas au tour de France",
+   "est posté à la Casse déserte et, en voyant Bobet passer, se tourne vers sa compagne, la « Dame blanche » et s'exclame « Il est beau Louison », le champion français lui adressant un petit signe amical."
+  ]
  },
  "col-de-vars": {
-  "anecdote": "Pas d'hibernation pour lui : c'est le plus haut col routier français ouvert tout l'hiver, sauf conditions climatiques exceptionnellement défavorables.",
-  "extrait": "Il s'agit du plus haut col routier français ouvert tout l'hiver (sauf conditions climatiques exceptionnellement défavorables)."
+  "histoire": "Construite par l'armée à l'initiative du général Berge, la route relie la vallée de l'Ubaye à l'Embrunais à 2 108 mètres d'altitude. Le Tour l'a franchi 36 fois, alternant 1re et 2e catégorie, avant de le classer hors catégorie en 2024. Et c'est le plus haut col routier français ouvert tout l'hiver.",
+  "histoire_extraits": [
+   "La route qui franchit le col a été construite par l’armée, sur l'initiative du général Berge",
+   "il fait communiquer la vallée de l'Ubaye avec l'Embrunais",
+   "Il atteint 2 108 mètres d'altitude",
+   "a été franchi au total à 36 reprises par le Tour de France, dont 23 depuis 1947. Il a été classé alternativement en 1re et 2e catégorie, et même hors catégorie en 2024.",
+   "Il s'agit du plus haut col routier français ouvert tout l'hiver (sauf conditions climatiques exceptionnellement défavorables)."
+  ],
+  "anecdote": "Le cinéma s'y est arrêté : la scène finale du film Les Fugitifs, avec Gérard Depardieu et Pierre Richard, se déroule sur le col, avec le Brec de Chambeyron en toile de fond.",
+  "anecdote_extraits": [
+   "La scène finale du film Les Fugitifs avec Gérard Depardieu et Pierre Richard se déroule sur le col, avec en toile de fond le Brec de Chambeyron."
+  ]
  }
 }

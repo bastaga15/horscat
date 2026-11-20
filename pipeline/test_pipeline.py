@@ -92,3 +92,24 @@ def test_zone_et_difficulte():
     noter_difficulte(cols)
     assert [c["difficulte"] for c in cols] == [3, 3, 2, 2, 1, 1]  # les plus connus = faciles
     assert cols[5]["notoriete"] == 100 and cols[0]["notoriete"] == 0
+
+
+def test_note_photo():
+    from photos import note
+    base = {"largeur": 4000, "hauteur": 2600, "mime": "image/jpeg", "labels": ""}
+    belle = note("File:Col au lever du soleil.jpg", {**base, "labels": "quality"})
+    banale = note("File:Col au lever du soleil.jpg", base)
+    panneau = note("File:Panneau du col.jpg", base)
+    portrait = note("File:Col.jpg", {**base, "largeur": 2000, "hauteur": 3000})
+    assert belle > banale > portrait and banale > panneau
+    assert note("File:Profil.svg", {**base, "mime": "image/svg+xml"}) is None
+
+
+def test_note_photo_sujet():
+    from photos import note
+    base = {"largeur": 4000, "hauteur": 2600, "mime": "image/jpeg", "labels": ""}
+    nomme = note("File:Col du Galibier en été.jpg", base, "Col du Galibier", True)
+    ailleurs = note("File:Vue sur les montagnes.jpg", base, "Col du Galibier", False)
+    course = note("File:Tour de France 2016 stage 3.jpg", base, "Col du Galibier")
+    ancien = note("File:Col de Vars, voiture Berliet du PLM.jpg", base, "Col de Vars")
+    assert nomme > ailleurs > course and ailleurs > ancien

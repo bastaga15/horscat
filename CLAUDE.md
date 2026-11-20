@@ -11,7 +11,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 
 ## Données
 
-- `data/recits.json` (anecdotes) et `data/clins-doeil.json` (easter eggs du créateur) sont **écrits à la main** et facultatifs. Chaque anecdote doit être prouvée par son champ `extrait`, copié mot pour mot de Wikipédia. Ne jamais inventer un fait ni un easter egg à la place du créateur.
+- `data/recits.json` (histoire + anecdote), `data/clins-doeil.json` (easter eggs du créateur) et `data/photos.json` (photos choisies) sont **écrits à la main** et facultatifs. Chaque fait d'une histoire ou d'une anecdote doit être prouvé par ses extraits (`histoire_extraits`, `anecdote_extraits`), copiés mot pour mot de Wikipédia. Ne jamais inventer un fait ni un easter egg à la place du créateur.
 - `data/cols.json` est **généré** par `pipeline/build_cols.py`. Ne jamais l'éditer à la main : corriger le pipeline ou ses constantes de curation (`FORCER`, `EXCLURE`, `VERSANT`, `VERSANT_MANUEL`, `CORRECTIONS`, `ZONE_FORCEE`, `DIFFICULTE_FORCEE`), puis relancer.
 - Toute correction manuelle porte sa source et sa date en commentaire.
 - Sources autorisées : Wikipédia (CC BY-SA), OSM (ODbL), IGN Géoplateforme, BRouter.

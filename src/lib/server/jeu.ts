@@ -139,6 +139,7 @@ export function revelation(col: Col) {
 		piedAltitude: col.profil[0],
 		source: col.source,
 		photo: col.photo,
+		histoire: RECITS[col.id]?.histoire ?? null,
 		anecdote: RECITS[col.id]?.anecdote ?? null,
 		clinDoeil: CLINS_DOEIL[col.id] ?? null
 	};

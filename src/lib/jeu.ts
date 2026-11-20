@@ -109,6 +109,7 @@ export type Revelation = {
 	piedAltitude: number;
 	source: string;
 	photo: Photo | null;
+	histoire: string | null;
 	anecdote: string | null;
 	clinDoeil: string | null;
 };

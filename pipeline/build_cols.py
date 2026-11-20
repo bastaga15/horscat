@@ -8,10 +8,13 @@ from datetime import date, timedelta
 from urllib.parse import quote
 from pathlib import Path
 import requests
+import photos
 import wiki
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "cols.json"
+PHOTOS_CHOISIES = ROOT / "data" / "photos.json"            # écrit à la main : { "<id>": "<nom du fichier Commons>" }
+PHOTOS_CANDIDATES = ROOT / "data" / "photos-candidats.json"  # généré
 CACHE = Path(__file__).parent / ".cache"
 UA = wiki.UA
 STEP = 100  # m entre deux points du profil
@@ -322,6 +325,30 @@ def construire(c):
     return col, "; ".join(alertes) or None
 
 
+def choisir_photos(cols):
+    """Photo de chaque col : choix manuel (data/photos.json) > meilleure note sur Commons > image de l'infobox.
+    Les candidates sont écrites dans data/photos-candidats.json pour la page /labo/photos."""
+    choix = json.loads(PHOTOS_CHOISIES.read_text(encoding="utf-8")) if PHOTOS_CHOISIES.exists() else {}
+    tout = {}
+    for col in cols:
+        titre = col["source"].split("/wiki/")[1].replace("_", " ")
+        cands = photos.candidates(get_poli, _cached_json, titre, col["nom"])
+        tout[col["id"]] = cands
+        voulu = choix.get(col["id"])
+        if voulu:
+            elue = next((p for p in cands if p["fichier"] == voulu), None)
+            if not elue:  # fichier choisi hors des candidates : on va chercher ses infos directement
+                i = photos.infos(get_poli, _cached_json, [f"File:{voulu}"]).get(f"File:{voulu}")
+                elue = {"fichier": voulu, **i} if i else None
+            if not elue:
+                print(f"!! photo choisie introuvable pour {col['id']} : {voulu}")
+        else:
+            elue = cands[0] if cands else None
+        if elue:
+            col["photo"] = {k: elue[k] for k in ("url", "page", "auteur", "licence")}
+    PHOTOS_CANDIDATES.write_text(json.dumps(tout, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
     cols, probs = [], []
     compte = {m: 0 for m in QUOTAS}
@@ -339,6 +366,7 @@ def main():
             if alerte:
                 probs.append((col["nom"], alerte))
     noter_difficulte(cols)
+    choisir_photos(cols)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(cols, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n{len(cols)} cols -> {OUT}  ({len(probs)} à vérifier)")

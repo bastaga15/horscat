@@ -78,13 +78,10 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
   - [x] Niveau du jour dans le cartouche (▲▲▲)
 - [x] **Mode facile** : même col, massif donné, 4 propositions (3 leurres du même massif ou les plus proches), 2 essais, 30/15 pts ; ne compte pas dans les stats ; servi à la demande par `POST /api/facile`
 - [x] **Indices au choix avec points** : difficulté (catégorie) −10, massif −15, sommet −20, départ −40. Score : 100/70/40 selon l'essai, plancher 5, 0 si raté. Points en jeu affichés en direct.
-- [x] **Carte postale à la révélation**, style carte cycliste d'époque : photo virée sépia, bandeau jaune « Souvenir du… », timbre dentelé (catégorie), cachet HorsCat (n° et date), anecdote à la machine à écrire, P.-S. manuscrit (easter egg)
-  - Photos : Wikimedia Commons via l'image de l'infobox (31 cols sur 34), auteur et licence affichés
-  - Anecdotes : `data/recits.json`, une par col, chaque fait prouvé par un extrait copié de Wikipédia (champ `extrait`). Relire les plus faibles : Peyresourde, Colombière (ton blagueur), Aspin, Télégraphe (le nom se devine), Soulor.
+- [x] **Carte du col à la révélation** (la carte postale à timbre a été abandonnée : la photo doit primer) : la plus belle photo en grand, « Un peu d'histoire », « Le savais-tu ? », P.-S. manuscrit du créateur. Colonne de droite élargie en fin de partie.
+  - Photos : le pipeline (`pipeline/photos.py`) parcourt la catégorie Commons du col (Wikidata P373) et ses sous-catégories, puis classe : labels Featured / Quality / Valued, définition, paysage ; panneaux, cartes, profils et statues écartés. Choix manuel possible dans `data/photos.json` (`{ "<id>": "<fichier Commons>" }`), à partir de `/labo/photos`.
+  - Textes : `data/recits.json`, `histoire` (280-480 car.) + `anecdote` (≤ 230 car.), chaque fait prouvé par des extraits copiés de Wikipédia. À relire : Aravis et Berthiand (plats), Tourmalet (chute d'anecdote inventée), Aubisque (légende de l'ours, signalée « non sourcée » par Wikipédia), Néronne, Entremont, Azet (pages pauvres).
   - Easter eggs : `data/clins-doeil.json`, `{ "<id>": "texte" }`, écrits par le créateur. Un seul pour l'instant (Tourmalet).
-- [ ] Mode facile : sa propre série de stats ?
-- [x] Indices : cases « ? » qui affichent la réponse sur place ; aucun coût ni point affiché pendant la partie (le barème se découvre), score seulement en fin de partie et dans le partage
-- [~] **Style de la carte postale : 4 variantes à départager** sur `/labo/cartes?col=mont-ventoux` (sépia, bons baisers, affiche, carte de route). Choix en attente ; ensuite, supprimer les variantes non retenues.
 - [ ] **Mode photo** (V2) : deviner le col depuis la vue au sommet (panneau flouté), comme jeu du jour séparé, ou comme dernier indice (photo floutée).
 
 ## V2 : rétention (si la V1 prend)

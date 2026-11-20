@@ -34,7 +34,7 @@ python -m pytest       # tests du pipeline
 | `src/lib/ProfilCol.svelte` | Le profil SVG « carte topo » coloré par pente, en mode `jeu` ou `revele` |
 | `src/lib/profil.ts` | Géométrie du profil : tronçons, pentes, graduations (testée) |
 | `src/lib/theme.ts`, `src/app.css` | Couleurs et styles de l'ambiance carte topo |
-| `src/lib/CartePostale.svelte` | La carte postale de la révélation (photo, anecdote, easter egg) |
+| `src/lib/CarteCol.svelte` | La carte de la révélation : photo, histoire, anecdote, easter egg |
 | `src/lib/Recherche.svelte` | Champ de recherche avec suggestions (combobox accessible) |
 | `src/lib/jeu.ts` | Logique client : recherche, partage, stats en localStorage (testée) |
 | `src/lib/server/` | Code serveur uniquement : données des cols, col du jour, indices (testé). Les données complètes ne doivent jamais partir au client. |
@@ -42,7 +42,8 @@ python -m pytest       # tests du pipeline
 | `docs/marque/` | Logo original |
 | `pipeline/` | Génération des données : Wikipédia → BRouter → IGN |
 | `data/cols.json` | Données générées, versionnées (lues au build par l'app) |
-| `data/recits.json`, `data/clins-doeil.json` | Anecdotes (prouvées par un extrait Wikipédia) et easter eggs, écrits à la main |
+| `data/recits.json`, `data/clins-doeil.json` | Histoire et anecdote de chaque col (prouvées par des extraits Wikipédia), easter eggs : écrits à la main |
+| `data/photos.json` | Choix manuel des photos (écrit à la main) ; `data/photos-candidats.json` : candidates générées, voir `/labo/photos` |
 | `docs/IDEES.md` | Roadmap et décisions |
 | `docs/CONCURRENCE.md` | Revue de la concurrence et sources de données |
 | `CLAUDE.md` | Règles de travail sur le projet |
