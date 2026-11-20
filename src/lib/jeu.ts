@@ -90,7 +90,7 @@ export function textePartage(p: { numero: number; mode: Mode; essais: IndiceClie
 	const gagne = p.essais.some((e) => e.trouve);
 	const lignes = p.essais.map((e) => (e.trouve ? carre(e) : `${carre(e)} ${flecheEmoji(e.cap)} ${e.distanceKm} km`));
 	const titre = [
-		`HorsCat n°${p.numero}${p.mode === 'facile' ? ' (facile)' : ''}`,
+		`HorsCat étape ${p.numero}${p.mode === 'facile' ? ' (gruppetto)' : ''}`,
 		`${gagne ? p.essais.length : 'X'}/${p.essaisMax}`,
 		...(p.bonus.length ? [`💡${p.bonus.length}`] : []),
 		`${points(p.mode, p.essais, p.bonus)} pts 🏔️`

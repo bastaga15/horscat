@@ -18,33 +18,33 @@
 				const gagne = p.essais.some((e) => e.trouve);
 				const etat: Etat = p.revelation
 					? gagne
-						? { libelle: `Trouvé ${p.essais.length}/${data.essaisMax}`, classe: 'gagne' }
-						: { libelle: p.essais.length < data.essaisMax ? 'Abandon' : 'Raté', classe: 'perdu' }
+						? { libelle: p.essais.length === 1 ? 'Victoire d’étape' : `Trouvé ${p.essais.length}/${data.essaisMax}`, classe: 'gagne' }
+						: { libelle: p.essais.length < data.essaisMax ? 'Voiture-balai' : 'Hors délais', classe: 'perdu' }
 					: p.essais.length
-						? { libelle: 'En cours', classe: 'encours' }
-						: { libelle: 'À jouer', classe: '' };
+						? { libelle: 'En course', classe: 'encours' }
+						: { libelle: 'Au départ', classe: '' };
 				return [numero, etat];
 			})
 		);
 	});
 </script>
 
-<svelte:head><title>Archives · HorsCat</title></svelte:head>
+<svelte:head><title>Étapes précédentes · HorsCat</title></svelte:head>
 
 <main>
 	<header>
-		<a href="/" class="accueil"><img src="/logo.webp" alt="HorsCat, retour au col du jour" width="520" height="440" /></a>
-		<a class="lien" href="/">Col du jour</a>
+		<a href="/" class="accueil"><img src="/logo.webp" alt="HorsCat, retour à l’étape du jour" width="520" height="440" /></a>
+		<a class="lien" href="/">Étape du jour</a>
 	</header>
-	<h1>Archives</h1>
-	<p class="chapeau">Les cartes des jours passés. Elles se rejouent à volonté et ne comptent pas dans tes stats.</p>
+	<h1>Les étapes précédentes</h1>
+	<p class="chapeau">Tu as raté une étape ? Elles se recourent toutes, autant de fois que tu veux. Elles ne comptent pas dans tes stats.</p>
 
 	<ol class="cartes">
 		{#each data.cartes as c (c.numero)}
 			{@const e = etats[c.numero]}
 			<li>
 				<a href={c.numero === data.jour ? '/' : `/archives/${c.numero}`} class={e?.classe}>
-					<span class="n">n°{c.numero}</span>
+					<span class="n">Étape {c.numero}</span>
 					<span class="date">{c.numero === data.jour ? "Aujourd'hui" : fmtDate(c.date)}</span>
 					<span class="niveau" aria-label="Difficulté : {NIVEAUX[c.niveau]}"
 						><span aria-hidden="true">{'▲'.repeat(c.niveau)}<span class="vide">{'▲'.repeat(3 - c.niveau)}</span></span>
@@ -56,6 +56,8 @@
 		{/each}
 	</ol>
 </main>
+
+<footer>© 2026, HorsCat · <a href="/mentions-legales">Mentions légales et crédits</a></footer>
 
 <style>
 	main {
@@ -155,6 +157,16 @@
 	}
 	.cartes a.encours .etat {
 		color: var(--encre);
+	}
+	footer {
+		padding: 0 16px 20px;
+		text-align: center;
+		font-size: 0.85rem;
+		color: var(--discret);
+	}
+	footer a {
+		color: inherit;
+		text-underline-offset: 2px;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.cartes a {

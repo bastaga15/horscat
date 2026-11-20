@@ -72,10 +72,10 @@ describe('points et partage', () => {
 	it('texte de partage', () => {
 		const url = 'https://horscat.fr';
 		expect(textePartage({ numero: 3, mode: 'classique', essais: [e(420), e(80), e(0, true)], essaisMax: 3, bonus: [], url })).toBe(
-			'HorsCat n°3 · 3/3 · 40 pts 🏔️\n🟥 ➡️ 420 km\n🟧 ➡️ 80 km\n🟩\nhttps://horscat.fr'
+			'HorsCat étape 3 · 3/3 · 40 pts 🏔️\n🟥 ➡️ 420 km\n🟧 ➡️ 80 km\n🟩\nhttps://horscat.fr'
 		);
 		expect(textePartage({ numero: 3, mode: 'facile', essais: [e(20)], essaisMax: 2, bonus: [b(10), b(15)], url }).split('\n')[0]).toBe(
-			'HorsCat n°3 (facile) · X/2 · 💡2 · 0 pts 🏔️'
+			'HorsCat étape 3 (gruppetto) · X/2 · 💡2 · 0 pts 🏔️'
 		);
 	});
 });

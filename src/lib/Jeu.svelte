@@ -131,10 +131,10 @@
 				body: JSON.stringify({ numero: data.numero, ...corps })
 			});
 			const res = await r.json().catch(() => null);
-			if (!r.ok) throw new Error(res?.message ?? 'Le serveur ne répond pas, réessaie.');
+			if (!r.ok) throw new Error(res?.message ?? 'Crevaison : le serveur ne répond pas, réessaie.');
 			return res;
 		} catch (e) {
-			erreur = e instanceof Error && e.message !== 'Failed to fetch' ? e.message : 'Pas de réseau, réessaie.';
+			erreur = e instanceof Error && e.message !== 'Failed to fetch' ? e.message : 'Crevaison, pas de réseau. Réessaie.';
 			return null;
 		} finally {
 			envoi = false;
@@ -204,25 +204,31 @@
 	const hms = (ms: number) =>
 		[3_600_000, 60_000, 1000].map((d, i) => String(Math.floor(ms / d) % (i ? 60 : 24)).padStart(2, '0')).join(':');
 	const titreFin = $derived(
-		gagne ? (essais.length === 1 ? 'Du premier coup !' : `Trouvé en ${essais.length} essais`) : abandon ? 'Abandon' : 'Raté pour aujourd’hui'
+		gagne
+			? essais.length === 1
+				? 'Victoire d’étape !'
+				: `Trouvé en ${essais.length} essais`
+			: abandon
+				? 'Dans la voiture-balai'
+				: 'Hors délais'
 	);
 </script>
 
 <svelte:head>
-	<title>HorsCat n°{data.numero}{data.aujourdhui ? '' : ` · archive du ${dateCarte}`} · le jeu des cols</title>
+	<title>HorsCat étape {data.numero}{data.aujourdhui ? '' : ` du ${dateCarte}`} · le jeu des cols</title>
 	<meta name="description" content="Chaque jour, un profil de col français. Trois essais pour le trouver." />
 </svelte:head>
 
 <div class="ecran" class:fini>
 	<header>
-		<a href="/" class="accueil"><img src="/logo.webp" alt="HorsCat, retour au col du jour" width="520" height="440" /></a>
+		<a href="/" class="accueil"><img src="/logo.webp" alt="HorsCat, retour à l’étape du jour" width="520" height="440" /></a>
 		<nav class="tete-droite" aria-label="Navigation">
-			{#if !data.aujourdhui}<a class="lien" href="/">Col du jour</a>{/if}
-			<a class="lien" href="/archives">Archives</a>
-			<button class="lien" popovertarget="regles">Règles</button>
+			{#if !data.aujourdhui}<a class="lien" href="/">Étape du jour</a>{/if}
+			<a class="lien" href="/archives">Étapes<span class="long"> précédentes</span></a>
+			<button class="lien" popovertarget="regles">Règlement</button>
 			<div class="cartouche" class:archive={!data.aujourdhui}>
-				<p class="numero">Carte n°{data.numero}</p>
-				<p class="date">{data.aujourdhui ? dateCarte : `Archive du ${dateCarte}`}</p>
+				<p class="numero">Étape {data.numero}</p>
+				<p class="date">{data.aujourdhui ? dateCarte : `Étape du ${dateCarte}`}</p>
 				<p class="niveau" aria-label="Difficulté : {NIVEAUX[data.niveau]}">
 					<span aria-hidden="true">{'▲'.repeat(data.niveau)}<span class="vide">{'▲'.repeat(3 - data.niveau)}</span></span>
 					{NIVEAUX[data.niveau]}
@@ -276,13 +282,13 @@
 				<div class="modes" role="group" aria-label="Mode de jeu">
 					<button aria-pressed={mode === 'classique'} onclick={() => charger('classique')} disabled={classiqueFerme}>Classique</button>
 					<button aria-pressed={mode === 'facile'} onclick={versFacile} class:confirme={confirmeFacile}>
-						{confirmeFacile ? 'Sûr ? Sans retour' : 'Facile'}
+						{confirmeFacile ? 'Sûr ? Sans retour' : 'Gruppetto'}
 					</button>
 				</div>
 				{#if confirmeFacile}
-					<p class="avertissement" role="status">Le facile montre 4 propositions : tu ne pourras plus jouer cette carte en classique.</p>
+					<p class="avertissement" role="status">Le gruppetto montre 4 propositions : tu ne pourras plus courir cette étape en classique.</p>
 				{:else if classiqueFerme}
-					<p class="avertissement">Tu as vu les propositions : cette carte se joue en facile.</p>
+					<p class="avertissement">Tu as vu les propositions : cette étape se court dans le gruppetto.</p>
 				{/if}
 
 				<section aria-label="Ton essai">
@@ -296,7 +302,7 @@
 					{#if mode === 'classique'}
 						<Recherche cols={data.cols} exclus={essais.map((e) => e.id)} desactive={envoi} onchoix={proposer} />
 						<section class="indices" aria-labelledby="titre-indices">
-							<p class="indices-titre"><span id="titre-indices">Un indice ?</span> <small>Chacun fait baisser ton score.</small></p>
+							<p class="indices-titre"><span id="titre-indices">Un coup d'oreillette ?</span> <small>Chacun fait baisser ton score.</small></p>
 							<div class="grille-indices">
 								{#each data.indices as i (i.cle)}
 									{@const b = bonus.find((x) => x.cle === i.cle)}
@@ -325,7 +331,7 @@
 					<div class="pied-jeu">
 						{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 						<button class="abandon" class:confirme={confirmeAbandon} onclick={abandonner} disabled={envoi}>
-							{confirmeAbandon ? 'Sûr ? Voir la réponse' : 'Abandonner'}
+							{confirmeAbandon ? 'Sûr ? Voir la réponse' : 'Monter dans la voiture-balai'}
 						</button>
 					</div>
 				</section>
@@ -363,7 +369,7 @@
 						<p class="ligne-essais">
 							{#each essais as e (e.id)}<span class="pastille" style:background={couleur(e)} title={e.nom}></span>{/each}
 							{#if bonus.length}<span>💡 {bonus.length} indice{bonus.length > 1 ? 's' : ''}</span>{/if}
-							{#if mode === 'facile'}<span class="etiquette">Mode facile</span>{/if}
+							{#if mode === 'facile'}<span class="etiquette">Gruppetto</span>{/if}
 							<a href={revelation.source} target="_blank" rel="noopener">Fiche Wikipédia</a>
 						</p>
 						<div class="actions">
@@ -371,10 +377,10 @@
 							<button class="rejouer" onclick={rejouer}>Rejouer</button>
 						</div>
 						<p class="prochain">
-							<span>{#if data.aujourdhui}Prochain col dans <strong>{hms(resteMs)}</strong>{:else}Archive : ne compte pas dans tes stats.{/if}</span>
+							<span>{#if data.aujourdhui}Prochaine étape dans <strong>{hms(resteMs)}</strong>{:else}Étape passée : ne compte pas dans tes stats.{/if}</span>
 							{#if stats && stats.jouees}
 								<span class="stats-ligne">
-									{stats.jouees} partie{stats.jouees > 1 ? 's' : ''} · {Math.round((stats.gagnees / stats.jouees) * 100)} % · série {stats.serie} · record {stats.meilleureSerie}
+									{stats.jouees} partie{stats.jouees > 1 ? 's' : ''} · {Math.round((stats.gagnees / stats.jouees) * 100)} % · {stats.serie} jour{stats.serie > 1 ? 's' : ''} en jaune · record {stats.meilleureSerie}
 								</span>
 							{/if}
 						</p>
@@ -385,16 +391,23 @@
 		{/if}
 	</aside>
 
-	<footer>Données : © contributeurs OpenStreetMap (ODbL), altimétrie © IGN, Wikipédia (CC BY-SA), photos Wikimedia Commons.</footer>
+	<footer>
+		© 2026, HorsCat · <a href="/mentions-legales">Mentions légales et crédits</a> · Données © contributeurs OpenStreetMap (ODbL), altimétrie © IGN,
+		Wikipédia (CC BY-SA), photos Wikimedia Commons.
+	</footer>
 </div>
 
 <div id="regles" popover>
-	<h2>Comment jouer</h2>
-	<p>Un col français par jour, tiré du Tour de France. Trois essais pour le trouver à partir de son profil.</p>
-	<p>Après chaque essai : la distance jusqu'au bon col, la direction à suivre (la flèche pointe vers lui) et s'il est plus haut ou plus bas.</p>
-	<p>Bloqué ? Demande un indice : la difficulté, le massif, l'altitude ou la ville de départ. Chacun fait baisser ton score.</p>
-	<p>Mode facile : le massif est donné, quatre propositions, deux essais. Ça ne compte pas dans tes stats, et pas de retour en classique sur la carte.</p>
-	<button popovertarget="regles" popovertargetaction="hide">Compris</button>
+	<h2>Le règlement de course</h2>
+	<p class="ds">Le briefing du directeur sportif, avant le départ.</p>
+	<ol>
+		<li><strong>Une étape par jour.</strong> Un col français passé par le Tour. Tu n'as que son profil : trouve son nom en trois essais.</li>
+		<li><strong>Lis la course.</strong> Après chaque essai, tu sais à combien de kilomètres est le bon col, dans quelle direction (suis la flèche) et s'il monte plus haut ou moins haut.</li>
+		<li><strong>L'oreillette.</strong> Coincé ? La voiture peut te souffler la difficulté, le massif, l'altitude ou la ville de départ. Chaque info te coûte des points.</li>
+		<li><strong>Le gruppetto.</strong> Le massif est donné, quatre noms au choix, deux essais. Pas de stats, et pas de retour en classique sur l'étape.</li>
+		<li><strong>La voiture-balai.</strong> Tu peux monter dedans à tout moment : la réponse s'affiche, l'étape compte comme perdue.</li>
+	</ol>
+	<button popovertarget="regles" popovertargetaction="hide">Compris, on roule</button>
 </div>
 
 <style>
@@ -428,6 +441,15 @@
 		align-items: center;
 		justify-content: flex-end;
 		gap: 0 16px;
+	}
+	/* sur téléphone, « Étapes » suffit : les trois liens tiennent sur une ligne */
+	@media (max-width: 480px) {
+		.tete-droite {
+			gap: 0 12px;
+		}
+		.long {
+			display: none;
+		}
 	}
 	.lien {
 		padding: 0;
@@ -908,6 +930,10 @@
 		font-size: 0.78rem;
 		color: var(--discret);
 	}
+	footer a {
+		color: inherit;
+		text-underline-offset: 2px;
+	}
 
 	#regles {
 		max-inline-size: min(34rem, calc(100vw - 32px));
@@ -928,6 +954,23 @@
 	}
 	#regles p {
 		margin: 0 0 8px;
+	}
+	#regles .ds {
+		font-family: 'Caveat', cursive;
+		font-size: 1.3rem;
+		line-height: 1.1;
+		color: var(--encre-douce);
+	}
+	#regles ol {
+		display: grid;
+		gap: 8px;
+		margin: 0 0 8px;
+		padding-inline-start: 1.4em;
+		line-height: 1.4;
+	}
+	#regles li::marker {
+		font-weight: 800;
+		font-style: italic;
 	}
 	#regles button {
 		margin-block-start: 6px;
