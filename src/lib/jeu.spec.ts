@@ -34,10 +34,10 @@ it('flèches sur 8 directions', () => {
 
 it('texte de partage', () => {
 	const e = (km: number, trouve = false): IndiceClient => ({ id: 'x', nom: 'X', trouve, distanceKm: km, cap: 90, ecartAltitude: 0, memeMassif: false });
-	expect(textePartage(3, [e(420), e(80), e(0, true)], 6, 'https://horscat.fr')).toBe(
-		'HorsCat n°3 · 3/6 🏔️\n🟥 ➡️ 420 km\n🟧 ➡️ 80 km\n🟩\nhttps://horscat.fr'
+	expect(textePartage(3, [e(420), e(80), e(0, true)], 3, 0, 'https://horscat.fr')).toBe(
+		'HorsCat n°3 · 3/3 🏔️\n🟥 ➡️ 420 km\n🟧 ➡️ 80 km\n🟩\nhttps://horscat.fr'
 	);
-	expect(textePartage(3, [e(20)], 1, 'u').split('\n')[0]).toBe('HorsCat n°3 · X/1 🏔️');
+	expect(textePartage(3, [e(20)], 3, 2, 'u').split('\n')[0]).toBe('HorsCat n°3 · X/3 · 💡2 🏔️');
 });
 
 describe('stats', () => {

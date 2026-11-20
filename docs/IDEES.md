@@ -44,7 +44,11 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
   - [x] Logo (`docs/marque/logohorscat.jpg`, version web `static/logo.webp`), favicon, fond en courbes de niveau
   - [x] Recherche avec suggestions, sans accents ni tirets (`src/lib/Recherche.svelte`, combobox accessible). Pas de Fuse.js : 30 lignes suffisent.
   - [x] Indices : distance, boussole vers le bon col, écart d'altitude, pastille « Bon massif »
-  - [x] 6 essais, révélation (nom, massif, départ, altitude, profil en altitudes réelles, lien Wikipédia)
+  - [x] **3 essais** (6 au départ, trop généreux), révélation (nom, massif, départ, altitude, profil en altitudes réelles, lien Wikipédia)
+  - [x] Indices à la demande, gratuits mais comptés dans le partage (💡) : massif, puis altitude du sommet, puis ville de départ
+  - [x] Abandon (confirmation en deux clics, compte comme une défaite)
+  - [x] Ordinateur : tout tient dans l'écran sans défiler (vérifié à 1366×650, 1440×790, 1920×950) ; règles dans une bulle (popover)
+  - [ ] Décider si un indice doit coûter un essai (aujourd'hui gratuit)
   - [x] Stats, série, record, partie en cours : localStorage (résiste au rechargement)
   - [x] Partage : `HorsCat n°3 · 3/6 🏔️` + une ligne par essai (carré de proximité, flèche, km). Feuille de partage native sur mobile, presse-papier sinon.
   - [x] Compte à rebours jusqu'au col suivant (minuit, heure de Paris)
@@ -58,7 +62,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
   - Lancement : on ajoute `horscat.fr` au même projet Vercel, avec une redirection 301 depuis le sous-domaine
 - [ ] **Données joueurs, V1** : rien de personnel. Vercel Web Analytics pour les visites, et retours directs des testeurs.
 - [ ] **Données joueurs, au lancement public** : route `/api/result` qui enregistre de façon anonyme (date, col, nb d'essais, trouvé ou non). Ça alimente « X % des joueurs ont trouvé aujourd'hui » et la mesure de rétention. C'est la première vraie base de données : Postgres via Neon, branché depuis Vercel.
-- [x] **Anti-triche léger** : la réponse n'apparaît ni dans le bundle ni dans les données de la page ; correction côté serveur. Limite assumée : annoncer « 6e essai » d'emblée révèle le col (équivaut à abandonner).
+- [x] **Anti-triche léger** : la réponse n'apparaît ni dans le bundle ni dans les données de la page ; correction côté serveur. Limite assumée : annoncer le dernier essai d'emblée révèle le col, comme l'abandon.
   - [ ] Retirer ou protéger `/labo` avant le lancement public (envoie tous les profils)
 - [ ] **Lancement** : r/pedale, r/peloton, X vélo FR, groupes WhatsApp de club, forums vélo
 

@@ -1,9 +1,24 @@
 /** Règles du jeu côté serveur : col du jour et indices. Rien ici ne doit partir tel quel au client. */
+import { error } from '@sveltejs/kit';
 import { COLS, type Col } from './cols.ts';
 
 /** Jour n°1 du jeu (heure de Paris). */
 export const PREMIER_JOUR = '2026-11-20';
-export const ESSAIS_MAX = 6;
+export const ESSAIS_MAX = 3;
+
+/** Indices à la demande, du plus vague au plus précis. Gratuits, mais comptés dans le score partagé. */
+export const INDICES: { libelle: string; valeur: (c: Col) => string }[] = [
+	{ libelle: 'Massif', valeur: (c) => c.massif },
+	{ libelle: 'Sommet', valeur: (c) => `${Math.round(c.altitude)} m` },
+	{ libelle: 'Départ', valeur: (c) => c.versant.depart.replace(/ \(.*\)$/, '') }
+];
+
+/** Rejette une requête qui ne porte pas sur le col du jour (page restée ouverte après minuit). */
+export function verifierNumero(numero: unknown): number {
+	if (!Number.isInteger(numero)) error(400, 'Requête invalide.');
+	if (numero !== numeroDuJour()) error(409, 'Le col du jour a changé : recharge la page.');
+	return numero as number;
+}
 
 /** Date du jour à Paris, au format AAAA-MM-JJ. */
 export function dateParis(maintenant = new Date()): string {

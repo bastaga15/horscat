@@ -1,6 +1,6 @@
 # HorsCat
 
-Le jeu quotidien des cols français : un profil altimétrique, six essais pour trouver le col.
+Le jeu quotidien des cols français : un profil altimétrique, trois essais pour trouver le col, des indices si besoin.
 
 > Nom tiré de la catégorie « Hors Catégorie » des cols du Tour de France.
 
@@ -28,7 +28,7 @@ python -m pytest       # tests du pipeline
 |---|---|
 | `src/` | L'application SvelteKit (Svelte 5) |
 | `src/routes/+page.svelte` | La page de jeu |
-| `src/routes/api/essai/+server.ts` | Correction d'un essai (`POST`), révélation en fin de partie |
+| `src/routes/api/` | `essai` (correction, révélation en fin de partie), `indice` (indices à la demande), `abandon` |
 | `src/routes/labo/` | Relecture des profils de tous les cols (outil interne, à protéger avant le lancement) |
 | `src/lib/ProfilCol.svelte` | Le profil SVG « carte topo » coloré par pente, en mode `jeu` ou `revele` |
 | `src/lib/profil.ts` | Géométrie du profil : tronçons, pentes, graduations (testée) |

@@ -1,5 +1,5 @@
 import { COLS } from '#lib/server/cols.ts';
-import { ESSAIS_MAX, colDuNumero, msAvantMinuit, numeroDuJour } from '#lib/server/jeu.ts';
+import { ESSAIS_MAX, INDICES, colDuNumero, msAvantMinuit, numeroDuJour } from '#lib/server/jeu.ts';
 
 export const load = () => {
 	const numero = numeroDuJour();
@@ -9,6 +9,7 @@ export const load = () => {
 	return {
 		numero,
 		essaisMax: ESSAIS_MAX,
+		nbIndices: INDICES.length,
 		msAvantMinuit: msAvantMinuit(),
 		// altitudes relatives au pied : le profil seul ne doit pas trahir l'altitude du col
 		profil: col.profil.map((z) => z - pied),

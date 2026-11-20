@@ -6,6 +6,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 
 - **Le jeu quotidien d'abord.** Aucune fonctionnalité de la V2 ou V3 (grille, comptes, Strava) tant que le daily n'est pas en ligne et testé.
 - **Aucune connexion requise** pour jouer. Pas de collecte de données personnelles. Au lancement public, seulement des résultats anonymes.
+- **Sur ordinateur, tout tient dans un écran sans défiler** (dès 960×600 : profil à gauche, jeu à droite). Toute modification de la page se vérifie à 1366×650 (portable + barre du navigateur) : `document.documentElement.scrollHeight - innerHeight` doit rester à 0.
 - **Le profil est la vitrine** : c'est lui qui est partagé. Toute modification de `ProfilCol.svelte` se vérifie à l'œil, sur bureau et à 375 px de large (voir « Vérifier visuellement »).
 
 ## Données
@@ -20,7 +21,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 
 - La liste complète des cols avec leurs profils ne doit **jamais** partir au client hors du labo. Elle reste dans `src/lib/server/`.
 - Le client reçoit le profil du jour **relatif au pied** (pied = 0), ses stats et la liste `{id, nom, massif}` pour la recherche. Rien d'autre : pas de coordonnées, pas d'altitude absolue.
-- Les essais sont corrigés par `POST /api/essai`. La révélation (`revelation()` dans `lib/server/jeu.ts`) n'est renvoyée que si le col est trouvé ou au 6e essai.
+- Les essais sont corrigés par `POST /api/essai`. La révélation (`revelation()` dans `lib/server/jeu.ts`) n'est renvoyée que si le col est trouvé, au dernier essai (3e) ou sur abandon (`POST /api/abandon`). Les indices (`INDICES`, du plus vague au plus précis) passent par `POST /api/indice`.
 - Toute nouvelle donnée envoyée au client se vérifie avec : « un joueur peut-il en déduire le col du jour ? »
 - En mode `jeu`, le profil n'affiche que des altitudes relatives au pied. Une graduation absolue trahirait l'altitude du col.
 - La route `/labo` envoie tout au client : elle doit être retirée ou protégée avant le lancement public (marquée `shortcut:`).

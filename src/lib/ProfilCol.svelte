@@ -8,14 +8,16 @@
 	import { PAS_M, classePente, graduations, kmTotal, troncons } from './profil.ts';
 	import { CARTE as T } from './theme.ts';
 
-	type Props = { profil: number[]; mode?: 'jeu' | 'revele'; altitude?: number | null; label?: string };
-	let { profil, mode = 'jeu', altitude = null, label = 'Profil du col' }: Props = $props();
+	/** remplir : le profil prend la hauteur de son conteneur (mise en page sur un seul écran) au lieu d'un ratio. */
+	type Props = { profil: number[]; mode?: 'jeu' | 'revele'; altitude?: number | null; label?: string; remplir?: boolean };
+	let { profil, mode = 'jeu', altitude = null, label = 'Profil du col', remplir = false }: Props = $props();
 
 	const uid = $props.id();
 	let largeur = $state(0);
+	let hauteur = $state(0);
 
 	const W = $derived(largeur);
-	const H = $derived(Math.round(Math.min(Math.max(W * 0.56, 240), 440)));
+	const H = $derived(remplir ? Math.max(hauteur, 200) : Math.round(Math.min(Math.max(W * 0.56, 240), 440)));
 	const marge = { g: 46, d: 16, h: 40, b: 30 };
 
 	const km = $derived(kmTotal(profil));
@@ -72,8 +74,8 @@
 	);
 </script>
 
-<div class="profil" bind:clientWidth={largeur}>
-	{#if largeur}
+<div class="profil" class:remplir bind:clientWidth={largeur} bind:clientHeight={hauteur}>
+	{#if largeur && (!remplir || hauteur)}
 		<svg viewBox="0 0 {W} {H}" width={W} height={H} role="img" aria-label={aria}>
 			<defs>
 				<clipPath id="{uid}-reveal"><rect class="balayage" x="0" y="0" width={W} height={H} /></clipPath>
@@ -130,6 +132,16 @@
 	.profil {
 		inline-size: 100%;
 		line-height: 0;
+	}
+	/* le conteneur fixe la taille, le SVG s'y loge sans la modifier (sinon boucle de mesure) */
+	.profil.remplir {
+		position: relative;
+		block-size: 100%;
+		min-block-size: 200px;
+	}
+	.profil.remplir svg {
+		position: absolute;
+		inset: 0;
 	}
 	svg {
 		display: block;

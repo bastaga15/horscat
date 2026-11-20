@@ -53,17 +53,19 @@ export function carre(i: IndiceClient): string {
 	return '🟥';
 }
 
-export function textePartage(numero: number, essais: IndiceClient[], essaisMax: number, url: string): string {
+export function textePartage(numero: number, essais: IndiceClient[], essaisMax: number, nbIndices: number, url: string): string {
 	const gagne = essais.some((e) => e.trouve);
 	const lignes = essais.map((e) => (e.trouve ? carre(e) : `${carre(e)} ${flecheEmoji(e.cap)} ${e.distanceKm} km`));
-	return [`HorsCat n°${numero} · ${gagne ? essais.length : 'X'}/${essaisMax} 🏔️`, ...lignes, url].join('\n');
+	const titre = `HorsCat n°${numero} · ${gagne ? essais.length : 'X'}/${essaisMax}${nbIndices ? ` · 💡${nbIndices}` : ''} 🏔️`;
+	return [titre, ...lignes, url].join('\n');
 }
 
 /** Ce que le serveur dévoile en fin de partie (voir `revelation` dans lib/server/jeu.ts). */
 export type Revelation = { nom: string; massif: string; altitude: number; depart: string; piedAltitude: number; source: string };
 
 // --- Persistance locale (stats, partie en cours) ---------------------------------
-export type Partie = { numero: number; essais: IndiceClient[]; revelation: Revelation | null };
+export type Bonus = { libelle: string; valeur: string };
+export type Partie = { numero: number; essais: IndiceClient[]; bonus: Bonus[]; revelation: Revelation | null };
 export type Stats = { jouees: number; gagnees: number; serie: number; meilleureSerie: number; dernierGagne: number | null; repartition: number[] };
 
 const CLE_PARTIE = 'horscat:partie';
@@ -95,7 +97,9 @@ function ecrire(cle: string, v: unknown) {
 
 export function chargerPartie(numero: number): Partie {
 	const p = lire<Partie>(CLE_PARTIE);
-	return p?.numero === numero ? { numero, essais: p.essais ?? [], revelation: p.revelation ?? null } : { numero, essais: [], revelation: null };
+	return p?.numero === numero
+		? { numero, essais: p.essais ?? [], bonus: p.bonus ?? [], revelation: p.revelation ?? null }
+		: { numero, essais: [], bonus: [], revelation: null };
 }
 export const sauverPartie = (p: Partie) => ecrire(CLE_PARTIE, p);
 export const chargerStats = (essaisMax: number) => lire<Stats>(CLE_STATS) ?? statsVides(essaisMax);
@@ -103,7 +107,7 @@ export const chargerStats = (essaisMax: number) => lire<Stats>(CLE_STATS) ?? sta
 /** Met à jour les stats en fin de partie. Pure, pour être testée ; `enregistrerFin` persiste. */
 export function statsApresPartie(s: Stats, numero: number, gagne: boolean, nbEssais: number): Stats {
 	const serie = gagne ? (s.dernierGagne === numero - 1 ? s.serie + 1 : 1) : 0;
-	const repartition = [...s.repartition];
+	const repartition = Array.from({ length: Math.max(s.repartition.length, nbEssais) }, (_, i) => s.repartition[i] ?? 0);
 	if (gagne) repartition[nbEssais - 1]++;
 	return {
 		jouees: s.jouees + 1,
