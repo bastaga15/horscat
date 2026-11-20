@@ -2,8 +2,9 @@
 import { error } from '@sveltejs/kit';
 import { COLS, type Col } from './cols.ts';
 
-/** Jour n°1 du jeu (heure de Paris). */
-export const PREMIER_JOUR = '2026-11-20';
+/** Jour n°1 du jeu (heure de Paris).
+ * shortcut: reculé de 30 jours pour avoir des archives de test ; remettre la date de lancement avant la mise en ligne publique. */
+export const PREMIER_JOUR = '2026-10-21';
 export const ESSAIS_MAX = 3;
 
 /** Indices à la demande, du plus vague au plus précis. Gratuits, mais comptés dans le score partagé. */
@@ -13,11 +14,17 @@ export const INDICES: { libelle: string; valeur: (c: Col) => string }[] = [
 	{ libelle: 'Départ', valeur: (c) => c.versant.depart.replace(/ \(.*\)$/, '') }
 ];
 
-/** Rejette une requête qui ne porte pas sur le col du jour (page restée ouverte après minuit). */
+/** Accepte le col du jour et les archives ; refuse les cols à venir (ils trahiraient les réponses futures). */
 export function verifierNumero(numero: unknown): number {
-	if (!Number.isInteger(numero)) error(400, 'Requête invalide.');
-	if (numero !== numeroDuJour()) error(409, 'Le col du jour a changé : recharge la page.');
+	if (!Number.isInteger(numero) || (numero as number) < 1) error(400, 'Requête invalide.');
+	if ((numero as number) > numeroDuJour()) error(404, "Ce col n'est pas encore sorti.");
 	return numero as number;
+}
+
+/** Date (AAAA-MM-JJ) du col n°`numero`. */
+export function dateDuNumero(numero: number): string {
+	const [a, m, j] = PREMIER_JOUR.split('-').map(Number);
+	return new Date(Date.UTC(a, m - 1, j + numero - 1)).toISOString().slice(0, 10);
 }
 
 /** Date du jour à Paris, au format AAAA-MM-JJ. */
@@ -101,5 +108,25 @@ export function revelation(col: Col) {
 		depart: col.versant.depart,
 		piedAltitude: col.profil[0],
 		source: col.source
+	};
+}
+
+/** Données envoyées à la page de jeu pour le col n°`numero` (jour ou archive). */
+export function donneesJeu(numero: number) {
+	const col = colDuNumero(numero);
+	const pied = col.profil[0];
+	const { km, d_plus, pente_moy, pente_max_km } = col.versant;
+	const aujourdhui = numero === numeroDuJour();
+	return {
+		numero,
+		date: dateDuNumero(numero),
+		aujourdhui,
+		essaisMax: ESSAIS_MAX,
+		nbIndices: INDICES.length,
+		msAvantMinuit: aujourdhui ? msAvantMinuit() : 0,
+		// altitudes relatives au pied : le profil seul ne doit pas trahir l'altitude du col
+		profil: col.profil.map((z) => z - pied),
+		stats: { km, dPlus: d_plus, penteMoy: pente_moy, penteMax: pente_max_km },
+		cols: COLS.map(({ id, nom, massif }) => ({ id, nom, massif }))
 	};
 }

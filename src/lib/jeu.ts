@@ -66,9 +66,18 @@ export type Revelation = { nom: string; massif: string; altitude: number; depart
 // --- Persistance locale (stats, partie en cours) ---------------------------------
 export type Bonus = { libelle: string; valeur: string };
 export type Partie = { numero: number; essais: IndiceClient[]; bonus: Bonus[]; revelation: Revelation | null };
-export type Stats = { jouees: number; gagnees: number; serie: number; meilleureSerie: number; dernierGagne: number | null; repartition: number[] };
+/** dernierCompte : dernière carte comptée, pour ne jamais compter deux fois (rejouer, recharger). */
+export type Stats = {
+	jouees: number;
+	gagnees: number;
+	serie: number;
+	meilleureSerie: number;
+	dernierGagne: number | null;
+	dernierCompte: number | null;
+	repartition: number[];
+};
 
-const CLE_PARTIE = 'horscat:partie';
+const clePartie = (numero: number) => `horscat:partie:${numero}`;
 const CLE_STATS = 'horscat:stats';
 export const statsVides = (essaisMax: number): Stats => ({
 	jouees: 0,
@@ -76,6 +85,7 @@ export const statsVides = (essaisMax: number): Stats => ({
 	serie: 0,
 	meilleureSerie: 0,
 	dernierGagne: null,
+	dernierCompte: null,
 	repartition: Array(essaisMax).fill(0)
 });
 
@@ -96,16 +106,23 @@ function ecrire(cle: string, v: unknown) {
 }
 
 export function chargerPartie(numero: number): Partie {
-	const p = lire<Partie>(CLE_PARTIE);
-	return p?.numero === numero
-		? { numero, essais: p.essais ?? [], bonus: p.bonus ?? [], revelation: p.revelation ?? null }
-		: { numero, essais: [], bonus: [], revelation: null };
+	const p = lire<Partie>(clePartie(numero));
+	return { numero, essais: p?.essais ?? [], bonus: p?.bonus ?? [], revelation: p?.revelation ?? null };
 }
-export const sauverPartie = (p: Partie) => ecrire(CLE_PARTIE, p);
-export const chargerStats = (essaisMax: number) => lire<Stats>(CLE_STATS) ?? statsVides(essaisMax);
+export const sauverPartie = (p: Partie) => ecrire(clePartie(p.numero), p);
+export function effacerPartie(numero: number) {
+	try {
+		localStorage.removeItem(clePartie(numero));
+	} catch {
+		/* stockage bloqué */
+	}
+}
+export const chargerStats = (essaisMax: number): Stats => ({ ...statsVides(essaisMax), ...lire<Stats>(CLE_STATS) });
 
-/** Met à jour les stats en fin de partie. Pure, pour être testée ; `enregistrerFin` persiste. */
+/** Met à jour les stats en fin de partie. Pure, pour être testée ; `enregistrerFin` persiste.
+ * Une carte déjà comptée (partie rejouée) ne compte pas une seconde fois. */
 export function statsApresPartie(s: Stats, numero: number, gagne: boolean, nbEssais: number): Stats {
+	if (s.dernierCompte !== null && numero <= s.dernierCompte) return s;
 	const serie = gagne ? (s.dernierGagne === numero - 1 ? s.serie + 1 : 1) : 0;
 	const repartition = Array.from({ length: Math.max(s.repartition.length, nbEssais) }, (_, i) => s.repartition[i] ?? 0);
 	if (gagne) repartition[nbEssais - 1]++;
@@ -115,9 +132,11 @@ export function statsApresPartie(s: Stats, numero: number, gagne: boolean, nbEss
 		serie,
 		meilleureSerie: Math.max(s.meilleureSerie, serie),
 		dernierGagne: gagne ? numero : s.dernierGagne,
+		dernierCompte: numero,
 		repartition
 	};
 }
+/** Seul le col du jour compte dans les stats (pas les archives). */
 export function enregistrerFin(essaisMax: number, numero: number, gagne: boolean, nbEssais: number): Stats {
 	const s = statsApresPartie(chargerStats(essaisMax), numero, gagne, nbEssais);
 	ecrire(CLE_STATS, s);

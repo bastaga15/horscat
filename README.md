@@ -27,7 +27,8 @@ python -m pytest       # tests du pipeline
 | Dossier | Contenu |
 |---|---|
 | `src/` | L'application SvelteKit (Svelte 5) |
-| `src/routes/+page.svelte` | La page de jeu |
+| `src/lib/Jeu.svelte` | Une partie complète, pour le col du jour (`/`) et les archives (`/archives/[numero]`) |
+| `src/routes/archives/` | Liste des cartes passées et pages d'archive |
 | `src/routes/api/` | `essai` (correction, révélation en fin de partie), `indice` (indices à la demande), `abandon` |
 | `src/routes/labo/` | Relecture des profils de tous les cols (outil interne, à protéger avant le lancement) |
 | `src/lib/ProfilCol.svelte` | Le profil SVG « carte topo » coloré par pente, en mode `jeu` ou `revele` |

@@ -51,4 +51,11 @@ describe('stats', () => {
 		s = statsApresPartie(s, 5, false, 6);
 		expect(s).toMatchObject({ jouees: 4, gagnees: 3, serie: 0, meilleureSerie: 2 });
 	});
+
+	it('ne compte pas deux fois la même carte (partie rejouée) ni une carte plus ancienne', () => {
+		const s = statsApresPartie(statsVides(3), 10, true, 2);
+		expect(statsApresPartie(s, 10, false, 3)).toBe(s);
+		expect(statsApresPartie(s, 4, true, 1)).toBe(s);
+		expect(statsApresPartie(s, 11, true, 1).jouees).toBe(2);
+	});
 });

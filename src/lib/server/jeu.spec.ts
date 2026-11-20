@@ -1,14 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { COLS } from './cols.ts';
-import { colDuNumero, distanceEtCap, indice, msAvantMinuit, numeroDuJour } from './jeu.ts';
+import { PREMIER_JOUR, colDuNumero, dateDuNumero, distanceEtCap, indice, msAvantMinuit, numeroDuJour } from './jeu.ts';
 
 describe('numeroDuJour', () => {
 	it('change à minuit heure de Paris, pas à minuit UTC', () => {
-		expect(numeroDuJour(new Date('2026-11-20T12:00:00Z'))).toBe(1);
-		expect(numeroDuJour(new Date('2026-11-20T22:59:00Z'))).toBe(1); // 23h59 à Paris (UTC+1)
-		expect(numeroDuJour(new Date('2026-11-20T23:00:00Z'))).toBe(2); // minuit à Paris
-		expect(numeroDuJour(new Date('2027-07-14T21:59:00Z'))).toBe(237); // heure d'été (UTC+2) : 23h59
-		expect(numeroDuJour(new Date('2027-07-14T22:00:00Z'))).toBe(238);
+		const j = numeroDuJour(new Date('2026-11-20T12:00:00Z'));
+		expect(numeroDuJour(new Date('2026-11-20T22:59:00Z'))).toBe(j); // 23h59 à Paris (UTC+1)
+		expect(numeroDuJour(new Date('2026-11-20T23:00:00Z'))).toBe(j + 1); // minuit à Paris
+		expect(numeroDuJour(new Date('2027-07-14T21:59:00Z'))).toBe(j + 236); // heure d'été (UTC+2) : 23h59
+		expect(numeroDuJour(new Date('2027-07-14T22:00:00Z'))).toBe(j + 237);
+	});
+
+	it('dateDuNumero est l’inverse de numeroDuJour', () => {
+		expect(dateDuNumero(1)).toBe(PREMIER_JOUR);
+		const n = numeroDuJour(new Date('2027-03-01T12:00:00Z'));
+		expect(dateDuNumero(n)).toBe('2027-03-01');
 	});
 });
 

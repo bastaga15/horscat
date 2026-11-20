@@ -22,6 +22,8 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 - La liste complète des cols avec leurs profils ne doit **jamais** partir au client hors du labo. Elle reste dans `src/lib/server/`.
 - Le client reçoit le profil du jour **relatif au pied** (pied = 0), ses stats et la liste `{id, nom, massif}` pour la recherche. Rien d'autre : pas de coordonnées, pas d'altitude absolue.
 - Les essais sont corrigés par `POST /api/essai`. La révélation (`revelation()` dans `lib/server/jeu.ts`) n'est renvoyée que si le col est trouvé, au dernier essai (3e) ou sur abandon (`POST /api/abandon`). Les indices (`INDICES`, du plus vague au plus précis) passent par `POST /api/indice`.
+- `verifierNumero` accepte le col du jour et les archives, et **refuse les cols à venir** : ils trahiraient les réponses des jours suivants.
+- Stats : seul le col du jour compte, une seule fois (`dernierCompte`). Les archives et les parties rejouées ne modifient rien.
 - Toute nouvelle donnée envoyée au client se vérifie avec : « un joueur peut-il en déduire le col du jour ? »
 - En mode `jeu`, le profil n'affiche que des altitudes relatives au pied. Une graduation absolue trahirait l'altitude du col.
 - La route `/labo` envoie tout au client : elle doit être retirée ou protégée avant le lancement public (marquée `shortcut:`).

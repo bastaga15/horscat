@@ -49,13 +49,16 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
   - [x] Abandon (confirmation en deux clics, compte comme une défaite)
   - [x] Ordinateur : tout tient dans l'écran sans défiler (vérifié à 1366×650, 1440×790, 1920×950) ; règles dans une bulle (popover)
   - [ ] Décider si un indice doit coûter un essai (aujourd'hui gratuit)
+  - [x] Rejouer une carte (efface la partie locale ; les stats ne comptent chaque carte qu'une fois)
+  - [x] Archives `/archives` : toutes les cartes passées, rejouables, avec leur état (trouvé, raté, abandon, en cours). Elles ne comptent pas dans les stats.
+  - [ ] **Avant le lancement public** : remettre `PREMIER_JOUR` (lib/server/jeu.ts) à la date de lancement. Il est reculé de 30 jours pour avoir des archives de test.
   - [x] Stats, série, record, partie en cours : localStorage (résiste au rechargement)
   - [x] Partage : `HorsCat n°3 · 3/6 🏔️` + une ligne par essai (carré de proximité, flèche, km). Feuille de partage native sur mobile, presse-papier sinon.
   - [x] Compte à rebours jusqu'au col suivant (minuit, heure de Paris)
   - [ ] Bouton de statistiques consultable pendant la partie (aujourd'hui : visible en fin de partie seulement)
   - [ ] Image de partage (Open Graph) avec le profil du jour
 - [x] **Données & API** : pas de Postgres en V1. `cols.json` reste côté serveur. Le profil du jour (relatif) et la liste des noms passent par le `load` de la page, les essais par `POST /api/essai`. Postgres arrivera dès que des joueurs écriront des données (résultats anonymes au lancement public, comptes en V3), pas en fonction du nombre de cols : le JSON tient sans problème jusqu'à environ 3000 cols.
-- [x] **Col du jour** : n°1 = 20/11/2026, un col par jour à minuit heure de Paris, ordre mélangé de façon déterministe
+- [x] **Col du jour** : n°1 = 21/10/2026 (date de test, voir plus haut), un col par jour à minuit heure de Paris, ordre mélangé de façon déterministe
   - [ ] Figer un calendrier (`data/calendrier.json`) avant le lancement public : aujourd'hui, ajouter un col change tout l'ordre
 - [ ] **Déploiement sur Vercel** (`adapter-vercel`), en projet séparé du site principal
   - Phase de test : sous-domaine `horscat.lectech.fr` (un enregistrement DNS, aucune modification du site lectech.fr)
