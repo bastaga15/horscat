@@ -6,6 +6,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 
 - **Le jeu quotidien d'abord.** Aucune fonctionnalité de la V2 ou V3 (grille, comptes, Strava) tant que le daily n'est pas en ligne et testé.
 - **Aucune connexion requise** pour jouer. Pas de collecte de données personnelles. Au lancement public, seulement des résultats anonymes.
+- Tableau de bord `/stats` : réservé au créateur, authentification HTTP Basic avec `STATS_MOT_DE_PASSE` (variable Vercel). Sans elle, 404 en ligne ; en développement il s'ouvre avec des chiffres fictifs si la base manque. Ne jamais le lier depuis le jeu.
 - Statistiques de jeu : `POST /api/evenement` → table `evenements` (Neon), **sans identifiant, cookie ni IP**. Toute nouvelle colonne se vérifie avec : « peut-on reconnaître ou suivre un joueur ? ». Les mentions légales décrivent ce qui est envoyé. Requêtes de lecture dans `docs/STATS.md`.
 - **Sur ordinateur, tout tient dans un écran sans défiler** (dès 960×600 : profil à gauche, jeu à droite). Toute modification de la page se vérifie à 1366×650 (portable + barre du navigateur) : `document.documentElement.scrollHeight - innerHeight` doit rester à 0.
 - **Le profil est la vitrine** : c'est lui qui est partagé. Toute modification de `ProfilCol.svelte` se vérifie à l'œil, sur bureau et à 375 px de large (voir « Vérifier visuellement »).
@@ -16,6 +17,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 - `data/calendrier.json` (col de chaque étape) est **généré et figé** par `pipeline/calendrier.py` : les étapes déjà programmées ne bougent jamais, les nouveaux cols s'ajoutent à la suite. Ne jamais retirer de `cols.json` un col déjà programmé. Date de lancement : `LANCEMENT` dans `calendrier.py` (étape 1 = 5 jours avant).
 - `data/cols.json` est **généré** par `pipeline/build_cols.py`. Ne jamais l'éditer à la main : corriger le pipeline ou ses constantes de curation (`FORCER`, `EXCLURE`, `VERSANT`, `VERSANT_MANUEL`, `CORRECTIONS`, `ZONE_FORCEE`, `DIFFICULTE_FORCEE`), puis relancer.
 - Toute correction manuelle porte sa source et sa date en commentaire.
+- Tout texte de `data/recits.json` passe `python verifier_recits.py ../data/recits.json` (depuis `pipeline/`) avec 0 erreur : extraits copiés mot pour mot de Wikipédia, chaque nombre du texte présent dans ses extraits.
 - Sources autorisées : Wikipédia (CC BY-SA), OSM (ODbL), IGN Géoplateforme, BRouter.
 - **Interdit d'aspirer** Climbfinder, ProCyclingStats, cols-cyclisme.com, CyclingCols ou PJAMM : leurs CGU l'interdisent. On peut les consulter à la main pour vérifier un chiffre.
 - Les API publiques se ménagent : requêtes en série, cache disque (`pipeline/.cache/`), nouvelles tentatives sur 429 et 5xx. User-Agent générique, sans e-mail ni nom personnel.

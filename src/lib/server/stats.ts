@@ -58,7 +58,7 @@ export function lireEvenement(corps: unknown, jour = numeroDuJour(), pays: strin
 	};
 }
 
-const sql = DATABASE_URL ? neon(DATABASE_URL) : null;
+export const sql = DATABASE_URL ? neon(DATABASE_URL) : null;
 // table créée au premier événement de chaque démarrage du serveur : pas d'outil de migration pour une seule table
 let pret: Promise<unknown> | null = null;
 const creerTable = () =>

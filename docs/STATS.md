@@ -15,7 +15,13 @@ Les événements anonymes arrivent dans la table `evenements` de la base Neon (r
 | `serie` | la série du joueur après cette étape (étape du jour en classique seulement) |
 | `rejouee` | partie du jour rejouée (ne compte pas dans les stats du joueur) |
 
-## Lire les chiffres
+## Le tableau de bord
+
+`/stats` sur le site (ex. https://horscat.vercel.app/stats) : entonnoir visites, parties, victoires, partages ; durée médiane ; indices ; origines ; appareils et pays ; séries ; jour par jour ; étape par étape. Période au choix (24 h, 7 jours, 30 jours, tout).
+
+Pour l'activer en ligne : Vercel, projet horscat, Settings, Environment Variables, ajouter `STATS_MOT_DE_PASSE` (un mot de passe long, pour Production), puis redéployer. Le navigateur demande un identifiant (n'importe lequel) et ce mot de passe. Sans la variable, la page répond 404.
+
+## Lire les chiffres (requêtes SQL directes)
 
 Dans la console Neon (projet horscat → SQL Editor), coller une requête.
 
