@@ -48,6 +48,10 @@
 	let erreur = $state('');
 	let copie = $state(false);
 	let confirmeAbandon = $state(false);
+	let confirmeFacile = $state(false);
+	// les 4 propositions du facile trahissent la réponse : une fois vues, le classique de cette carte est fermé
+	let classiqueFerme = $state(false);
+	const cleFerme = () => `horscat:classique-ferme:${data.numero}`;
 	let resteMs = $state(0);
 
 	const max = $derived(mode === 'facile' ? data.essaisFacile : data.essaisMax);
@@ -62,6 +66,16 @@
 	);
 
 	function charger(m: Mode) {
+		if (m === 'classique' && classiqueFerme) return;
+		if (m === 'facile' && !classiqueFerme && !chargerPartie(data.numero, 'classique').revelation) {
+			classiqueFerme = true;
+			try {
+				localStorage.setItem(cleFerme(), '1');
+			} catch {
+				/* stockage bloqué */
+			}
+		}
+		confirmeFacile = false;
 		mode = m;
 		const p = chargerPartie(data.numero, m);
 		essais = p.essais;
@@ -80,7 +94,8 @@
 	onMount(() => {
 		let m: Mode = 'classique';
 		try {
-			if (localStorage.getItem('horscat:mode') === 'facile') m = 'facile';
+			classiqueFerme = localStorage.getItem(cleFerme()) === '1';
+			if (classiqueFerme || localStorage.getItem('horscat:mode') === 'facile') m = 'facile';
 		} catch {
 			/* stockage bloqué */
 		}
@@ -94,6 +109,14 @@
 		const t = setInterval(tic, 1000);
 		return () => clearInterval(t);
 	});
+
+	/** Passer en facile ferme le classique de la carte s'il n'est pas fini : on demande confirmation. */
+	function versFacile() {
+		if (mode === 'facile') return;
+		if (classiqueFerme || confirmeFacile || chargerPartie(data.numero, 'classique').revelation) return charger('facile');
+		confirmeFacile = true;
+		setTimeout(() => (confirmeFacile = false), 4000);
+	}
 
 	const sauver = () => sauverPartie({ numero: data.numero, mode, essais, bonus, revelation });
 
@@ -251,9 +274,16 @@
 		{#if pret}
 			{#if !fini}
 				<div class="modes" role="group" aria-label="Mode de jeu">
-					<button aria-pressed={mode === 'classique'} onclick={() => charger('classique')}>Classique</button>
-					<button aria-pressed={mode === 'facile'} onclick={() => charger('facile')}>Facile</button>
+					<button aria-pressed={mode === 'classique'} onclick={() => charger('classique')} disabled={classiqueFerme}>Classique</button>
+					<button aria-pressed={mode === 'facile'} onclick={versFacile} class:confirme={confirmeFacile}>
+						{confirmeFacile ? 'Sûr ? Sans retour' : 'Facile'}
+					</button>
 				</div>
+				{#if confirmeFacile}
+					<p class="avertissement" role="status">Le facile montre 4 propositions : tu ne pourras plus jouer cette carte en classique.</p>
+				{:else if classiqueFerme}
+					<p class="avertissement">Tu as vu les propositions : cette carte se joue en facile.</p>
+				{/if}
 
 				<section aria-label="Ton essai">
 					<p class="compteur">
@@ -363,7 +393,7 @@
 	<p>Un col français par jour, tiré du Tour de France. Trois essais pour le trouver à partir de son profil.</p>
 	<p>Après chaque essai : la distance jusqu'au bon col, la direction à suivre (la flèche pointe vers lui) et s'il est plus haut ou plus bas.</p>
 	<p>Bloqué ? Demande un indice : la difficulté, le massif, l'altitude ou la ville de départ. Chacun fait baisser ton score.</p>
-	<p>Mode facile : le massif est donné, quatre propositions, deux essais. Ça ne compte pas dans tes stats.</p>
+	<p>Mode facile : le massif est donné, quatre propositions, deux essais. Ça ne compte pas dans tes stats, et pas de retour en classique sur la carte.</p>
 	<button popovertarget="regles" popovertargetaction="hide">Compris</button>
 </div>
 
@@ -561,6 +591,19 @@
 	.modes button[aria-pressed='true'] {
 		color: var(--carton);
 		background: var(--encre);
+	}
+	.modes button.confirme {
+		color: var(--carton);
+		background: var(--rouge);
+	}
+	.modes button:disabled {
+		opacity: 0.45;
+		text-decoration: line-through;
+	}
+	.avertissement {
+		margin: -4px 0 0;
+		font-size: 0.85rem;
+		color: var(--discret);
 	}
 	.compteur {
 		display: flex;
