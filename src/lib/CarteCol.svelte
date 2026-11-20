@@ -31,6 +31,8 @@
 		</figcaption>
 	</figure>
 
+	<!-- les cols sans récit n'ont que la photo : pas de zone de texte vide -->
+	{#if col.histoire || col.anecdote || col.clinDoeil}
 	<div class="textes">
 		{#if col.histoire}
 			<section>
@@ -48,6 +50,7 @@
 			<p class="ps"><span>P.-S.</span> {col.clinDoeil}</p>
 		{/if}
 	</div>
+	{/if}
 </article>
 
 <style>
