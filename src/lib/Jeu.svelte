@@ -12,6 +12,7 @@
 		chargerStats,
 		effacerPartie,
 		enregistrerFin,
+		envoyerEvenement,
 		points,
 		sauverPartie,
 		textePartage,
@@ -141,11 +142,29 @@
 		}
 	}
 
+	const signaler = (type: 'debut' | 'fin' | 'partage', infos: object = {}) => envoyerEvenement({ type, numero: data.numero, mode, ...infos });
+	// début de la partie en cours, pour sa durée ; 0 si elle a repris après un rechargement (durée inconnue)
+	let debutPartie = 0;
+	function commencer() {
+		if (essais.length || bonus.length) return;
+		debutPartie = Date.now();
+		signaler('debut');
+	}
+
 	function terminer(r: Revelation, trouve: boolean) {
 		revelation = r;
 		// seul le col du jour en mode classique compte ; archives et mode facile affichent les stats sans les modifier
 		const compte = data.aujourdhui && mode === 'classique';
+		const rejouee = compte && chargerStats(data.essaisMax).dernierCompte === data.numero;
 		stats = compte ? enregistrerFin(data.essaisMax, data.numero, trouve, essais.length) : chargerStats(data.essaisMax);
+		signaler('fin', {
+			trouve,
+			essais: essais.length,
+			indices: bonus.map((b) => b.cle),
+			duree_s: debutPartie ? (Date.now() - debutPartie) / 1000 : null,
+			serie: compte ? stats.serie : null,
+			rejouee
+		});
 	}
 
 	function rejouer() {
@@ -157,6 +176,7 @@
 	}
 
 	async function proposer(c: { id: string }) {
+		commencer();
 		const res = await appel('essai', { id: c.id, rang: essais.length + 1, mode });
 		if (!res) return;
 		essais = [...essais, res.indice];
@@ -166,6 +186,7 @@
 
 	async function prendreIndice(cle: string) {
 		if (bonus.some((b) => b.cle === cle)) return;
+		commencer();
 		const res = await appel('indice', { cle });
 		if (!res) return;
 		bonus = [...bonus, res];
@@ -178,6 +199,7 @@
 			setTimeout(() => (confirmeAbandon = false), 4000);
 			return;
 		}
+		commencer();
 		const res = await appel('abandon', {});
 		if (!res) return;
 		terminer(res.revelation, false);
@@ -186,6 +208,7 @@
 
 	async function partager() {
 		const texte = textePartage({ numero: data.numero, mode, essais, essaisMax: max, bonus, url: page.url.origin });
+		signaler('partage', { trouve: gagne, essais: essais.length });
 		try {
 			if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: texte });
 			else {

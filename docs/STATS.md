@@ -1,0 +1,85 @@
+# Statistiques de jeu
+
+Les événements anonymes arrivent dans la table `evenements` de la base Neon (reliée au projet Vercel, variable `DATABASE_URL`). Une ligne par événement, **sans identifiant** : on compte, on ne suit personne.
+
+| Colonne | Contenu |
+|---|---|
+| `recu` | date et heure de réception |
+| `type` | `visite` (page ouverte), `debut` (1re action : essai, indice ou abandon), `fin`, `partage` |
+| `page`, `origine`, `appareil`, `pays` | visites seulement : page (`jeu`, `etapes`, `mentions`), site d'origine (nom de domaine, vide si accès direct), `mobile` ou `ordinateur`, pays (en-tête Vercel) |
+| `numero`, `du_jour` | l'étape, et si c'était l'étape du jour (calculé par le serveur) |
+| `mode` | `classique` ou `facile` (gruppetto) |
+| `trouve`, `essais` | résultat (`fin`, `partage`) |
+| `indices` | clés des indices pris : `difficulte`, `massif`, `sommet`, `depart` |
+| `duree_s` | du premier geste à la fin ; vide si la partie a repris après un rechargement |
+| `serie` | la série du joueur après cette étape (étape du jour en classique seulement) |
+| `rejouee` | partie du jour rejouée (ne compte pas dans les stats du joueur) |
+
+## Lire les chiffres
+
+Dans la console Neon (projet horscat → SQL Editor), coller une requête.
+
+**Le jour par jour : joueurs, réussite, abandons**
+```sql
+SELECT numero,
+  count(*) FILTER (WHERE type = 'debut') AS parties,
+  count(*) FILTER (WHERE type = 'fin') AS finies,
+  round(100.0 * avg((trouve)::int) FILTER (WHERE type = 'fin'), 0) AS pct_trouve,
+  count(*) FILTER (WHERE type = 'fin' AND NOT trouve AND essais < 3) AS voiture_balai
+FROM evenements WHERE du_jour AND mode = 'classique' AND rejouee IS NOT TRUE
+GROUP BY numero ORDER BY numero DESC;
+```
+
+**Combien tiennent une série**
+```sql
+SELECT serie, count(*) FROM evenements
+WHERE type = 'fin' AND du_jour AND mode = 'classique' AND NOT rejouee
+  AND recu > now() - interval '7 days'
+GROUP BY serie ORDER BY serie;
+```
+
+**Durée médiane d'une étape, par niveau de difficulté du jour**
+```sql
+SELECT numero, percentile_cont(0.5) WITHIN GROUP (ORDER BY duree_s) AS duree_mediane_s, count(*)
+FROM evenements WHERE type = 'fin' AND duree_s IS NOT NULL AND essais > 0  -- sans les abandons immédiats
+GROUP BY numero ORDER BY numero DESC;
+```
+
+**Indices les plus pris**
+```sql
+SELECT indice, count(*) FROM evenements, unnest(indices) AS indice
+WHERE type = 'fin' GROUP BY indice ORDER BY count(*) DESC;
+```
+
+**Qui partage : gagnants contre perdants**
+```sql
+SELECT trouve, count(*) AS partages FROM evenements WHERE type = 'partage' GROUP BY trouve;
+```
+
+**Gruppetto contre classique**
+```sql
+SELECT mode, count(*) FILTER (WHERE type = 'debut') AS parties,
+  round(100.0 * avg((trouve)::int) FILTER (WHERE type = 'fin'), 0) AS pct_trouve
+FROM evenements GROUP BY mode;
+```
+
+**D'où viennent les visites ?**
+```sql
+SELECT coalesce(origine, '(direct)') AS origine, count(*) AS visites
+FROM evenements WHERE type = 'visite' AND page = 'jeu' AND recu > now() - interval '7 days'
+GROUP BY 1 ORDER BY 2 DESC;
+```
+
+**Des visites aux parties : combien de visiteurs jouent vraiment ?**
+```sql
+SELECT count(*) FILTER (WHERE type = 'visite' AND page = 'jeu') AS visites,
+  count(*) FILTER (WHERE type = 'debut') AS parties_commencees,
+  count(*) FILTER (WHERE type = 'fin') AS parties_finies
+FROM evenements WHERE recu > now() - interval '7 days';
+```
+Limite : une visite n'est pas une personne (pas d'identifiant) : un joueur qui revient dix fois compte dix visites. Les parties n'ont pas d'origine ; on ne peut donc pas savoir quelle origine joue le plus, seulement le total.
+
+**Mobile ou ordinateur, et pays**
+```sql
+SELECT appareil, pays, count(*) FROM evenements WHERE type = 'visite' GROUP BY 1, 2 ORDER BY 3 DESC;
+```

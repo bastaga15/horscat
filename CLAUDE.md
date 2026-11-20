@@ -6,6 +6,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 
 - **Le jeu quotidien d'abord.** Aucune fonctionnalité de la V2 ou V3 (grille, comptes, Strava) tant que le daily n'est pas en ligne et testé.
 - **Aucune connexion requise** pour jouer. Pas de collecte de données personnelles. Au lancement public, seulement des résultats anonymes.
+- Statistiques de jeu : `POST /api/evenement` → table `evenements` (Neon), **sans identifiant, cookie ni IP**. Toute nouvelle colonne se vérifie avec : « peut-on reconnaître ou suivre un joueur ? ». Les mentions légales décrivent ce qui est envoyé. Requêtes de lecture dans `docs/STATS.md`.
 - **Sur ordinateur, tout tient dans un écran sans défiler** (dès 960×600 : profil à gauche, jeu à droite). Toute modification de la page se vérifie à 1366×650 (portable + barre du navigateur) : `document.documentElement.scrollHeight - innerHeight` doit rester à 0.
 - **Le profil est la vitrine** : c'est lui qui est partagé. Toute modification de `ProfilCol.svelte` se vérifie à l'œil, sur bureau et à 375 px de large (voir « Vérifier visuellement »).
 

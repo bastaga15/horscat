@@ -1,8 +1,30 @@
 <script lang="ts">
 	import '../app.css';
+	import { page } from '$app/state';
+	import { envoyerEvenement } from '#lib/jeu.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	const PAGES: Record<string, string> = { '/': 'jeu', '/archives/[numero]': 'jeu', '/archives': 'etapes', '/mentions-legales': 'mentions' };
+	let premiere = true;
+
+	// Visite anonyme (lib/server/stats.ts) : page, appareil et site d'origine ; ni identifiant, ni cookie.
+	$effect(() => {
+		const nom = PAGES[page.route.id ?? ''];
+		if (!nom) return;
+		const numero = Number(page.params.numero) || undefined;
+		// document.referrer ne décrit que l'arrivée sur le site : pas les pages visitées ensuite
+		const origine = premiere && document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : undefined;
+		premiere = false;
+		envoyerEvenement({
+			type: 'visite',
+			page: nom,
+			numero,
+			origine: origine && origine !== location.hostname ? origine : undefined,
+			appareil: matchMedia('(pointer: coarse)').matches ? 'mobile' : 'ordinateur'
+		});
+	});
 </script>
 
 <svelte:head>

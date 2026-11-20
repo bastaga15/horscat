@@ -195,3 +195,13 @@ export function enregistrerFin(essaisMax: number, numero: number, gagne: boolean
 	ecrire(CLE_STATS, s);
 	return s;
 }
+
+/** Statistique anonyme (voir lib/server/stats.ts) : sans identifiant, envoyée sans attendre de réponse. */
+export function envoyerEvenement(corps: object): void {
+	try {
+		const blob = new Blob([JSON.stringify(corps)], { type: 'application/json' });
+		if (!navigator.sendBeacon?.('/api/evenement', blob)) fetch('/api/evenement', { method: 'POST', body: blob, keepalive: true }).catch(() => {});
+	} catch {
+		/* une statistique perdue ne doit jamais gêner le jeu */
+	}
+}
