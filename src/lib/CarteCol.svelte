@@ -32,13 +32,16 @@
 	</figure>
 
 	<!-- les cols sans récit n'ont que la photo : pas de zone de texte vide -->
-	{#if col.histoire || col.anecdote || col.clinDoeil}
+	{#if col.histoire || col.anecdote || col.lien || col.clinDoeil}
 	<div class="textes">
 		{#if col.histoire}
 			<section>
 				<h3>Un peu d'histoire</h3>
 				<p>{insecable(col.histoire)}</p>
 			</section>
+		{/if}
+		{#if col.lien}
+			<p class="video"><a href={col.lien.url} target="_blank" rel="noopener noreferrer">▶ {col.lien.texte}</a></p>
 		{/if}
 		{#if col.anecdote}
 			<section>
@@ -54,6 +57,14 @@
 </article>
 
 <style>
+	.video {
+		margin: 0;
+	}
+	.video a {
+		font-weight: 700;
+		color: var(--bleu);
+		text-underline-offset: 3px;
+	}
 	.carte {
 		display: flex;
 		flex-direction: column;

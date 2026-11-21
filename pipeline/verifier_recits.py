@@ -1,7 +1,7 @@
 """Vérifie les textes de data/recits*.json : chaque fait doit être prouvé par Wikipédia.
 
 Contrôles (tout écart est une erreur) :
-  - chaque extrait est copié mot pour mot de la page Wikipédia du col (espaces et apostrophes typographiques mis à part) ;
+  - chaque extrait est copié mot pour mot de la page Wikipédia du col, ou d'une page listée dans `pages_supplementaires` (espaces et apostrophes typographiques mis à part) ;
   - chaque nombre écrit en chiffres dans le texte figure dans ses extraits (un chiffre inventé ne passe pas).
 Ce que le script ne peut pas juger : le sens. Un texte relu à l'œil reste nécessaire pour les phrases sans chiffre.
 
@@ -97,7 +97,9 @@ def verifier_fichier(chemin: Path, cols: dict) -> int:
             print(f"XX {id_} : ni histoire ni anecdote")
             total += 1
             continue
-        erreurs = [e for nom in ("histoire", "anecdote") for e in verifier_bloc(nom, bloc, page_texte(titre_page(cols[id_])))]
+        # `pages_supplementaires` : autres pages Wikipédia FR qui prouvent le texte (ex. « 11e étape du Tour de France 2022 »)
+        page = " ".join([page_texte(titre_page(cols[id_])), *(page_texte(t) for t in bloc.get("pages_supplementaires", []))])
+        erreurs = [e for nom in ("histoire", "anecdote") for e in verifier_bloc(nom, bloc, page)]
         print(("OK " if not erreurs else "XX ") + id_)
         for e in erreurs:
             print("     ", e)

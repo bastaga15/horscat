@@ -129,6 +129,7 @@ export function revelation(col: Col) {
 		photo: col.photo,
 		histoire: RECITS[col.id]?.histoire ?? null,
 		anecdote: RECITS[col.id]?.anecdote ?? null,
+		lien: RECITS[col.id]?.lien ?? null,
 		clinDoeil: CLINS_DOEIL[col.id] ?? null
 	};
 }
