@@ -33,7 +33,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 - Stats : seul le col du jour compte, une seule fois (`dernierCompte`). Les archives et les parties rejouées ne modifient rien.
 - Toute nouvelle donnée envoyée au client se vérifie avec : « un joueur peut-il en déduire le col du jour ? »
 - En mode `jeu`, le profil n'affiche que des altitudes relatives au pied. Une graduation absolue trahirait l'altitude du col.
-- La route `/labo` (et `/labo/photos`) envoie tout au client : elle ne répond qu'en développement (`routes/labo/+layout.server.ts`), 404 en ligne.
+- La route `/labo` (et `/labo/photos`, `/labo/revue`) envoie tout au client : elle ne répond qu'en développement (`routes/labo/+layout.server.ts`), 404 en ligne. `/labo/revue` relit les étapes dans l'ordre du calendrier (textes, photo, alternatives) et écrit `data/photos.json` : ses actions refont elles-mêmes le garde-fou `dev`.
 
 ## Code
 
