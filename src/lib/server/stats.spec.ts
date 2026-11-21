@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lireEvenement } from './stats.ts';
+import { estRobot, lireEvenement } from './stats.ts';
 
 describe('statistiques anonymes', () => {
 	const fin = { type: 'fin', numero: 4, mode: 'classique', trouve: true, essais: 2, indices: ['massif', 'massif', 'pirate'], duree_s: 93.4, serie: 3, rejouee: false };
@@ -26,5 +26,10 @@ describe('statistiques anonymes', () => {
 		expect(lireEvenement(v, 6, 'FR')).toMatchObject({ type: 'visite', page: 'jeu', numero: 5, du_jour: false, origine: 'l.instagram.com', appareil: 'mobile', pays: 'FR', mode: null, trouve: true });
 		expect(lireEvenement({ ...v, origine: 'https://x.fr/?mail=a@b.c', appareil: 'frigo' }, 6, 'france')).toMatchObject({ origine: null, appareil: null, pays: null });
 		expect(lireEvenement({ type: 'visite', page: 'labo' }, 6)).toBeNull();
+	});
+
+	it('écarte les robots, pas les navigateurs de joueurs', () => {
+		const joueur = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+		expect([estRobot(joueur), estRobot('Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/120.0'), estRobot('Googlebot/2.1'), estRobot(null)]).toEqual([false, true, true, true]);
 	});
 });

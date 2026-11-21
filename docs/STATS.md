@@ -15,6 +15,8 @@ Les événements anonymes arrivent dans la table `evenements` de la base Neon (r
 | `serie` | la série du joueur après cette étape (étape du jour en classique seulement) |
 | `rejouee` | partie du jour rejouée (ne compte pas dans les stats du joueur) |
 
+**Robots** : `POST /api/evenement` lit le navigateur (User-Agent) pour écarter les robots connus (aperçus de liens, captures, moteurs, scripts) et répond `x-stats: robot` sans rien enregistrer. Le navigateur n'est jamais stocké. Les visites de robots déjà en base ne se distinguent pas : repérer des visites groupées sur quelques secondes, sans partie commencée.
+
 ## Le tableau de bord
 
 `/stats` sur le site (ex. https://horscat.vercel.app/stats) : entonnoir visites, parties, victoires, partages ; durée médiane ; indices ; origines ; appareils et pays ; séries ; jour par jour ; étape par étape. Période au choix (24 h, 7 jours, 30 jours, tout).

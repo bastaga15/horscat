@@ -58,6 +58,10 @@ export function lireEvenement(corps: unknown, jour = numeroDuJour(), pays: strin
 	};
 }
 
+/** Robots connus (aperçus de liens, captures, moteurs, scripts) : leurs visites ne comptent pas. Le navigateur est lu pour ça, jamais stocké.
+ * shortcut: simple liste de mots, un robot discret passe ; compléter si des visites étranges reviennent. */
+export const estRobot = (ua: string | null) => !ua || /bot|crawl|spider|slurp|headless|lighthouse|preview|vercel|monitor|curl|wget|python|axios|node-fetch|go-http/i.test(ua);
+
 export const sql = DATABASE_URL ? neon(DATABASE_URL) : null;
 // table créée au premier événement de chaque démarrage du serveur : pas d'outil de migration pour une seule table
 let pret: Promise<unknown> | null = null;

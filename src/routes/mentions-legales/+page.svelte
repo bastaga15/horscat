@@ -28,7 +28,7 @@
 		<p>
 			Pour améliorer le jeu, ton navigateur envoie des statistiques anonymes quand tu ouvres une page (laquelle, ton pays, mobile ou ordinateur, le site d’où tu viens), puis quand tu commences une étape, la finis ou la partages :
 			le numéro de l’étape, le mode, trouvé ou non, le nombre d’essais, les indices pris, la durée de la partie et la longueur de ta
-			série. Rien qui permette de te reconnaître : ni identifiant, ni cookie, et ton adresse IP n’est pas enregistrée. Ces chiffres ne
+			série. Rien qui permette de te reconnaître : ni identifiant, ni cookie, et ton adresse IP n’est pas enregistrée (ton navigateur sert seulement à écarter les robots, il n’est pas conservé). Ces chiffres ne
 			servent qu’à compter, par exemple combien de joueurs trouvent le col du jour.
 		</p>
 		<p>Comme tout hébergeur, Vercel peut garder des journaux techniques (dont l’adresse IP) pour la sécurité du service.</p>
