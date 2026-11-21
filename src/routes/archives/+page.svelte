@@ -64,7 +64,7 @@
 						<dt>{nom}</dt>
 						<dd class="gros">{b.trouvees} <small>trouvé{b.trouvees > 1 ? 's' : ''} sur {b.jouees}</small></dd>
 						<dd class="detail">
-							{#each b.parEssais as n, i (i)}{i ? ' · ' : ''}{n} en {i + 1} essai{i ? 's' : ''}{/each}
+							Trouvés {#each b.parEssais as n, i (i)}{i ? ' · ' : ''}{i ? `en ${i + 1} essais` : 'du 1er coup'} : {n}{/each}
 						</dd>
 					</dl>
 				{/each}
