@@ -4,6 +4,7 @@ import {
 	normaliser,
 	points,
 	pointsEnJeu,
+	bilan,
 	statsApresPartie,
 	statsVides,
 	suggestions,
@@ -97,5 +98,22 @@ describe('stats', () => {
 		expect(statsApresPartie(s, 10, false, 3)).toBe(s);
 		expect(statsApresPartie(s, 4, true, 1)).toBe(s);
 		expect(statsApresPartie(s, 11, true, 1).jouees).toBe(2);
+	});
+});
+
+describe('bilan par mode', () => {
+	const rev = {} as never;
+	const essai = (trouve: boolean) => ({ trouve }) as never;
+	const partie = (mode: 'classique' | 'facile', trouve: boolean, n: number, fini = true) => ({
+		numero: 1,
+		mode,
+		essais: Array.from({ length: n }, (_, i) => essai(trouve && i === n - 1)),
+		bonus: [],
+		revelation: fini ? rev : null
+	});
+	it('compte chaque mode à part, gruppetto compris', () => {
+		const ps = [partie('classique', true, 2), partie('classique', false, 3), partie('facile', true, 1), partie('facile', true, 2), partie('facile', false, 1, false)];
+		expect(bilan(ps, 'classique', 3)).toEqual({ jouees: 2, trouvees: 1, parEssais: [0, 1, 0] });
+		expect(bilan(ps, 'facile', 2)).toEqual({ jouees: 2, trouvees: 2, parEssais: [1, 1] });
 	});
 });

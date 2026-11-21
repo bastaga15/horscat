@@ -196,6 +196,34 @@ export function enregistrerFin(essaisMax: number, numero: number, gagne: boolean
 	return s;
 }
 
+/** Toutes les parties terminées gardées sur cet appareil (classique et gruppetto, étape du jour et archives). */
+export function partiesTerminees(): Partie[] {
+	const out: Partie[] = [];
+	try {
+		for (let i = 0; i < localStorage.length; i++) {
+			const m = localStorage.key(i)?.match(/^horscat:partie:(\d+)(:facile)?$/);
+			const p = m && chargerPartie(Number(m[1]), m[2] ? 'facile' : 'classique');
+			if (p?.revelation) out.push(p);
+		}
+	} catch {
+		/* stockage bloqué */
+	}
+	return out;
+}
+
+/** Bilan d'un mode : parties finies, cols trouvés, et victoires par nombre d'essais (index 0 = du premier coup). */
+export function bilan(parties: Partie[], mode: Mode, essaisMax: number) {
+	const b = { jouees: 0, trouvees: 0, parEssais: Array<number>(essaisMax).fill(0) };
+	for (const p of parties.filter((x) => x.mode === mode && x.revelation)) {
+		b.jouees++;
+		if (p.essais.some((e) => e.trouve)) {
+			b.trouvees++;
+			b.parEssais[p.essais.length - 1]++;
+		}
+	}
+	return b;
+}
+
 /** Statistique anonyme (voir lib/server/stats.ts) : sans identifiant, envoyée sans attendre de réponse. */
 export function envoyerEvenement(corps: object): void {
 	try {
