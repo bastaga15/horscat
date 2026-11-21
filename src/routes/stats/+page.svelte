@@ -68,6 +68,18 @@
 	{/if}
 {/snippet}
 
+{#snippet histo(liste: Barre[])}
+	<ul class="histo">
+		{#each liste as b (b.nom)}
+			<li>
+				<span class="valeur">{n(b.n)}</span>
+				<span class="colonne" style:--p={b.n / Math.max(1, ...liste.map((x) => x.n))}></span>
+				<span class="nom">{b.nom}</span>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <main>
 	<header>
 		<a href="/" class="accueil"><img src="/logo.webp" alt="HorsCat, retour au jeu" width="520" height="440" /></a>
@@ -89,133 +101,147 @@
 	{:else if vide}
 		<p class="alerte">Aucun événement sur cette période.</p>
 	{:else}
-		<section class="bloc" aria-labelledby="h-entonnoir">
-			<h2 id="h-entonnoir">Du visiteur au partage</h2>
-			<ul class="barres entonnoir">
-				{#each entonnoir as e (e.nom)}
-					<li>
-						<span class="nom">{e.nom}</span>
-						<span class="piste" aria-hidden="true"><span class="rempli" style:inline-size="{(100 * e.n) / maxEntonnoir}%" style:min-inline-size={e.n ? '2px' : '0'}></span></span>
-						<span class="valeur">{n(e.n)}</span>
-						<span class="sous">{e.note}</span>
-					</li>
-				{/each}
-			</ul>
-		</section>
+		<div class="tableau">
+			<div class="col">
+				<section class="bloc entonnoir-bloc" aria-labelledby="h-entonnoir">
+					<h2 id="h-entonnoir">Du visiteur au partage</h2>
+					<ul class="barres entonnoir">
+						{#each entonnoir as e (e.nom)}
+							<li>
+								<span class="nom">{e.nom}</span>
+								<span class="piste" aria-hidden="true"><span class="rempli" style:inline-size="{(100 * e.n) / maxEntonnoir}%" style:min-inline-size={e.n ? '2px' : '0'}></span></span>
+								<span class="valeur">{n(e.n)}</span>
+								<span class="sous">{e.note}</span>
+							</li>
+						{/each}
+					</ul>
+				</section>
 
-		<dl class="chiffres">
-			<div>
-				<dt>Réussite</dt>
-				<dd>{pourcent(t.totaux.trouves, t.totaux.fins)}</dd>
-				<dd class="sous">des parties finies</dd>
-			</div>
-			<div>
-				<dt>Durée médiane d'une partie</dt>
-				<dd>{duree(t.totaux.dureeMediane)}</dd>
-				<dd class="sous">classique {duree(t.totaux.dureeClassique)} · gruppetto {duree(t.totaux.dureeFacile)}</dd>
-			</div>
-			<div>
-				<dt>Parties avec un indice</dt>
-				<dd>{pourcent(t.totaux.finsAvecIndice, t.totaux.fins)}</dd>
-				<dd class="sous">{n(t.totaux.finsAvecIndice)} sur {n(t.totaux.fins)}</dd>
-			</div>
-			<div>
-				<dt>Gruppetto</dt>
-				<dd>{pourcent(t.totaux.debutsFacile, t.totaux.debuts)}</dd>
-				<dd class="sous">des parties commencées</dd>
-			</div>
-		</dl>
+				<dl class="chiffres">
+					<div>
+						<dt>Réussite</dt>
+						<dd>{pourcent(t.totaux.trouves, t.totaux.fins)}</dd>
+						<dd class="sous">des parties finies</dd>
+					</div>
+					<div>
+						<dt>Durée médiane</dt>
+						<dd>{duree(t.totaux.dureeMediane)}</dd>
+						<dd class="sous">classique {duree(t.totaux.dureeClassique)} · gruppetto {duree(t.totaux.dureeFacile)}</dd>
+					</div>
+					<div>
+						<dt>Parties avec un indice</dt>
+						<dd>{pourcent(t.totaux.finsAvecIndice, t.totaux.fins)}</dd>
+						<dd class="sous">{n(t.totaux.finsAvecIndice)} sur {n(t.totaux.fins)}</dd>
+					</div>
+					<div>
+						<dt>Gruppetto</dt>
+						<dd>{pourcent(t.totaux.debutsFacile, t.totaux.debuts)}</dd>
+						<dd class="sous">des parties commencées</dd>
+					</div>
+				</dl>
 
-		{#if t.parJour.length > 1}
-			<section class="bloc" aria-labelledby="h-jours">
-				<h2 id="h-jours">Jour par jour</h2>
-				<p class="legende">
-					<span><i class="sw visite"></i>Visites du jeu</span>
-					<span><i class="sw partie"></i>Parties commencées</span>
-				</p>
-				<div class="jours" role="img" aria-label="Visites et parties commencées par jour, détail dans le tableau ci-dessous">
-					{#each t.parJour as j (j.jour)}
-						<div class="jour" title="{jourCourt(j.jour)} : {j.visites} visites, {j.debuts} parties commencées">
-							<span class="v" style:block-size="{j.visites ? Math.max(2, (100 * j.visites) / maxVisites) : 0}%"></span>
-							<span class="d" style:block-size="{j.debuts ? Math.max(2, (100 * j.debuts) / maxVisites) : 0}%"></span>
+				<section class="bloc" aria-labelledby="h-issues">
+					<h2 id="h-issues">Comment ça se termine</h2>
+					{@render barres(issues, Math.max(1, t.totaux.fins))}
+				</section>
+			</div>
+
+			<div class="col">
+				{#if t.parJour.length > 1}
+					<section class="bloc jours-bloc" aria-labelledby="h-jours">
+						<h2 id="h-jours">Jour par jour</h2>
+						<p class="legende">
+							<span><i class="sw visite"></i>Visites du jeu</span>
+							<span><i class="sw partie"></i>Parties commencées</span>
+						</p>
+						<div class="jours" role="img" aria-label="Visites et parties commencées par jour, détail dans le tableau ci-dessous">
+							{#each t.parJour as j (j.jour)}
+								<div class="jour" title="{jourCourt(j.jour)} : {j.visites} visites, {j.debuts} parties commencées">
+									<span class="v" style:block-size="{j.visites ? Math.max(2, (100 * j.visites) / maxVisites) : 0}%"></span>
+									<span class="d" style:block-size="{j.debuts ? Math.max(2, (100 * j.debuts) / maxVisites) : 0}%"></span>
+								</div>
+							{/each}
 						</div>
-					{/each}
-				</div>
-				<div class="axe" aria-hidden="true">
-					{#each t.parJour as j, i (j.jour)}
-						<span>{i % pas === 0 ? jourCourt(j.jour) : ''}</span>
-					{/each}
-				</div>
-				<details>
-					<summary>Voir le tableau</summary>
-					<table>
-						<thead><tr><th scope="col">Jour</th><th scope="col">Visites</th><th scope="col">Commencées</th><th scope="col">Finies</th></tr></thead>
-						<tbody>
-							{#each [...t.parJour].reverse() as j (j.jour)}
-								<tr><th scope="row">{jourCourt(j.jour)}</th><td>{n(j.visites)}</td><td>{n(j.debuts)}</td><td>{n(j.fins)}</td></tr>
+						<div class="axe" aria-hidden="true">
+							{#each t.parJour as j, i (j.jour)}
+								<span>{i % pas === 0 ? jourCourt(j.jour) : ''}</span>
 							{/each}
-						</tbody>
-					</table>
-				</details>
-			</section>
-		{/if}
+						</div>
+						<details>
+							<summary>Voir le tableau</summary>
+							<table>
+								<thead><tr><th scope="col">Jour</th><th scope="col">Visites</th><th scope="col">Commencées</th><th scope="col">Finies</th></tr></thead>
+								<tbody>
+									{#each [...t.parJour].reverse() as j (j.jour)}
+										<tr><th scope="row">{jourCourt(j.jour)}</th><td>{n(j.visites)}</td><td>{n(j.debuts)}</td><td>{n(j.fins)}</td></tr>
+									{/each}
+								</tbody>
+							</table>
+						</details>
+					</section>
+				{/if}
 
-		<div class="grille">
-			<section class="bloc" aria-labelledby="h-issues">
-				<h2 id="h-issues">Comment ça se termine</h2>
-				{@render barres(issues, Math.max(1, t.totaux.fins))}
-			</section>
-			<section class="bloc" aria-labelledby="h-indices">
-				<h2 id="h-indices">Oreillette : indices pris</h2>
-				{@render barres(t.indices, Math.max(1, t.totaux.fins))}
-				<p class="legende">Sur {n(t.totaux.fins)} parties finies. Une partie peut en prendre plusieurs.</p>
-			</section>
-			<section class="bloc" aria-labelledby="h-origines">
-				<h2 id="h-origines">D'où viennent les visites</h2>
-				{@render barres(t.origines, Math.max(1, t.totaux.visitesJeu))}
-				<p class="legende">« (direct) » : lien tapé, favori ou application qui ne dit pas d'où elle vient.</p>
-			</section>
-			<section class="bloc" aria-labelledby="h-appareils">
-				<h2 id="h-appareils">Appareils et pays</h2>
-				<h3>Appareils</h3>
-				{@render barres(t.appareils, Math.max(1, t.totaux.visitesJeu), nomAppareil)}
-				<h3>Pays</h3>
-				{@render barres(t.pays, Math.max(1, t.totaux.visitesJeu), nomPays)}
-			</section>
-			<section class="bloc" aria-labelledby="h-series">
-				<h2 id="h-series">Jours en jaune</h2>
-				{@render barres(t.series, Math.max(1, ...t.series.map((s: Barre) => s.n)))}
-				<p class="legende">Série des joueurs après leur partie du jour en classique : 0 = série perdue.</p>
-			</section>
+				<section class="bloc etapes-bloc" aria-labelledby="h-etapes">
+					<h2 id="h-etapes">Étape par étape</h2>
+					{#if t.parEtape.length === 0}
+						<p class="rien">Rien sur cette période.</p>
+					{:else}
+						<div class="defile">
+							<table>
+								<thead>
+									<tr><th scope="col">Étape</th><th scope="col">Col</th><th scope="col">Débuts</th><th scope="col">Finies</th><th scope="col">Trouvées</th><th scope="col">Durée</th><th scope="col">Indices</th></tr>
+								</thead>
+								<tbody>
+									{#each t.parEtape as e (e.numero)}
+										<tr>
+											<th scope="row">{e.numero}</th>
+											<td class="gauche">{e.nom}</td>
+											<td>{n(e.debuts)}</td>
+											<td>{n(e.fins)}</td>
+											<td>{pourcent(e.trouves, e.fins)}</td>
+											<td>{duree(e.duree)}</td>
+											<td>{e.indices === null ? 'n/a' : e.indices.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}</td>
+										</tr>
+									{/each}
+								</tbody>
+							</table>
+						</div>
+						<p class="legende aide">Débuts : parties commencées. Indices : moyenne par partie finie.</p>
+					{/if}
+				</section>
+			</div>
+
+			<div class="col">
+				<section class="bloc" aria-labelledby="h-indices">
+					<h2 id="h-indices">Oreillette : indices pris</h2>
+					{@render barres(t.indices, Math.max(1, t.totaux.fins))}
+					<p class="legende aide">Sur {n(t.totaux.fins)} parties finies. Une partie peut en prendre plusieurs.</p>
+				</section>
+				<section class="bloc" aria-labelledby="h-origines">
+					<h2 id="h-origines">D'où viennent les visites</h2>
+					{@render barres(t.origines.slice(0, 4), Math.max(1, t.totaux.visitesJeu))}
+					<p class="legende aide">« (direct) » : lien tapé, favori ou application qui ne dit pas d'où elle vient.</p>
+				</section>
+				<section class="bloc" aria-labelledby="h-appareils">
+					<h2 id="h-appareils" class="masque-bureau">Appareils et pays</h2>
+					<div class="deux">
+						<div>
+							<h3>Appareils</h3>
+							{@render barres(t.appareils, Math.max(1, t.totaux.visitesJeu), nomAppareil)}
+						</div>
+						<div>
+							<h3>Pays</h3>
+							{@render barres(t.pays.slice(0, 4), Math.max(1, t.totaux.visitesJeu), nomPays)}
+						</div>
+					</div>
+				</section>
+				<section class="bloc" aria-labelledby="h-series">
+					<h2 id="h-series">Jours en jaune</h2>
+					{@render histo(t.series)}
+					<p class="legende aide">Série des joueurs après leur partie du jour en classique : 0 = série perdue.</p>
+				</section>
+			</div>
 		</div>
-
-		<section class="bloc" aria-labelledby="h-etapes">
-			<h2 id="h-etapes">Étape par étape</h2>
-			{#if t.parEtape.length === 0}
-				<p class="rien">Rien sur cette période.</p>
-			{:else}
-				<div class="defile">
-					<table>
-						<thead>
-							<tr><th scope="col">Étape</th><th scope="col">Col</th><th scope="col">Commencées</th><th scope="col">Finies</th><th scope="col">Trouvées</th><th scope="col">Durée médiane</th><th scope="col">Indices par partie</th></tr>
-						</thead>
-						<tbody>
-							{#each t.parEtape as e (e.numero)}
-								<tr>
-									<th scope="row">{e.numero}</th>
-									<td class="gauche">{e.nom}</td>
-									<td>{n(e.debuts)}</td>
-									<td>{n(e.fins)}</td>
-									<td>{pourcent(e.trouves, e.fins)}</td>
-									<td>{duree(e.duree)}</td>
-									<td>{e.indices === null ? 'n/a' : e.indices.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
-			{/if}
-		</section>
 	{/if}
 </main>
 
@@ -308,11 +334,18 @@
 	h3:first-of-type {
 		margin-block-start: 0;
 	}
-	.grille {
+	/* trois colonnes sur grand écran (voir plus bas), une seule pile ailleurs */
+	.tableau {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+		grid-template-columns: minmax(0, 1fr); /* sans cela, le tableau des étapes élargit la page sur téléphone */
 		gap: 14px;
-		align-items: start;
+	}
+	.col {
+		display: contents;
+	}
+	.deux {
+		display: grid;
+		gap: 0 20px;
 	}
 	.legende {
 		display: flex;
@@ -375,14 +408,38 @@
 	.entonnoir .piste {
 		block-size: 18px;
 	}
-	/* dans les petites cartes, la piste passe sous le nom pour garder toute sa largeur */
-	.grille .barres li {
-		grid-template-columns: 1fr auto;
-		gap: 3px 12px;
+	/* séries : histogramme (catégories ordonnées), colonnes fines */
+	.histo {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
-	.grille .piste {
-		grid-column: 1 / -1;
-		grid-row: 2;
+	.histo li {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		align-items: center;
+		gap: 2px;
+		font-size: 0.85rem;
+	}
+	.histo .colonne {
+		inline-size: 60%;
+		block-size: calc(var(--p) * 56px);
+		min-block-size: 2px;
+		background: oklch(0.52 0.12 48);
+		border-radius: 3px 3px 0 0;
+	}
+	.histo .nom {
+		font-weight: 600;
+		text-align: center;
+		white-space: nowrap;
+	}
+	.histo .valeur {
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
 	}
 
 	/* chiffres clés : une liste de définitions, pas de grosses tuiles */
@@ -506,6 +563,16 @@
 		text-align: start;
 	}
 
+	/* ordre de lecture quand tout est empilé (téléphone, petit écran) */
+	@media (max-width: 1099px), (max-height: 639px) {
+		.entonnoir-bloc { order: 1; }
+		.chiffres { order: 2; }
+		.jours-bloc { order: 3; }
+		.tableau :global(section:not(.entonnoir-bloc):not(.jours-bloc):not(.etapes-bloc)) { order: 4; }
+		.etapes-bloc { order: 5; }
+		.deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+
 	@media (max-width: 560px) {
 		.barres li {
 			grid-template-columns: 1fr 4.5rem;
@@ -521,6 +588,164 @@
 		}
 		nav {
 			margin-inline-start: 0;
+		}
+		.deux {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* grand écran : tout le tableau de bord tient dans la fenêtre, sans défiler (vérifié à 1366×650) */
+	@media (min-width: 1100px) and (min-height: 640px) {
+		main {
+			grid-template-rows: auto minmax(0, 1fr);
+			block-size: 100dvh;
+			box-sizing: border-box;
+			max-inline-size: 1500px;
+			gap: 8px;
+			padding: 8px 16px;
+			overflow: hidden;
+		}
+		header {
+			flex-wrap: nowrap;
+		}
+		header img {
+			block-size: 46px;
+		}
+		h1 {
+			font-size: 1.7rem;
+		}
+		.note {
+			margin-block-start: 2px;
+			font-size: 0.82rem;
+		}
+		nav a {
+			min-block-size: 30px;
+		}
+		.tableau {
+			grid-template-columns: 1fr 1.25fr 1fr;
+			gap: 10px;
+			min-block-size: 0;
+		}
+		.col {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			min-block-size: 0;
+		}
+		.bloc {
+			padding: 6px 12px 8px;
+		}
+		h2 {
+			margin-block-end: 4px;
+			font-size: 1rem;
+		}
+		h3 {
+			margin-block: 0 4px;
+			font-size: 0.75rem;
+		}
+		.barres {
+			gap: 3px;
+			margin: 0;
+		}
+		.barres li {
+			grid-template-columns: minmax(6.5rem, 9rem) 1fr 3rem;
+			gap: 0 10px;
+			font-size: 0.9rem;
+		}
+		.entonnoir li {
+			grid-template-columns: minmax(8rem, 10rem) 1fr 3rem;
+		}
+		.piste {
+			block-size: 9px;
+		}
+		.entonnoir .piste {
+			block-size: 12px;
+		}
+		.sous {
+			grid-column: 2 / -1;
+			grid-row: auto;
+			margin: 0;
+			font-size: 0.75rem;
+			line-height: 1.1;
+		}
+		.deux {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.deux .barres li {
+			grid-template-columns: minmax(4.4rem, auto) 1fr 2.4rem;
+			gap: 0 6px;
+		}
+		.masque-bureau {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.histo .colonne {
+			block-size: calc(var(--p) * 36px);
+		}
+		.aide,
+		details {
+			display: none;
+		}
+		.chiffres {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 6px 16px;
+			padding: 2px 12px;
+		}
+		.chiffres dt {
+			font-size: 0.8rem;
+		}
+		.chiffres dd {
+			font-size: 1.35rem;
+		}
+		.chiffres dd.sous {
+			font-size: 0.75rem;
+		}
+		.jours-bloc,
+		.etapes-bloc {
+			display: flex;
+			flex-direction: column;
+			min-block-size: 0;
+		}
+		.jours-bloc {
+			flex: 1 1 0;
+		}
+		.etapes-bloc {
+			flex: 1 1 0;
+		}
+		.jours-bloc .legende {
+			margin: 0;
+			font-size: 0.8rem;
+		}
+		.jours {
+			flex: 1;
+			block-size: auto;
+			min-block-size: 60px;
+		}
+		.defile {
+			flex: 1;
+			min-block-size: 0;
+			overflow: auto;
+		}
+		table {
+			margin: 0;
+			font-size: 0.88rem;
+		}
+		th,
+		td {
+			padding: 3px 6px;
+		}
+		thead th {
+			position: sticky;
+			inset-block-start: 0;
+			background: var(--carton);
+		}
+		td.gauche {
+			max-inline-size: 11rem;
+			overflow: hidden;
+			text-overflow: ellipsis;
 		}
 	}
 </style>
