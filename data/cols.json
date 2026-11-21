@@ -10411,7 +10411,12 @@
   ],
   "source": "https://fr.wikipedia.org/wiki/Col_de_Néronne",
   "vues_wiki_12m": 1043,
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Col_de_N%C3%A9ronne%2C_Cantal.jpg/1280px-Col_de_N%C3%A9ronne%2C_Cantal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Col_de_N%C3%A9ronne,_Cantal.jpg",
+   "auteur": "Pom'",
+   "licence": "CC BY-SA 2.0"
+  },
   "notoriete": 35,
   "difficulte": 2
  },
