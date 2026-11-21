@@ -45,6 +45,7 @@ describe('calendrier', () => {
 	it('facile en début de semaine, expert le week-end (tant qu’il reste des cols du niveau)', () => {
 		const lundis = [], dimanches = [];
 		for (let n = 1; n <= 28; n++) {
+			if (n === 8) continue; // étape 8 : Ventoux imposé à la main (IMPOSES dans pipeline/calendrier.py)
 			const jour = new Date(`${dateDuNumero(n)}T12:00:00Z`).getUTCDay();
 			if (jour === 1) lundis.push(niveauDuNumero(n));
 			if (jour === 0) dimanches.push(niveauDuNumero(n));

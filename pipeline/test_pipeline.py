@@ -146,3 +146,13 @@ def test_verifier_recits():
     assert verifier_bloc("histoire", {**bon, "histoire": "À 3 000 m, franchi 36 fois."}, page)  # chiffre inventé
     assert verifier_bloc("histoire", {**bon, "histoire_extraits": ["Il atteint 2 500 mètres d'altitude."]}, page)  # extrait inventé
     assert verifier_bloc("histoire", {"histoire": "Du texte sans preuve."}, page)  # aucun extrait
+
+
+def test_imposer_echange_sans_perdre_de_col():
+    from calendrier import imposer
+
+    cal = {"premier_jour": "2026-11-15", "jours": ["a", "b", "c", "d"]}
+    assert imposer(cal, {2: "d"})["jours"] == ["a", "d", "c", "b"]
+    assert imposer(cal, {2: "b"})["jours"] == ["a", "b", "c", "d"]  # déjà en place : rien ne bouge
+    assert imposer(cal, {9: "d"})["jours"] == ["a", "b", "c", "d"]  # jour pas encore programmé : ignoré
+    assert imposer(cal, {1: "z"})["jours"] == ["z", "b", "c", "d"]  # col neuf : l'ancien sera reprogrammé à la suite

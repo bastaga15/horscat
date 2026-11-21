@@ -13,6 +13,10 @@ LANCEMENT = date(2026, 11, 20)  # à mettre au jour du lancement public (11/2026
 ARCHIVES = 5                    # étapes déjà jouables le jour du lancement
 NIVEAU_DU_JOUR = [1, 1, 2, 2, 2, 3, 3]  # lundi -> dimanche : facile en début de semaine, expert le week-end
 
+# Jours dont le col est choisi à la main : {numéro d'étape: id du col}. Le col imposé prend la place de celui qui y était (échange, rien n'est perdu).
+# Ne toucher qu'aux étapes que personne n'a encore jouées : cela change la réponse du jour.
+IMPOSES = {8: "mont-ventoux"}  # 2026-11-21 : le créateur veut le Ventoux pour le jour où il envoie le jeu à ses amis (étape 8 = 22/11)
+
 
 def melange(i):
     """Ordre stable mais sans logique visible (ni alphabétique, ni par massif)."""
@@ -37,6 +41,20 @@ def etendre(cal, cols):
     return {**cal, "jours": jours}
 
 
+def imposer(cal, imposes):
+    """Place les cols imposés. S'il était déjà programmé ailleurs, les deux jours s'échangent ; sinon l'ancien col redevient à programmer."""
+    jours = list(cal["jours"])
+    for n, i in imposes.items():
+        if n > len(jours):
+            continue
+        if i in jours:
+            k = jours.index(i)
+            jours[k], jours[n - 1] = jours[n - 1], jours[k]
+        else:
+            jours[n - 1] = i
+    return {**cal, "jours": jours}
+
+
 def ecrire(cols):
     premier = (LANCEMENT - timedelta(ARCHIVES)).isoformat()
     cal = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
@@ -44,7 +62,7 @@ def ecrire(cols):
         if cal:
             print(f"!! date de lancement changée ({cal['premier_jour']} -> {premier}) : calendrier refait. À ne faire qu'avant le lancement.")
         cal = {"premier_jour": premier, "jours": []}
-    cal = etendre(cal, cols)
+    cal = imposer(etendre(cal, cols), IMPOSES)
     OUT.write_text(json.dumps(cal, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     fin = date.fromisoformat(premier) + timedelta(len(cal["jours"]) - 1)
     print(f"calendrier : {len(cal['jours'])} étapes, du {premier} au {fin} -> {OUT}")

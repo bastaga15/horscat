@@ -438,6 +438,7 @@
 		<li><strong>Le gruppetto.</strong> Le massif est donné, quatre noms au choix, deux essais. Pas de stats, et pas de retour en classique sur l'étape.</li>
 		<li><strong>La voiture-balai.</strong> Tu peux monter dedans à tout moment : la réponse s'affiche, l'étape compte comme perdue.</li>
 	</ol>
+	<p class="contact">Un bug, une idée, un col à ajouter ? <a href="mailto:contact@horscat.fr">contact@horscat.fr</a></p>
 	<button popovertarget="regles" popovertargetaction="hide">Compris, on roule</button>
 </div>
 
@@ -995,6 +996,15 @@
 		font-size: 1.3rem;
 		line-height: 1.1;
 		color: var(--encre-douce);
+	}
+	#regles .contact {
+		margin-block-start: 4px;
+		font-size: 0.9rem;
+		color: var(--encre-douce);
+	}
+	#regles .contact a {
+		color: var(--bleu);
+		font-weight: 600;
 	}
 	#regles ol {
 		display: grid;
