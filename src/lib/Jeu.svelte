@@ -85,18 +85,14 @@
 		erreur = '';
 		confirmeAbandon = false;
 		if (m === 'facile' && !facile) appel('facile', {}).then((res) => res && (facile = res));
-		try {
-			localStorage.setItem('horscat:mode', m);
-		} catch {
-			/* stockage bloqué */
-		}
 	}
 
 	onMount(() => {
 		let m: Mode = 'classique';
 		try {
 			classiqueFerme = localStorage.getItem(cleFerme()) === '1';
-			if (classiqueFerme || localStorage.getItem('horscat:mode') === 'facile') m = 'facile';
+			// une carte jamais vue s'ouvre toujours en classique ; le gruppetto ne revient que s'il a déjà fermé le classique de cette carte
+			if (classiqueFerme) m = 'facile';
 		} catch {
 			/* stockage bloqué */
 		}
@@ -257,7 +253,7 @@
 	<header>
 		<a href="/" class="accueil"><img src="/logo.webp" alt="HorsCat, retour à l’étape du jour" width="520" height="440" /></a>
 		<nav class="tete-droite" aria-label="Navigation">
-			{#if !data.aujourdhui}<a class="lien" href="/">Étape du jour</a>{/if}
+			{#if !data.aujourdhui}<a class="lien sauf-mobile" href="/">Étape du jour</a>{/if}
 			<a class="lien" href="/archives">Étapes<span class="long">&nbsp;précédentes</span></a>
 			<button class="lien" popovertarget="regles">Règlement</button>
 			<div class="cartouche" class:archive={!data.aujourdhui}>
@@ -280,8 +276,8 @@
 			<dl class="chiffres">
 				<div><dt>Distance</dt><dd>{fmt(data.stats.km)} km</dd></div>
 				<div><dt>Dénivelé</dt><dd>{data.stats.dPlus} m</dd></div>
-				<div><dt>Pente moyenne</dt><dd>{fmt(data.stats.penteMoy)} %</dd></div>
-				<div><dt>Max sur 1 km</dt><dd>{fmt(data.stats.penteMax ?? 0)} %</dd></div>
+				<div><dt>Pente<span class="long">&nbsp;moyenne</span><span class="court">&nbsp;moy.</span></dt><dd>{fmt(data.stats.penteMoy)} %</dd></div>
+				<div><dt><span class="long">Max sur 1 km</span><span class="court">Max 1 km</span></dt><dd>{fmt(data.stats.penteMax ?? 0)} %</dd></div>
 			</dl>
 			{#if mode === 'facile' && facile && !revelation}
 				<!-- mode facile : le massif est donné d'entrée -->
@@ -313,25 +309,26 @@
 	<aside class="panneau">
 		{#if pret}
 			{#if !fini}
-				<div class="modes" role="group" aria-label="Mode de jeu">
-					<button aria-pressed={mode === 'classique'} onclick={() => charger('classique')} disabled={classiqueFerme}>Classique</button>
-					<button aria-pressed={mode === 'facile'} onclick={versFacile} class:confirme={confirmeFacile}>
-						{confirmeFacile ? 'Sûr ? Sans retour' : 'Gruppetto'}
-					</button>
-				</div>
-				{#if confirmeFacile}
-					<p class="avertissement" role="status">Le gruppetto montre 4 propositions : tu ne pourras plus courir cette étape en classique.</p>
-				{:else if classiqueFerme}
-					<p class="avertissement">Tu as vu les propositions : cette étape se court dans le gruppetto.</p>
-				{/if}
-
 				<section aria-label="Ton essai">
-					<p class="compteur">
-						<span>Essai {essais.length + 1} sur {max}</span>
-						<span aria-hidden="true">
-							{#each Array(max) as _, i (i)}<span class="pic" class:utilise={i < essais.length}>▲</span>{/each}
-						</span>
-					</p>
+					<div class="barre">
+						<div class="modes" role="group" aria-label="Mode de jeu">
+							<button aria-pressed={mode === 'classique'} onclick={() => charger('classique')} disabled={classiqueFerme}>Classique</button>
+							<button aria-pressed={mode === 'facile'} onclick={versFacile} class:confirme={confirmeFacile}>
+								{confirmeFacile ? 'Sûr ? Sans retour' : 'Gruppetto'}
+							</button>
+						</div>
+						{#if confirmeFacile}
+							<p class="avertissement" role="status">Le gruppetto montre 4 propositions : tu ne pourras plus courir cette étape en classique.</p>
+						{:else if classiqueFerme}
+							<p class="avertissement">Tu as vu les propositions : cette étape se court dans le gruppetto.</p>
+						{/if}
+						<p class="compteur">
+							<span>Essai {essais.length + 1} sur {max}</span>
+							<span aria-hidden="true">
+								{#each Array(max) as _, i (i)}<span class="pic" class:utilise={i < essais.length}>▲</span>{/each}
+							</span>
+						</p>
+					</div>
 
 					{#if mode === 'classique'}
 						<Recherche cols={data.cols} exclus={essais.map((e) => e.id)} desactive={envoi} onchoix={proposer} />
@@ -1055,6 +1052,147 @@
 		.fin {
 			flex: 1;
 			min-block-size: 0;
+		}
+	}
+
+	.court {
+		display: none;
+	}
+	.barre {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-block-end: 8px;
+	}
+	.barre .compteur {
+		margin: 0;
+	}
+
+	/* Téléphone, partie en cours : tout tient dans l'écran ; le profil prend la hauteur qui reste (au moins 150 px pour rester lisible, sinon la page défile).
+	 * L'écran de fin (photo, histoire) défile comme avant. Vérifié à 375×667, 375×812, 360×640 et 390×844. */
+	@media (max-width: 480px) {
+		.court {
+			display: inline;
+		}
+		.sauf-mobile {
+			display: none; /* le logo ramène déjà à l'étape du jour */
+		}
+		.ecran:not(.fini) {
+			min-block-size: 100dvh;
+			box-sizing: border-box;
+			grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+			gap: 8px;
+			padding: 6px 16px 8px;
+		}
+		.ecran:not(.fini) header img {
+			block-size: 56px;
+		}
+		.ecran:not(.fini) .tete-droite {
+			flex-wrap: nowrap;
+			gap: 0 10px;
+		}
+		.ecran:not(.fini) .lien {
+			min-block-size: 40px;
+			font-size: 0.95rem;
+		}
+		.ecran:not(.fini) .cartouche {
+			padding: 3px 8px;
+			box-shadow: 2px 2px 0 var(--encre);
+		}
+		.ecran:not(.fini) .numero {
+			font-size: 1.05rem;
+		}
+		.ecran:not(.fini) .date,
+		.ecran:not(.fini) .niveau {
+			font-size: 0.75rem;
+			line-height: 1.2;
+		}
+		.ecran:not(.fini) .planche {
+			min-block-size: min-content; /* « overflow: hidden » ramènerait le minimum automatique à 0 et rognerait la légende */
+		}
+		.ecran:not(.fini) .entete {
+			padding: 10px 14px 0;
+		}
+		.ecran:not(.fini) h1 {
+			font-size: 1.5rem;
+		}
+		.ecran:not(.fini) .chiffres {
+			grid-template-columns: repeat(4, auto);
+			justify-content: space-between;
+			gap: 0 8px;
+			margin-block-start: 6px;
+		}
+		.ecran:not(.fini) dt {
+			font-size: 0.7rem;
+		}
+		.ecran:not(.fini) dd {
+			font-size: 1.05rem;
+		}
+		.ecran:not(.fini) .zone-profil {
+			flex: 1 1 150px;
+			block-size: auto;
+			min-block-size: 150px;
+		}
+		.ecran:not(.fini) .legende {
+			gap: 2px 8px;
+			padding: 2px 14px 8px;
+			font-size: 0.7rem;
+		}
+		.ecran:not(.fini) .legende span {
+			inline-size: 12px;
+			block-size: 8px;
+		}
+		.ecran:not(.fini) .panneau {
+			gap: 8px;
+		}
+		.barre {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 4px 8px;
+			margin-block-end: 6px;
+		}
+		.barre .avertissement {
+			order: 3;
+			flex-basis: 100%;
+			margin: 0;
+		}
+		.barre .compteur {
+			font-size: 0.95rem;
+		}
+		.indices {
+			margin-block-start: 8px;
+		}
+		.indices-titre {
+			margin-block-end: 4px;
+			font-size: 0.9rem;
+		}
+		.indice {
+			min-block-size: 40px;
+			padding: 4px 12px;
+		}
+		.pied-jeu {
+			margin-block-start: 6px;
+		}
+		.abandon {
+			min-block-size: 40px;
+		}
+		.essais {
+			gap: 6px;
+		}
+		.essais li {
+			padding: 5px 10px;
+		}
+		.nom,
+		.dist {
+			font-size: 1rem;
+		}
+		.alt {
+			font-size: 0.85rem;
+		}
+		footer {
+			font-size: 0.72rem;
 		}
 	}
 

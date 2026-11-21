@@ -9,6 +9,7 @@ Jeu quotidien : deviner un col français à partir de son profil. Vue d'ensemble
 - Tableau de bord `/stats` : réservé au créateur, authentification HTTP Basic avec `STATS_MOT_DE_PASSE` (variable Vercel). Sans elle, 404 en ligne ; en développement il s'ouvre avec des chiffres fictifs si la base manque. Ne jamais le lier depuis le jeu.
 - Statistiques de jeu : `POST /api/evenement` → table `evenements` (Neon), **sans identifiant, cookie ni IP**. Toute nouvelle colonne se vérifie avec : « peut-on reconnaître ou suivre un joueur ? ». Les mentions légales décrivent ce qui est envoyé. Requêtes de lecture dans `docs/STATS.md`.
 - **Sur ordinateur, tout tient dans un écran sans défiler** (dès 960×600 : profil à gauche, jeu à droite). Toute modification de la page se vérifie à 1366×650 (portable + barre du navigateur) : `document.documentElement.scrollHeight - innerHeight` doit rester à 0.
+- **Sur téléphone, la partie en cours tient dans l'écran** (375×667 au départ, 375×812 avec deux essais) : le profil prend la hauteur qui reste, sans descendre sous 150 px. L'écran de fin défile. Se vérifie avec `scrollHeight - innerHeight`.
 - **Le profil est la vitrine** : c'est lui qui est partagé. Toute modification de `ProfilCol.svelte` se vérifie à l'œil, sur bureau et à 375 px de large (voir « Vérifier visuellement »).
 
 ## Données

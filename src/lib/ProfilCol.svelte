@@ -17,7 +17,7 @@
 	let hauteur = $state(0);
 
 	const W = $derived(largeur);
-	const H = $derived(remplir ? Math.max(hauteur, 200) : Math.round(Math.min(Math.max(W * 0.56, 240), 440)));
+	const H = $derived(remplir ? Math.max(hauteur, 150) : Math.round(Math.min(Math.max(W * 0.56, 240), 440)));
 	const marge = { g: 46, d: 16, h: 40, b: 30 };
 
 	const km = $derived(kmTotal(profil));
@@ -150,7 +150,7 @@
 	.profil.remplir {
 		position: relative;
 		block-size: 100%;
-		min-block-size: 200px;
+		min-block-size: 150px;
 	}
 	.profil.remplir svg {
 		position: absolute;
