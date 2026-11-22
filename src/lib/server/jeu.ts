@@ -14,7 +14,7 @@ export type Mode = 'classique' | 'facile';
 
 /** Indices au choix. Le coût (en points) suit ce que l'indice dévoile : le départ désigne presque le col. */
 export const INDICES: { cle: string; libelle: string; cout: number; valeur: (c: Col) => string }[] = [
-	{ cle: 'difficulte', libelle: 'Difficulté', cout: 10, valeur: (c) => (c.categorie === 'HC' ? 'Hors catégorie' : `${c.categorie}${c.categorie === '1' ? 're' : 'e'} catégorie`) },
+	{ cle: 'difficulte', libelle: 'Difficulté', cout: 10, valeur: (c) => (c.categorie === 'HC' ? 'Hors catégorie' : c.categorie === '?' ? 'Pas classé au Tour' : `${c.categorie}${c.categorie === '1' ? 're' : 'e'} catégorie`) },
 	{ cle: 'massif', libelle: 'Massif', cout: 15, valeur: (c) => c.massif },
 	{ cle: 'sommet', libelle: 'Altitude', cout: 20, valeur: (c) => `${Math.round(c.altitude)} m` },
 	{ cle: 'depart', libelle: 'Départ', cout: 40, valeur: (c) => c.versant.depart.replace(/ \(.*\)$/, '') }

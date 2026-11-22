@@ -1449,5 +1449,38 @@
    "Le Tour de France a emprunté ce col, classé 2e catégorie, lors de la 15e étape du Tour de France 2002 entre Vaison-la-Romaine et les Deux Alpes.",
    "C'est le Belge Axel Merckx qui est passé en tête au sommet."
   ]
+ },
+ "col-de-la-gineste": {
+  "histoire": "Entre Marseille et Cassis, la Gineste traverse le massif des Calanques de Marseille. Trois grandes épreuves la prennent : la course à pied Marseille-Cassis, le Grand Prix La Marseillaise (cyclisme professionnel) et les bosses du 13, une cyclosportive.",
+  "histoire_extraits": [
+   "reliant Marseille et Cassis en traversant le massif des Calanques de Marseille.",
+   "Il est emprunté par trois manifestations sportives majeures : la course pédestre Marseille-Cassis, la course cycliste professionnelle du Grand Prix La Marseillaise et l'épreuve cyclosportive des bosses du 13."
+  ]
+ },
+ "montagne-de-lure": {
+  "histoire": "Le petit frère du Ventoux : même formation géologique, une crête de 42 kilomètres de long qui culmine au signal de Lure, à 1 825 mètres. Paris-Nice y a posé une arrivée le 13 mars 2009 (6e étape), puis y est revenu le 8 mars 2013.",
+  "histoire_extraits": [
+   "Elle appartient à la même formation géologique que le plateau d'Albion, qu'elle jouxte, et le mont Ventoux.",
+   "Elle s'étire sur 42 kilomètres de longueur et culmine au signal de Lure (1 825 mètres).",
+   "Le 13 mars 2009, la montagne de Lure a accueilli l'arrivée de la 6e étape de Paris-Nice 2009.",
+   "Le 8 mars 2013, le Paris-Nice a fait à nouveau étape à la montagne de Lure."
+  ],
+  "anecdote": "Dès 1943, René Char, chef du service action-parachutage des FFI, y installe des lieux de largage pour le matériel de guerre des avions alliés.",
+  "anecdote_extraits": [
+   "dès 1943, avec la mise en place ici par René Char, chef du service action-parachutage des FFI, des lieux de largage pour le matériel de guerre des avions alliés."
+  ]
+ },
+ "col-du-stelvio": {
+  "histoire": "1953, première fois au Giro. Le Stelvio voit l'un des derniers grands exploits de Fausto Coppi : à trente-quatre ans, dans l'avant-dernière étape, il décroche le leader Hugo Koblet, conquiert le maillot rose et gagne son cinquième et dernier Giro. Plus haut col routier des Alpes italiennes : 2 758 mètres.",
+  "histoire_extraits": [
+   "Le col est entré dans le monde du cyclisme en 1953, lorsqu'il a été inclus pour la première fois au Giro d'Italia.",
+   "le Stelvio a été le théâtre d'un des derniers grands exploits de Fausto Coppi : dans l'avant-dernière étape, de Bolzano à Bormio, le champion de trente-quatre ans a décroché le leader du classement, le Suisse Hugo Koblet, a conquis le maillot rose et a remporté son cinquième et dernier Giro",
+   "est le plus haut col routier des Alpes italiennes avec 2 758 mètres d'altitude."
+  ],
+  "anecdote": "La route compte quatre-vingt-huit virages en lacets, dont quarante-huit côté tyrolien et quarante côté lombard. Vers la fin août, le col est fermé aux véhicules motorisés pendant une journée et escaladé par 8 000 cyclistes.",
+  "anecdote_extraits": [
+   "La route compte quatre-vingt-huit virages en lacets, dont quarante-huit du côté tyrolien et quarante du côté lombard.",
+   "Chaque année vers la fin août, lors du Stelvio Bike Day, le col est fermé aux véhicules motorisés pendant une journée et il est escaladé par 8 000 cyclistes."
+  ]
  }
 }

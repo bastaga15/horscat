@@ -60,6 +60,16 @@ CORRECTIONS = {                     # chiffres Wikipédia faux, remplacés par d
     "col du Berthiand": {"km": 6.4, "pente_moy": 7.7},
     "Planche des Belles Filles": {"altitude": 1148},  # arrivée « Super Planche »
 }
+# Cols hors des listes du Tour (clins d'œil du créateur, 11/2026) : ajoutés à la fin, difficulté imposée, jamais comptés dans la notoriété des autres.
+# `alti_brouter` : pas d'altimétrie IGN hors de France, on prend l'altitude du tracé BRouter (SRTM), plus lisse mais suffisante.
+COLS_MANUELS = {
+    "col de la Gineste": {"page": "Col de la Gineste", "massif": "Alpes", "departement": "Bouches-du-Rhône", "difficulte": 3,
+                          "versant": {"depart": "Marseille", "km": 5.0, "pente_moy": 4.5, "pente_max": 6.0}},  # chiffres Wikipédia
+    "Montagne de Lure": {"page": "Montagne de Lure", "massif": "Alpes", "departement": "Alpes-de-Haute-Provence", "difficulte": 3,
+                         "versant": {"depart": "Saint-Étienne-les-Orgues", "km": None, "pente_moy": None, "pente_max": None}},  # versant sud, tout le tracé
+    "col du Stelvio": {"page": "Col du Stelvio", "massif": "Alpes", "departement": "Lombardie", "difficulte": 1,
+                       "versant": {"depart": "Prato allo Stelvio", "km": 24.3, "pente_moy": 7.4, "pente_max": 14.0, "alti_brouter": True}},
+}
 NON_FRANCE = {"Andorre", "Catalogne", "Aragon", "Navarre", "Vaud", "Valais", "Fribourg", "Lombardie"}  # territoire de la liste Wikipédia : le jeu ne porte que sur des cols français (Piémont et Italie restent : cols frontières comme Agnel)
 PENTE_MIN = 5.0                     # % moyen minimum pour qu'un profil soit reconnaissable
 TOLERANCE = 0.10                    # écart max avec Wikipédia avant signalement
@@ -83,15 +93,15 @@ def _cached_json(key, fetch):
     return data
 
 
-def brouter(start, end):
-    """Tracé vélo (lon, lat) de start à end."""
+def brouter(start, end, avec_alt=False):
+    """Tracé vélo (lon, lat) de start à end ; avec `avec_alt`, (lon, lat, altitude SRTM)."""
     def fetch():
         r = requests.get("https://brouter.de/brouter", headers=UA, timeout=60, params={
             "lonlats": f"{start[0]:.5f},{start[1]:.5f}|{end[0]:.5f},{end[1]:.5f}",
             "profile": "fastbike", "alternativeidx": 0, "format": "geojson"})
         r.raise_for_status()
-        return [c[:2] for c in r.json()["features"][0]["geometry"]["coordinates"]]
-    return _cached_json(f"brouter/{start[0]:.4f}_{start[1]:.4f}_{end[0]:.4f}_{end[1]:.4f}", fetch)
+        return [c if avec_alt else c[:2] for c in r.json()["features"][0]["geometry"]["coordinates"]]
+    return _cached_json(f"brouter/{'alt_' if avec_alt else ''}{start[0]:.4f}_{start[1]:.4f}_{end[0]:.4f}_{end[1]:.4f}", fetch)
 
 
 def osm_ways(ids):
@@ -127,7 +137,7 @@ def resample(line, step=STEP):
         d = hav(a, b)
         while d > 0 and acc + d >= nxt:
             t = (nxt - acc) / d
-            out.append([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])])
+            out.append([x + t * (y - x) for x, y in zip(a, b)])  # lon, lat (et altitude si présente)
             nxt += step
         acc += d
     if hav(out[-1], line[-1]) > 1:
@@ -214,6 +224,16 @@ def candidats(complet):
             if "altitude" in corr:
                 ib = {**ib, "altitude": corr["altitude"]}
             yield {**c, "titre": titre, "infobox": ib, "versant": v}
+
+
+def manuels():
+    """Les cols de COLS_MANUELS, au même format que `candidats` (pas de passage au Tour : total 0)."""
+    for nom, m in COLS_MANUELS.items():
+        titre, texte = wiki.wikitext(m["page"])
+        ib = wiki.parse_infobox(texte)
+        yield {"nom": nom, "page": m["page"], "titre": titre, "massif": m["massif"], "departement": m["departement"],
+               "categories": "HC" if nom == "col du Stelvio" else "", "total": 0, "annees": [],
+               "infobox": ib, "versant": m["versant"], "difficulte": m["difficulte"]}
 
 
 # Les Alpes en deux zones : « Alpes » seul rangeait le Ventoux avec les géants savoyards, et une zone
@@ -311,14 +331,14 @@ def construire(c):
         route = osm_ways(v["osm_ways"])
         route = chain([brouter(depart, route[0]), route])
     else:
-        route = brouter(depart, sommet)
+        route = brouter(depart, sommet, v.get("alti_brouter", False))
     line = resample(route, 10)
     # garder les N derniers km (N = longueur de référence) : la ville de départ est souvent avant le pied
     n = int(v["km"] * 1000 / 10) if v["km"] else len(line) - 1
     if len(line) - 1 < n * (1 - TOLERANCE):
         return None, f"tracé trop court ({(len(line) - 1) / 100:.1f} km < {v['km']} km)"
     pts = resample(line[-n - 1:])
-    brut = ign(pts)
+    brut = [p[2] for p in pts] if v.get("alti_brouter") else ign(pts)
     if min(brut) < -1000:  # -99999 : point sans altimétrie IGN, donc hors de France
         return None, "hors de France : pas d'altimétrie IGN"
     z, corriges = despike([round(e, 1) for e in brut])
@@ -394,7 +414,15 @@ def main():
                 compte[c["massif"]] += 1
             if alerte:
                 probs.append((col["nom"], alerte))
-    noter_difficulte(cols)
+    noter_difficulte(cols)  # avant les cols manuels : leur ajout ne doit pas déplacer les autres d'un niveau
+    for c in manuels():
+        try:
+            col, alerte = construire(c)
+        except requests.RequestException as e:
+            col, alerte = None, f"erreur réseau : {e}"
+        print(f"{'OK ' if col and not alerte else '!! '}manuel {c['titre']:<28} {alerte or ''}")
+        if col:
+            cols.append({**col, "notoriete": 0, "difficulte": c["difficulte"]})
     choisir_photos(cols)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(cols, ensure_ascii=False, indent=1), encoding="utf-8")

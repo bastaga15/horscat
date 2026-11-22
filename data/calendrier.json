@@ -14,9 +14,9 @@
   "col-de-la-croix-saint-robert",
   "col-de-port",
   "col-de-la-bonette",
-  "col-d-entremont",
-  "col-des-tres-vents",
-  "port-de-lers",
+  "montagne-de-lure",
+  "col-de-la-gineste",
+  "col-du-stelvio",
   "port-de-pailheres",
   "col-de-l-illon",
   "col-de-la-ramaz",
@@ -103,6 +103,9 @@
   "col-de-pisseloup",
   "col-de-la-croix-de-la-serra",
   "col-des-chevreres",
-  "col-de-macuegne"
+  "col-de-macuegne",
+  "port-de-lers",
+  "col-d-entremont",
+  "col-des-tres-vents"
  ]
 }
