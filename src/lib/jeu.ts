@@ -111,7 +111,7 @@ export type Revelation = {
 	photo: Photo | null;
 	histoire: string | null;
 	anecdote: string | null;
-	lien: { url: string; texte: string } | null; // lien externe choisi par le créateur (ex. résumé vidéo d'une étape)
+	lien: { url: string; texte: string; image: string | null } | null; // lien externe choisi par le créateur (ex. résumé vidéo d'une étape), avec sa vignette si c'est une vidéo YouTube
 	clinDoeil: string | null;
 };
 

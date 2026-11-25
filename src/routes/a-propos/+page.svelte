@@ -40,7 +40,7 @@
 				<strong>Le gruppetto.</strong> Un mode plus facile : le massif est donné et tu choisis parmi quatre noms.
 			</li>
 		</ul>
-		<p>Une fois le col trouvé, tu découvres sa photo, son histoire et une anecdote sur son passage dans le Tour de France.</p>
+		<p>Une fois le col trouvé, tu découvres sa photo, son « rétro-pédalage » (son histoire, souvent liée au Tour de France) et sa « Radio-Tour » (une anecdote).</p>
 	</section>
 
 	<section>

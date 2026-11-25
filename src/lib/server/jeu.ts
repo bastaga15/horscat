@@ -1,7 +1,7 @@
 /** Règles du jeu côté serveur : calendrier, indices, mode facile, révélation. Rien ici ne doit partir tel quel au client. */
 import { error } from '@sveltejs/kit';
 import CALENDRIER from '../../../data/calendrier.json';
-import { COLS, CLINS_DOEIL, RECITS, type Col } from './cols.ts';
+import { COLS, CLINS_DOEIL, RECITS, vignette, type Col } from './cols.ts';
 
 const PAR_ID = new Map(COLS.map((c) => [c.id, c]));
 
@@ -129,7 +129,7 @@ export function revelation(col: Col) {
 		photo: col.photo,
 		histoire: RECITS[col.id]?.histoire ?? null,
 		anecdote: RECITS[col.id]?.anecdote ?? null,
-		lien: RECITS[col.id]?.lien ?? null,
+		lien: RECITS[col.id]?.lien ? { ...RECITS[col.id].lien!, image: vignette(RECITS[col.id].lien!.url) } : null,
 		clinDoeil: CLINS_DOEIL[col.id] ?? null
 	};
 }

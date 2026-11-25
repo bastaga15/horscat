@@ -1,5 +1,5 @@
 <!--
-	Carte de la révélation : la plus belle photo du col en grand, puis son histoire et une anecdote.
+	Carte de la révélation : la plus belle photo du col en grand, puis « Le rétro-pédalage » (son histoire) et « Radio-Tour » (une anecdote).
 	`remplir` (ordinateur seulement) : la carte prend la hauteur restante. Les textes ne défilent jamais : ils gardent toute leur place, la photo se tasse en bandeau (voire disparaît) quand l'écran est bas.
 -->
 <script lang="ts">
@@ -7,6 +7,13 @@
 
 	type Props = { col: Revelation; remplir?: boolean };
 	let { col, remplir = false }: Props = $props();
+
+	// Radio-Tour : une ligne par puce, « • Titre : texte » ; le titre passe en gras
+	const puces = (t: string) =>
+		t.split('\n').map((l) => {
+			const m = /^• (.+?) : (.*)$/.exec(l.trim());
+			return m ? { titre: m[1], texte: m[2] } : { titre: '', texte: l.replace(/^• /, '') };
+		});
 
 	// espace insécable avant les unités : « 7,4 % » ne se coupe pas en fin de ligne
 	const insecable = (t: string) => t.replace(/(\d) (%|km|m)(?=[\s.,;:)!?]|$)/g, '$1 $2');
@@ -36,17 +43,27 @@
 	<div class="textes">
 		{#if col.histoire}
 			<section>
-				<h3>Un peu d'histoire</h3>
+				<h3>Le rétro-pédalage</h3>
 				<p>{insecable(col.histoire)}</p>
 			</section>
 		{/if}
 		{#if col.lien}
-			<p class="video"><a href={col.lien.url} target="_blank" rel="noopener noreferrer">▶ {col.lien.texte}</a></p>
+			<a class="video" href={col.lien.url} target="_blank" rel="noopener noreferrer">
+				<span class="vignette" class:sans-image={!col.lien.image}>
+					{#if col.lien.image}<img src={col.lien.image} alt="" loading="lazy" width="320" height="180" />{/if}
+					<span class="lecture" aria-hidden="true"></span>
+				</span>
+				<span class="video-texte">{col.lien.texte}<span class="sr-only"> (vidéo, nouvel onglet)</span></span>
+			</a>
 		{/if}
 		{#if col.anecdote}
 			<section>
-				<h3>Le savais-tu ?</h3>
-				<p>{insecable(col.anecdote)}</p>
+				<h3>Radio-Tour</h3>
+				<ul class="puces">
+					{#each puces(col.anecdote) as p, i (i)}
+						<li>{#if p.titre}<strong>{p.titre} :</strong>{' '}{/if}{insecable(p.texte)}</li>
+					{/each}
+				</ul>
 			</section>
 		{/if}
 		{#if col.clinDoeil}
@@ -57,13 +74,76 @@
 </article>
 
 <style>
+	/* lien vidéo : vignette 16/9 avec bouton lecture, puis le texte du créateur */
 	.video {
-		margin: 0;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 6px 12px 6px 6px;
+		color: var(--encre);
+		text-decoration: none;
+		background: var(--papier-fonce);
+		border: 1.5px solid var(--encre);
+		border-radius: var(--rayon);
 	}
-	.video a {
-		font-weight: 700;
-		color: var(--bleu);
+	.video:hover .video-texte {
+		text-decoration: underline;
 		text-underline-offset: 3px;
+	}
+	.video:focus-visible {
+		outline: 3px solid var(--bleu);
+		outline-offset: 2px;
+	}
+	.vignette {
+		position: relative;
+		flex: none;
+		display: grid;
+		place-items: center;
+		inline-size: 104px;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background: var(--encre);
+		border-radius: calc(var(--rayon) - 3px);
+	}
+	.vignette img {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+	}
+	.lecture {
+		position: relative;
+		inline-size: 32px;
+		aspect-ratio: 1;
+		background: oklch(0.2 0.02 60 / 0.75);
+		border-radius: 50%;
+		transition: transform 0.15s;
+	}
+	.lecture::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		inline-size: 0;
+		block-size: 0;
+		border-block: 7px solid transparent;
+		border-inline-start: 11px solid var(--jaune);
+		translate: 2px 0;
+	}
+	.video:hover .lecture {
+		transform: scale(1.1);
+	}
+	.video-texte {
+		display: grid;
+		gap: 2px;
+		font-weight: 700;
+		line-height: 1.25;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.lecture {
+			transition: none;
+		}
 	}
 	.carte {
 		display: flex;
@@ -142,10 +222,18 @@
 		letter-spacing: 0.04em;
 		color: var(--encre-douce);
 	}
-	.textes p {
+	.textes p,
+	.puces li {
 		margin: 0;
 		line-height: 1.45;
 		max-inline-size: 65ch;
+	}
+	.puces {
+		display: grid;
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 	.ps {
 		font-family: 'Caveat', cursive;
@@ -161,7 +249,7 @@
 	 * Les textes passent d'abord (pas de zone qui défile) ; la photo prend ce qui reste, en bandeau si l'écran est bas. */
 	@media (min-width: 960px) and (min-height: 600px) {
 		.carte.remplir {
-			flex: 1;
+			grid-area: carte; /* case de la grille de l'écran de fin (Jeu.svelte) */
 			min-block-size: 0;
 		}
 		.remplir .photo {
@@ -179,13 +267,22 @@
 			gap: 8px;
 			padding: 10px 14px 12px;
 		}
-		.remplir .textes p {
+		.remplir .textes p,
+		.remplir .puces li {
 			font-size: 0.92rem;
 			line-height: 1.35;
 			max-inline-size: none;
 		}
 		.remplir h3 {
 			font-size: 0.78rem;
+		}
+	}
+	/* écran très bas : encore un cran plus serré, les textes longs (1 000 caractères) tiennent à 1366×650 */
+	@media (min-width: 960px) and (min-height: 600px) and (max-height: 700px) {
+		.remplir .textes p,
+		.remplir .puces li {
+			font-size: 0.88rem;
+			line-height: 1.3;
 		}
 	}
 </style>

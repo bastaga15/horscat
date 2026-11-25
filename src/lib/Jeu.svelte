@@ -11,7 +11,6 @@
 		carre,
 		chargerPartie,
 		chargerStats,
-		effacerPartie,
 		enregistrerFin,
 		envoyerEvenement,
 		points,
@@ -87,6 +86,22 @@
 		erreur = '';
 		confirmeAbandon = false;
 		if (m === 'facile' && !facile) appel('facile', {}).then((res) => res && (facile = res));
+		if (p.revelation) rafraichirRevelation(m);
+	}
+
+	/** Partie déjà finie : la révélation gardée dans le navigateur date de la fin de partie. On la redemande pour avoir
+	 * les textes, la photo et le lien du moment. /api/abandon ne fait que la renvoyer, sans rien enregistrer. */
+	async function rafraichirRevelation(m: Mode) {
+		try {
+			const r = await fetch('/api/abandon', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ numero: data.numero }) });
+			const res = r.ok ? await r.json() : null;
+			if (res?.revelation && mode === m && revelation) {
+				revelation = res.revelation;
+				sauver();
+			}
+		} catch {
+			/* hors ligne : on garde la révélation enregistrée */
+		}
 	}
 
 	onMount(() => {
@@ -165,13 +180,6 @@
 		});
 	}
 
-	function rejouer() {
-		effacerPartie(data.numero, mode);
-		essais = [];
-		bonus = [];
-		revelation = null;
-		erreur = '';
-	}
 
 	async function proposer(c: { id: string }) {
 		commencer();
@@ -419,13 +427,16 @@
 						</p>
 						<div class="actions">
 							<button class="partager" onclick={partager}>{copie ? 'Copié, colle-le à tes potes !' : 'Partager mon score'}</button>
-							<button class="rejouer" onclick={rejouer}>Rejouer</button>
+							<a class="rejouer" href="/archives">Rejouer</a>
 						</div>
 						<p class="prochain">
 							<span>{#if data.aujourdhui}Prochaine étape dans <strong>{hms(resteMs)}</strong>{:else}Étape passée : ne compte pas dans tes stats.{/if}</span>
 							{#if stats && stats.jouees}
 								<span class="stats-ligne">
-									{stats.jouees} partie{stats.jouees > 1 ? 's' : ''} · {Math.round((stats.gagnees / stats.jouees) * 100)} % · {stats.serie} jour{stats.serie > 1 ? 's' : ''} en jaune · record {stats.meilleureSerie}
+									<span><strong>{stats.jouees}</strong> partie{stats.jouees > 1 ? 's' : ''}</span>
+									<span><strong>{Math.round((stats.gagnees / stats.jouees) * 100)} %</strong> de trouvés</span>
+									<span><strong>{stats.serie}</strong> jour{stats.serie > 1 ? 's' : ''} en jaune</span>
+									<span>record <strong>{stats.meilleureSerie}</strong></span>
 								</span>
 							{/if}
 						</p>
@@ -946,10 +957,13 @@
 		box-shadow: 1px 1px 0 var(--encre);
 	}
 	.rejouer {
+		display: inline-flex;
+		align-items: center;
 		min-block-size: 48px;
 		padding: 0 16px;
 		font-weight: 700;
 		color: var(--encre);
+		text-decoration: none;
 		background: none;
 		border: 1.5px solid var(--encre);
 		border-radius: var(--rayon);
@@ -968,7 +982,13 @@
 		color: var(--encre);
 	}
 	.stats-ligne {
-		color: var(--discret);
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 2px 14px;
+		color: var(--encre-douce);
+	}
+	.stats-ligne span {
+		white-space: nowrap;
 	}
 
 	footer {
@@ -1058,15 +1078,22 @@
 			gap: 12px 28px;
 			padding: 10px 32px 10px;
 		}
-		/* à la révélation, la photo et l'histoire du col prennent plus de place */
+		/* À la révélation : le résumé (score, partage) passe sous le profil, la photo et les textes du col ont toute la droite.
+		 * .panneau et .fin s'effacent (display: contents) : le résumé et la carte du col deviennent des cases de la grille.
+		 * Hauteur minimale plutôt que fixe : si les textes ne tiennent vraiment pas (petite fenêtre, très long texte), la page défile au lieu de les couper. */
 		.ecran.fini {
-			grid-template-columns: minmax(0, 1.2fr) minmax(400px, 1fr);
+			block-size: auto;
+			min-block-size: 100dvh;
+			grid-template-columns: minmax(0, 1fr) minmax(440px, 1fr);
+			grid-template-rows: auto minmax(0, 1fr) auto auto;
+			grid-template-areas: 'tete tete' 'planche carte' 'resume carte' 'pied pied';
 		}
-		/* petite fenêtre : colonnes égales, pour que les textes de la révélation tiennent sans défiler */
-		@media (max-width: 1100px) {
-			.ecran.fini {
-				grid-template-columns: minmax(0, 1fr) minmax(440px, 1fr);
-			}
+		.ecran.fini .panneau,
+		.ecran.fini .fin {
+			display: contents;
+		}
+		.resume {
+			grid-area: resume;
 		}
 		header img {
 			block-size: 72px;
@@ -1091,6 +1118,34 @@
 
 	/* écran bas : le résumé se tasse pour laisser la place aux textes de la révélation */
 	@media (min-width: 960px) and (min-height: 600px) and (max-height: 700px) {
+		/* le résumé est sous le profil : l'en-tête du col se tasse pour laisser de la hauteur au profil */
+		.ecran.fini {
+			row-gap: 8px;
+		}
+		.ecran.fini header img {
+			block-size: 60px;
+		}
+		.ecran.fini h1 {
+			font-size: 1.7rem;
+		}
+		.ecran.fini .sous-titre {
+			margin-block: 2px 0;
+		}
+		.ecran.fini .chiffres {
+			margin-block-start: 6px;
+		}
+		.ecran.fini dd {
+			font-size: 1.1rem;
+		}
+		.ecran.fini .legende {
+			padding-block: 4px 6px;
+		}
+		.ecran.fini .stats-ligne {
+			display: none; /* série et record restent sur la page des étapes précédentes */
+		}
+		.ecran.fini .titre-fin h2 {
+			font-size: 1.35rem;
+		}
 		.fin {
 			gap: 10px;
 		}

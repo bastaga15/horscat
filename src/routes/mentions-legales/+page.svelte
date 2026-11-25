@@ -59,7 +59,7 @@
 			<li>Tracés : © les contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), calculés avec <a href="https://brouter.de">BRouter</a>.</li>
 			<li>Altitudes : RGE ALTI © <a href="https://geoservices.ign.fr">IGN</a> (Licence Ouverte Etalab 2.0).</li>
 			<li>
-				Liste des cols, histoires et anecdotes : rédigées à partir de <a href="https://fr.wikipedia.org">Wikipédia</a>
+				Liste des cols, rétro-pédalages et Radio-Tour : rédigés à partir de <a href="https://fr.wikipedia.org">Wikipédia</a>
 				(<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>), réutilisables sous la même licence.
 			</li>
 			<li>Photos : <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, auteur et licence indiqués sur chaque photo.</li>
