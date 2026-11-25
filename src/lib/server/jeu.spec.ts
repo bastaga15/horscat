@@ -44,8 +44,8 @@ describe('calendrier', () => {
 
 	it('facile en début de semaine, expert le week-end (tant qu’il reste des cols du niveau)', () => {
 		const lundis = [], dimanches = [];
-		for (let n = 1; n <= 28; n++) {
-			if (n === 8) continue; // étape 8 : Ventoux imposé à la main (IMPOSES dans pipeline/calendrier.py)
+		// dès l'étape 12 : les étapes 1 à 11 ont été jouées avant le décalage du calendrier de 3 jours (25/11/2026)
+		for (let n = 12; n <= 40; n++) {
 			const jour = new Date(`${dateDuNumero(n)}T12:00:00Z`).getUTCDay();
 			if (jour === 1) lundis.push(niveauDuNumero(n));
 			if (jour === 0) dimanches.push(niveauDuNumero(n));

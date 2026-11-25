@@ -67,8 +67,9 @@ COLS_MANUELS = {
                           "versant": {"depart": "Marseille", "km": 5.0, "pente_moy": 4.5, "pente_max": 6.0}},  # chiffres Wikipédia
     "Montagne de Lure": {"page": "Montagne de Lure", "massif": "Alpes", "departement": "Alpes-de-Haute-Provence", "difficulte": 3,
                          "versant": {"depart": "Saint-Étienne-les-Orgues", "km": None, "pente_moy": None, "pente_max": None}},  # versant sud, tout le tracé
-    "col du Stelvio": {"page": "Col du Stelvio", "massif": "Alpes", "departement": "Lombardie", "difficulte": 1,
-                       "versant": {"depart": "Prato allo Stelvio", "km": 24.3, "pente_moy": 7.4, "pente_max": 14.0, "alti_brouter": True}},
+    # 2026-11-25 : Stelvio retiré pour le moment, à la demande du créateur (hors de France, change la physionomie du jeu). Pour le remettre, décommenter :
+    # "col du Stelvio": {"page": "Col du Stelvio", "massif": "Alpes", "departement": "Lombardie", "difficulte": 1,
+    #                    "versant": {"depart": "Prato allo Stelvio", "km": 24.3, "pente_moy": 7.4, "pente_max": 14.0, "alti_brouter": True}},
 }
 NON_FRANCE = {"Andorre", "Catalogne", "Aragon", "Navarre", "Vaud", "Valais", "Fribourg", "Lombardie"}  # territoire de la liste Wikipédia : le jeu ne porte que sur des cols français (Piémont et Italie restent : cols frontières comme Agnel)
 PENTE_MIN = 5.0                     # % moyen minimum pour qu'un profil soit reconnaissable

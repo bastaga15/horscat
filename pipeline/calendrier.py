@@ -9,15 +9,17 @@ from datetime import date, timedelta
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "calendrier.json"
-LANCEMENT = date(2026, 11, 20)  # à mettre au jour du lancement public (11/2026 : provisoire)
-ARCHIVES = 5                    # étapes déjà jouables le jour du lancement
+LANCEMENT = date(2026, 11, 25)  # lancement public. 2026-11-25 : décalé de 3 jours à la demande du créateur (une semaine d'archives ce soir), même ordre des cols
+ARCHIVES = 7                    # étapes déjà jouables le jour du lancement
 NIVEAU_DU_JOUR = [1, 1, 2, 2, 2, 3, 3]  # lundi -> dimanche : facile en début de semaine, expert le week-end
 
 # Jours dont le col est choisi à la main : {numéro d'étape: id du col}. Le col imposé prend la place de celui qui y était (échange, rien n'est perdu).
 # Ne toucher qu'aux étapes que personne n'a encore jouées : cela change la réponse du jour.
 IMPOSES = {
     8: "mont-ventoux",  # 2026-11-21 : le créateur veut le Ventoux pour le jour où il envoie le jeu à ses amis (étape 8 = 22/11)
-    14: "montagne-de-lure", 15: "col-de-la-gineste", 16: "col-du-stelvio",  # 2026-11-22 : ses cols à lui (samedi et dimanche : experts ; lundi : le Stelvio, connu)
+    18: "montagne-de-lure", 19: "col-de-la-gineste",  # 2026-11-22 : ses cols à lui, un samedi et un dimanche (experts). 2026-11-25 : 14/15 -> 18/19 après le décalage de 3 jours
+    # 2026-11-25 : le Stelvio est retiré du jeu pour le moment (demande du créateur) ; le col de Lers a pris sa place.
+    # Même jour : calendrier décalé de 3 jours (LANCEMENT) ; dès l'étape 12, les cols ont été réordonnés à l'intérieur de chaque semaine pour garder le rythme facile/expert
 }
 
 
