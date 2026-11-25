@@ -36,8 +36,7 @@
 		</nav>
 	</header>
 	<p class="aide">
-		Clique une photo pour la retenir (écrit dans <code>data/photos.json</code>). Une fois tes choix faits, « Appliquer » relance le pipeline (une vingtaine de secondes). Pour un texte à changer, dis-le à Claude : les
-		textes passent par un vérificateur.
+		Clique une photo pour la retenir (écrit dans <code>data/photos.json</code>). Une fois tes choix faits, « Appliquer » relance le pipeline (une vingtaine de secondes). Pour un texte à changer, dis-le à Claude.
 	</p>
 
 	<div class="barre" class:alerte={modifie}>
@@ -57,8 +56,8 @@
 
 			<div class="colonnes">
 				<div class="textes">
-					{#if e.histoire}<p><strong>Histoire.</strong> {e.histoire}</p>{:else}<p class="manque">Pas d'histoire.</p>{/if}
-					{#if e.anecdote}<p><strong>Le savais-tu ?</strong> {e.anecdote}</p>{:else}<p class="manque">Pas d'anecdote.</p>{/if}
+					{#if e.histoire}<p><strong>Le rétro-pédalage.</strong> {e.histoire}</p>{:else}<p class="manque">Pas de rétro-pédalage.</p>{/if}
+					{#if e.anecdote}<p style:white-space="pre-line"><strong>Radio-Tour.</strong> {e.anecdote}</p>{:else}<p class="manque">Pas de Radio-Tour.</p>{/if}
 					{#if e.clin}<p><strong>Clin d'œil.</strong> {e.clin}</p>{/if}
 					<p class="liens"><a href={e.source} target="_blank" rel="noopener">Page Wikipédia</a></p>
 				</div>

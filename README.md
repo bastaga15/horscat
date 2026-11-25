@@ -42,7 +42,7 @@ python -m pytest       # tests du pipeline
 | `docs/marque/` | Logo original |
 | `pipeline/` | Génération des données : Wikipédia → BRouter → IGN |
 | `data/cols.json` | Données générées, versionnées (lues au build par l'app) |
-| `data/recits.json`, `data/clins-doeil.json` | Histoire et anecdote de chaque col (prouvées par des extraits Wikipédia), easter eggs : écrits à la main |
+| `data/recits.json`, `data/clins-doeil.json` | « Le rétro-pédalage » et « Radio-Tour » de chaque col, easter eggs : écrits à la main par le créateur |
 | `data/photos.json` | Choix manuel des photos (écrit à la main) ; `data/photos-candidats.json` : candidates générées, voir `/labo/photos` |
 | `docs/IDEES.md` | Roadmap et décisions |
 | `docs/CONCURRENCE.md` | Revue de la concurrence et sources de données |
