@@ -14,6 +14,7 @@
 		enregistrerFin,
 		envoyerEvenement,
 		points,
+		remettreAZero,
 		sauverPartie,
 		textePartage,
 		type Bonus,
@@ -105,6 +106,7 @@
 	}
 
 	onMount(() => {
+		remettreAZero();
 		let m: Mode = 'classique';
 		try {
 			classiqueFerme = localStorage.getItem(cleFerme()) === '1';

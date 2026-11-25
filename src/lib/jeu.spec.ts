@@ -5,6 +5,7 @@ import {
 	points,
 	pointsEnJeu,
 	bilan,
+	remettreAZero,
 	statsApresPartie,
 	statsVides,
 	suggestions,
@@ -98,6 +99,31 @@ describe('stats', () => {
 		expect(statsApresPartie(s, 10, false, 3)).toBe(s);
 		expect(statsApresPartie(s, 4, true, 1)).toBe(s);
 		expect(statsApresPartie(s, 11, true, 1).jouees).toBe(2);
+	});
+
+	it('remise à zéro du 26/11 : une seule fois, stats et parties dès l’étape 9 effacées, archives gardées', () => {
+		const donnees = new Map<string, string>([
+			['horscat:stats', '{"jouees":5,"dernierCompte":11}'],
+			['horscat:partie:8', '{}'],
+			['horscat:partie:9', '{}'],
+			['horscat:partie:11:facile', '{}'],
+			['horscat:classique-ferme:10', '1'],
+			['autre:cle', 'x']
+		]);
+		globalThis.localStorage = {
+			getItem: (k: string) => donnees.get(k) ?? null,
+			setItem: (k: string, v: string) => void donnees.set(k, v),
+			removeItem: (k: string) => void donnees.delete(k),
+			key: (i: number) => [...donnees.keys()][i] ?? null,
+			get length() {
+				return donnees.size;
+			}
+		} as Storage;
+		remettreAZero();
+		expect([...donnees.keys()].sort()).toEqual(['autre:cle', 'horscat:partie:8', 'horscat:remise-a-zero:2026-11-26']);
+		donnees.set('horscat:stats', '{"jouees":1}'); // partie jouée après la remise
+		remettreAZero();
+		expect(donnees.get('horscat:stats')).toBe('{"jouees":1}');
 	});
 });
 

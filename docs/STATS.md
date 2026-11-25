@@ -27,6 +27,8 @@ Pour l'activer en ligne : Vercel, projet horscat, Settings, Environment Variable
 
 Dans la console Neon (projet horscat → SQL Editor), coller une requête.
 
+**Remise à zéro du 26/11/2026** : le tableau de bord ignore les événements d'avant (tests entre amis, calendrier décalé), qui restent en base. Pour faire pareil ici, ajouter `AND recu >= '2026-11-26 00:00+01'` au `WHERE`. Côté joueurs, leurs stats perso ont été remises à zéro une fois (`remettreAZero` dans `src/lib/jeu.ts`) et ne comptent qu'à partir de l'étape 9.
+
 **Le jour par jour : joueurs, réussite, abandons**
 ```sql
 SELECT numero,

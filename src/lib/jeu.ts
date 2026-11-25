@@ -173,6 +173,27 @@ export function effacerPartie(numero: number, mode: Mode = 'classique') {
 }
 export const chargerStats = (essaisMax: number): Stats => ({ ...statsVides(essaisMax), ...lire<Stats>(CLE_STATS) });
 
+/** 2026-11-25 : remise à zéro des stats des joueurs (calendrier décalé de 3 jours, premiers tests entre amis).
+ * Une fois par navigateur : stats effacées, ainsi que les parties des étapes 9 et suivantes, jouées avant le décalage
+ * (elles redeviennent étapes du jour du 26 au 28/11). Les stats ne comptent qu'à partir de l'étape 9 (26/11). */
+export const PREMIERE_ETAPE_COMPTEE = 9;
+const CLE_REMISE = 'horscat:remise-a-zero:2026-11-26';
+export function remettreAZero() {
+	try {
+		if (localStorage.getItem(CLE_REMISE)) return;
+		const aEffacer = [CLE_STATS];
+		for (let i = 0; i < localStorage.length; i++) {
+			const k = localStorage.key(i) ?? '';
+			const m = /^horscat:(?:partie|classique-ferme):(\d+)/.exec(k);
+			if (m && Number(m[1]) >= PREMIERE_ETAPE_COMPTEE) aEffacer.push(k);
+		}
+		aEffacer.forEach((k) => localStorage.removeItem(k));
+		localStorage.setItem(CLE_REMISE, '1');
+	} catch {
+		/* stockage bloqué */
+	}
+}
+
 /** Met à jour les stats en fin de partie. Pure, pour être testée ; `enregistrerFin` persiste.
  * Une carte déjà comptée (partie rejouée) ne compte pas une seconde fois. */
 export function statsApresPartie(s: Stats, numero: number, gagne: boolean, nbEssais: number): Stats {
@@ -192,6 +213,7 @@ export function statsApresPartie(s: Stats, numero: number, gagne: boolean, nbEss
 }
 /** Seul le col du jour compte dans les stats (pas les archives). */
 export function enregistrerFin(essaisMax: number, numero: number, gagne: boolean, nbEssais: number): Stats {
+	if (numero < PREMIERE_ETAPE_COMPTEE) return chargerStats(essaisMax); // avant la remise à zéro
 	const s = statsApresPartie(chargerStats(essaisMax), numero, gagne, nbEssais);
 	ecrire(CLE_STATS, s);
 	return s;

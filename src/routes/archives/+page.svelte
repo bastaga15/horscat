@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { SITE } from '#lib/site.ts';
 	import { onMount } from 'svelte';
-	import { bilan, chargerPartie, chargerStats, partiesTerminees, type Mode, type Partie } from '#lib/jeu.ts';
+	import { bilan, chargerPartie, chargerStats, partiesTerminees, remettreAZero, type Mode, type Partie } from '#lib/jeu.ts';
 
 	let { data } = $props();
 
@@ -27,6 +27,7 @@
 	}
 
 	onMount(() => {
+		remettreAZero();
 		etats = Object.fromEntries(
 			data.cartes.map(({ numero }) => {
 				const classique = chargerPartie(numero, 'classique');
