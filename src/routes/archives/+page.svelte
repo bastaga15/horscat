@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { SITE } from '#lib/site.ts';
 	import { onMount } from 'svelte';
 	import { bilan, chargerPartie, chargerStats, partiesTerminees, type Mode, type Partie } from '#lib/jeu.ts';
 
@@ -45,7 +46,11 @@
 	});
 </script>
 
-<svelte:head><title>Étapes précédentes · HorsCat</title></svelte:head>
+<svelte:head>
+	<title>Étapes précédentes · HorsCat, le jeu des cols de vélo</title>
+	<meta name="description" content="Toutes les étapes passées de HorsCat : rejoue les profils de cols du Tour de France que tu as ratés, autant de fois que tu veux." />
+	<link rel="canonical" href="{SITE}/archives" />
+</svelte:head>
 
 <main>
 	<header>

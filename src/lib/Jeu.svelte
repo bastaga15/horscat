@@ -6,6 +6,7 @@
 	import ProfilCol from '#lib/ProfilCol.svelte';
 	import Recherche from '#lib/Recherche.svelte';
 	import { CARTE, LEGENDE } from '#lib/theme.ts';
+	import { SITE } from '#lib/site.ts';
 	import {
 		carre,
 		chargerPartie,
@@ -60,6 +61,7 @@
 	const fini = $derived(revelation !== null);
 	const abandon = $derived(fini && !gagne && essais.length < max);
 	const pts = $derived(points(mode, essais, bonus));
+	const accueil = $derived(page.url.pathname === '/');
 	const NIVEAUX = ['', 'Facile', 'Moyen', 'Expert'];
 	const fmt = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
 	const dateCarte = $derived(
@@ -234,8 +236,20 @@
 </script>
 
 <svelte:head>
-	<title>HorsCat étape {data.numero}{data.aujourdhui ? '' : ` du ${dateCarte}`} · le jeu des cols</title>
-	<meta name="description" content="Chaque jour, un profil de col français. Trois essais pour le trouver." />
+	{#if accueil}
+		<!-- l'accueil change de col chaque jour : titre et description stables, avec les mots que les gens tapent dans Google -->
+		<title>HorsCat : devine un col de vélo chaque jour, jeu gratuit</title>
+		<meta
+			name="description"
+			content="Chaque jour, un nouveau col du Tour de France à deviner à partir de son profil. Jeu quotidien gratuit, sans compte : trois essais pour trouver le col."
+		/>
+		<link rel="canonical" href="{SITE}/" />
+	{:else}
+		<!-- archives : presque identiques entre elles (même texte, profil sans réponse), on ne les propose pas à Google -->
+		<title>HorsCat étape {data.numero}{data.aujourdhui ? '' : ` du ${dateCarte}`} · le jeu des cols</title>
+		<meta name="description" content="Un profil de col du Tour de France, trois essais pour le trouver. Étape {data.numero} de HorsCat." />
+		<meta name="robots" content="noindex,follow" />
+	{/if}
 	<!-- aperçu des liens partagés (WhatsApp, iMessage, X…) : le profil de l'étape, sans la réponse -->
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="HorsCat" />
@@ -424,7 +438,7 @@
 
 	<footer>
 		<span>© 2026, HorsCat</span>
-		<a href="/mentions-legales">Mentions légales et crédits</a>
+		<span class="liens-pied"><a href="/a-propos">À propos</a><a href="/mentions-legales">Mentions légales et crédits</a></span>
 	</footer>
 </div>
 
@@ -970,6 +984,10 @@
 		color: inherit;
 		text-underline-offset: 2px;
 	}
+	.liens-pied {
+		display: flex;
+		gap: 4px 14px;
+	}
 
 	#regles {
 		max-inline-size: min(34rem, calc(100vw - 32px));
@@ -1044,6 +1062,12 @@
 		.ecran.fini {
 			grid-template-columns: minmax(0, 1.2fr) minmax(400px, 1fr);
 		}
+		/* petite fenêtre : colonnes égales, pour que les textes de la révélation tiennent sans défiler */
+		@media (max-width: 1100px) {
+			.ecran.fini {
+				grid-template-columns: minmax(0, 1fr) minmax(440px, 1fr);
+			}
+		}
 		header img {
 			block-size: 72px;
 		}
@@ -1062,6 +1086,23 @@
 		.fin {
 			flex: 1;
 			min-block-size: 0;
+		}
+	}
+
+	/* écran bas : le résumé se tasse pour laisser la place aux textes de la révélation */
+	@media (min-width: 960px) and (min-height: 600px) and (max-height: 700px) {
+		.fin {
+			gap: 10px;
+		}
+		.resume {
+			padding: 8px 14px;
+		}
+		.actions {
+			margin-block: 6px 4px;
+		}
+		.partager,
+		.rejouer {
+			min-block-size: 40px;
 		}
 	}
 

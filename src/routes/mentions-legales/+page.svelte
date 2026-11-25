@@ -1,4 +1,12 @@
-<svelte:head><title>Mentions légales · HorsCat</title></svelte:head>
+<script lang="ts">
+	import { SITE } from '#lib/site.ts';
+</script>
+
+<svelte:head>
+	<title>Mentions légales · HorsCat</title>
+	<meta name="description" content="Éditeur, hébergement, données personnelles et crédits de HorsCat, le jeu quotidien des cols de vélo." />
+	<link rel="canonical" href="{SITE}/mentions-legales" />
+</svelte:head>
 
 <main>
 	<header>

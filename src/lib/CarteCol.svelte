@@ -1,6 +1,6 @@
 <!--
 	Carte de la révélation : la plus belle photo du col en grand, puis son histoire et une anecdote.
-	`remplir` : la carte prend la hauteur restante ; la photo s'adapte, les textes défilent dans leur zone si besoin.
+	`remplir` (ordinateur seulement) : la carte prend la hauteur restante. Les textes ne défilent jamais : ils gardent toute leur place, la photo se tasse en bandeau (voire disparaît) quand l'écran est bas.
 -->
 <script lang="ts">
 	import type { Revelation } from './jeu.ts';
@@ -73,23 +73,14 @@
 		border: 2px solid var(--encre);
 		border-radius: var(--rayon);
 	}
-	.carte.remplir {
-		flex: 1;
-		min-block-size: 0;
-	}
 
 	.photo {
 		position: relative;
 		margin: 0;
 		aspect-ratio: 3 / 2;
+		overflow: hidden; /* photo tassée à 0 sur écran bas : sa légende et son crédit ne débordent pas sur les textes */
 		background: oklch(0.82 0.04 70);
 		color: oklch(0.45 0.06 60);
-	}
-	/* sur ordinateur, la photo prend toute la place que les textes lui laissent */
-	.remplir .photo {
-		aspect-ratio: auto;
-		flex: 1 1 0;
-		min-block-size: 200px;
 	}
 	img,
 	.sans-photo {
@@ -142,16 +133,6 @@
 		gap: 12px;
 		padding: 14px 16px 16px;
 	}
-	/* sur ordinateur, les textes défilent dans leur zone plutôt que de rapetisser la photo à rien */
-	.remplir .textes {
-		flex: 0 1 auto;
-		max-block-size: 52%;
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		/* fondu en bas : signale qu'il reste du texte ; la marge basse laisse lire la dernière ligne une fois en bas */
-		padding-block-end: 28px;
-		mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
-	}
 	h3 {
 		margin: 0 0 2px;
 		font-size: 0.85rem;
@@ -174,5 +155,37 @@
 	}
 	.ps span {
 		font-weight: 700;
+	}
+
+	/* Ordinateur : la carte prend la hauteur restante de l'écran, sans défilement.
+	 * Les textes passent d'abord (pas de zone qui défile) ; la photo prend ce qui reste, en bandeau si l'écran est bas. */
+	@media (min-width: 960px) and (min-height: 600px) {
+		.carte.remplir {
+			flex: 1;
+			min-block-size: 0;
+		}
+		.remplir .photo {
+			aspect-ratio: auto;
+			flex: 1 1 0;
+			min-block-size: 0;
+		}
+		.remplir .textes {
+			flex: none;
+		}
+	}
+	/* écran bas (portable) : textes un peu plus serrés pour laisser un bandeau de photo */
+	@media (min-width: 960px) and (min-height: 600px) and (max-height: 800px) {
+		.remplir .textes {
+			gap: 8px;
+			padding: 10px 14px 12px;
+		}
+		.remplir .textes p {
+			font-size: 0.92rem;
+			line-height: 1.35;
+			max-inline-size: none;
+		}
+		.remplir h3 {
+			font-size: 0.78rem;
+		}
 	}
 </style>
