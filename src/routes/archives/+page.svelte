@@ -63,7 +63,7 @@
 
 	{#if bilans.length}
 		<section class="bilan" aria-labelledby="h-bilan">
-			<h2 id="h-bilan">Ton bilan sur cet appareil</h2>
+			<h2 id="h-bilan">Mes stats</h2>
 			<div class="modes-bilan">
 				{#each bilans as { nom, max, b } (nom)}
 					<dl>
@@ -75,7 +75,7 @@
 					</dl>
 				{/each}
 			</div>
-			<p class="detail">Série en jaune : {serie.serie} jour{serie.serie > 1 ? 's' : ''} · record {serie.meilleureSerie} (étape du jour en classique). Tes parties restent sur cet appareil.</p>
+			<p class="detail">Série en jaune : {serie.serie} jour{serie.serie > 1 ? 's' : ''} · record {serie.meilleureSerie} (étape du jour, classique ou gruppetto). Tes parties restent sur cet appareil.</p>
 		</section>
 	{/if}
 

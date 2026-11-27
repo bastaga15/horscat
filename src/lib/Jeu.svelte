@@ -9,10 +9,12 @@
 	import { SITE } from '#lib/site.ts';
 	import {
 		carre,
+		bilan,
 		chargerPartie,
 		chargerStats,
 		enregistrerFin,
 		envoyerEvenement,
+		partiesTerminees,
 		points,
 		remettreAZero,
 		sauverPartie,
@@ -46,6 +48,17 @@
 	let revelation = $state<Revelation | null>(null);
 	let facile = $state<{ massif: string; choix: { id: string; nom: string }[] } | null>(null);
 	let stats = $state<Stats | null>(null);
+	// bilan de toutes les parties finies sur cet appareil : classique (archives comprises) et gruppetto ; la série, elle, ne suit que l'étape du jour
+	let bilans = $state<{ nom: string; b: ReturnType<typeof bilan> }[]>([]);
+	const totalJouees = $derived(bilans.reduce((n, x) => n + x.b.jouees, 0));
+	const totalTrouvees = $derived(bilans.reduce((n, x) => n + x.b.trouvees, 0));
+	function majBilans() {
+		const parties = partiesTerminees();
+		bilans = [
+			{ nom: 'Classique', b: bilan(parties, 'classique', data.essaisMax) },
+			{ nom: 'Gruppetto', b: bilan(parties, 'facile', data.essaisFacile) }
+		];
+	}
 	let pret = $state(false);
 	let envoi = $state(false);
 	let erreur = $state('');
@@ -118,6 +131,7 @@
 		}
 		charger(m);
 		stats = chargerStats(data.essaisMax);
+		majBilans();
 		pret = true;
 
 		const fin = Date.now() + data.msAvantMinuit;
@@ -135,7 +149,10 @@
 		setTimeout(() => (confirmeFacile = false), 4000);
 	}
 
-	const sauver = () => sauverPartie({ numero: data.numero, mode, essais, bonus, revelation });
+	const sauver = () => {
+		sauverPartie({ numero: data.numero, mode, essais, bonus, revelation });
+		majBilans();
+	};
 
 	/** Appel à l'API du jeu ; renvoie null et affiche une erreur lisible en cas d'échec. */
 	async function appel(route: string, corps: object) {
@@ -169,8 +186,8 @@
 
 	function terminer(r: Revelation, trouve: boolean) {
 		revelation = r;
-		// seul le col du jour en mode classique compte ; archives et mode facile affichent les stats sans les modifier
-		const compte = data.aujourdhui && mode === 'classique';
+		// seul le col du jour compte (classique ou gruppetto, la première partie terminée l'emporte) ; les archives affichent les stats sans les modifier
+		const compte = data.aujourdhui;
 		const rejouee = compte && chargerStats(data.essaisMax).dernierCompte === data.numero;
 		stats = compte ? enregistrerFin(data.essaisMax, data.numero, trouve, essais.length) : chargerStats(data.essaisMax);
 		signaler('fin', {
@@ -280,10 +297,11 @@
 		<nav class="tete-droite" aria-label="Navigation">
 			{#if !data.aujourdhui}<a class="lien sauf-mobile" href="/">Étape du jour</a>{/if}
 			<a class="lien" href="/archives">Étapes<span class="long">&nbsp;précédentes</span></a>
-			<button class="lien" popovertarget="regles">Règlement</button>
+			<button class="lien" popovertarget="regles">Règle<span class="long">ment</span><span class="court">s</span></button>
+			<button class="lien" popovertarget="mes-stats"><span class="mes">Mes stats</span><span class="mes-court">Stats</span></button>
 			<div class="cartouche" class:archive={!data.aujourdhui}>
 				<p class="numero">Étape {data.numero}</p>
-				<p class="date">{data.aujourdhui ? dateCarte : `Étape du ${dateCarte}`}</p>
+				<p class="date">{#if data.aujourdhui}{dateCarte}{:else}<span class="long">Étape du </span>{dateCarte}{/if}</p>
 				<p class="niveau" aria-label="Difficulté : {NIVEAUX[data.niveau]}">
 					<span aria-hidden="true">{'▲'.repeat(data.niveau)}<span class="vide">{'▲'.repeat(3 - data.niveau)}</span></span>
 					{NIVEAUX[data.niveau]}
@@ -433,11 +451,11 @@
 							<a class="rejouer" href="/archives">Rejouer</a>
 						</div>
 						<p class="prochain">
-							<span>{#if data.aujourdhui}Prochaine étape dans <strong>{hms(resteMs)}</strong>{:else}Étape passée : ne compte pas dans tes stats.{/if}</span>
-							{#if stats && stats.jouees}
+							<span>{#if data.aujourdhui}Prochaine étape dans <strong>{hms(resteMs)}</strong>{:else}Étape passée : ne compte pas dans ta série.{/if}</span>
+							{#if stats && totalJouees}
 								<span class="stats-ligne">
-									<span><strong>{stats.jouees}</strong> partie{stats.jouees > 1 ? 's' : ''}</span>
-									<span><strong>{Math.round((stats.gagnees / stats.jouees) * 100)} %</strong> de trouvés</span>
+									<span><strong>{totalJouees}</strong> partie{totalJouees > 1 ? 's' : ''}</span>
+									<span><strong>{Math.round((totalTrouvees / totalJouees) * 100)} %</strong> de trouvés</span>
 									<span><strong>{stats.serie}</strong> jour{stats.serie > 1 ? 's' : ''} en jaune</span>
 									<span>record <strong>{stats.meilleureSerie}</strong></span>
 								</span>
@@ -456,14 +474,31 @@
 	</footer>
 </div>
 
-<div id="regles" popover>
+<div id="mes-stats" popover class="bulle">
+	<h2>Mes stats</h2>
+	{#if totalJouees}
+		<dl class="mes-stats">
+			{#each bilans as { nom, b } (nom)}
+				<div><dt>{nom}</dt><dd>{b.trouvees} <small>trouvé{b.trouvees > 1 ? 's' : ''} sur {b.jouees}</small></dd></div>
+			{/each}
+			<div><dt>Jours en jaune</dt><dd>{stats?.serie ?? 0}</dd></div>
+			<div><dt>Record</dt><dd>{stats?.meilleureSerie ?? 0}</dd></div>
+		</dl>
+	{:else}
+		<p>Rien pour l'instant : tes stats apparaissent dès ta première étape terminée.</p>
+	{/if}
+	<p class="contact">Les archives et le gruppetto comptent dans tes parties. Seule l'étape du jour fait avancer ta série, classique ou gruppetto : sinon, on la gonflerait en rejouant les archives. Tout reste sur ton appareil.</p>
+	<button popovertarget="mes-stats" popovertargetaction="hide">Compris, on roule</button>
+</div>
+
+<div id="regles" popover class="bulle">
 	<h2>Le règlement de course</h2>
 	<p class="ds">Le briefing du directeur sportif, avant le départ.</p>
 	<ol>
 		<li><strong>Une étape par jour.</strong> Un col français passé par le Tour. Tu n'as que son profil : trouve son nom en trois essais.</li>
 		<li><strong>Lis la course.</strong> Après chaque essai, tu sais à combien de kilomètres est le bon col, dans quelle direction (suis la flèche) et s'il monte plus haut ou moins haut.</li>
 		<li><strong>L'oreillette.</strong> Coincé ? La voiture peut te souffler la difficulté, le massif, l'altitude ou la ville de départ. Chaque info te coûte des points.</li>
-		<li><strong>Le gruppetto.</strong> Le massif est donné, quatre noms au choix, deux essais. Pas de stats, et pas de retour en classique sur l'étape.</li>
+		<li><strong>Le gruppetto.</strong> Le massif est donné, quatre noms au choix, deux essais. Il compte dans ta série, mais pas de retour en classique sur l'étape.</li>
 		<li><strong>La voiture-balai.</strong> Tu peux monter dedans à tout moment : la réponse s'affiche, l'étape compte comme perdue.</li>
 	</ol>
 	<p class="contact">Un bug, une idée, un col à ajouter ? <a href="mailto:contact@horscat.fr">contact@horscat.fr</a></p>
@@ -509,6 +544,18 @@
 		}
 		.long {
 			display: none;
+		}
+	}
+	/* « Mes stats » en entier dès 371 px (iPhone SE 2 et 3 : 375 px) ; en dessous, « Stats » pour que le cartouche d'étape tienne sur une ligne */
+	.mes-court {
+		display: none;
+	}
+	@media (max-width: 370px) {
+		.mes {
+			display: none;
+		}
+		.mes-court {
+			display: inline;
 		}
 	}
 	.lien {
@@ -655,7 +702,6 @@
 	}
 	.modes {
 		display: flex;
-		align-self: start;
 		padding: 3px;
 		background: var(--papier-fonce);
 		border: 1.5px solid var(--encre);
@@ -1012,7 +1058,7 @@
 		gap: 4px 14px;
 	}
 
-	#regles {
+	.bulle {
 		max-inline-size: min(34rem, calc(100vw - 32px));
 		padding: 20px 22px;
 		color: var(--encre);
@@ -1021,15 +1067,15 @@
 		border-radius: var(--rayon);
 		box-shadow: 6px 6px 0 var(--encre);
 	}
-	#regles::backdrop {
+	.bulle::backdrop {
 		background: oklch(0.3 0.04 60 / 0.25);
 	}
-	#regles h2 {
+	.bulle h2 {
 		margin: 0 0 8px;
 		font-style: italic;
 		font-weight: 800;
 	}
-	#regles p {
+	.bulle p {
 		margin: 0 0 8px;
 	}
 	#regles .ds {
@@ -1038,12 +1084,12 @@
 		line-height: 1.1;
 		color: var(--encre-douce);
 	}
-	#regles .contact {
+	.bulle .contact {
 		margin-block-start: 4px;
 		font-size: 0.9rem;
 		color: var(--encre-douce);
 	}
-	#regles .contact a {
+	.bulle .contact a {
 		color: var(--bleu);
 		font-weight: 600;
 	}
@@ -1058,7 +1104,29 @@
 		font-weight: 800;
 		font-style: italic;
 	}
-	#regles button {
+	.mes-stats {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 10px;
+		margin: 0 0 8px;
+	}
+	.mes-stats dt {
+		font-size: 0.85rem;
+		color: var(--encre-douce);
+	}
+	.mes-stats dd {
+		margin: 0;
+		font-size: 1.6rem;
+		font-weight: 800;
+		font-style: italic;
+	}
+	.mes-stats dd small {
+		font-size: 0.85rem;
+		font-weight: 600;
+		font-style: normal;
+		color: var(--encre-douce);
+	}
+	.bulle button {
 		margin-block-start: 6px;
 		min-block-size: 44px;
 		padding: 0 18px;

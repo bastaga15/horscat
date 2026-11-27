@@ -56,7 +56,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
   - [x] Stats, série, record, partie en cours : localStorage (résiste au rechargement)
   - [x] Partage : `HorsCat n°3 · 3/6 🏔️` + une ligne par essai (carré de proximité, flèche, km). Feuille de partage native sur mobile, presse-papier sinon.
   - [x] Compte à rebours jusqu'au col suivant (minuit, heure de Paris)
-  - [ ] Bouton de statistiques consultable pendant la partie (aujourd'hui : visible en fin de partie seulement)
+  - [x] Bouton « Mes stats » pendant la partie (bulle à côté du choix du mode, 27/11/2026)
   - [ ] Image de partage (Open Graph) avec le profil du jour
 - [x] **Données & API** : pas de Postgres en V1. `cols.json` reste côté serveur. Le profil du jour (relatif) et la liste des noms passent par le `load` de la page, les essais par `POST /api/essai`. Postgres arrivera dès que des joueurs écriront des données (résultats anonymes au lancement public, comptes en V3), pas en fonction du nombre de cols : le JSON tient sans problème jusqu'à environ 3000 cols.
 - [x] **Col du jour** : n°1 = 21/10/2026 (date de test, voir plus haut), un col par jour à minuit heure de Paris, ordre mélangé de façon déterministe
@@ -76,7 +76,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[?]` à trancher
 - [x] **Difficulté de chaque col** : notoriété = rang des passages au Tour depuis 1980 + rang des vues Wikipédia FR sur 12 mois (API Pageviews). Tiers : 13 faciles, 10 moyens, 11 experts. Ventoux forcé en facile (sa page « Cyclisme au mont Ventoux » est moins vue que la montagne).
   - [x] Calendrier façon mots croisés du NYT : facile lundi-mardi, moyen mercredi-vendredi, expert le week-end ; pas de répétition dans un niveau avant d'en avoir fait le tour
   - [x] Niveau du jour dans le cartouche (▲▲▲)
-- [x] **Mode facile** : même col, massif donné, 4 propositions (3 leurres du même massif ou les plus proches), 2 essais, 30/15 pts ; ne compte pas dans les stats ; servi à la demande par `POST /api/facile`
+- [x] **Mode facile** : même col, massif donné, 4 propositions (3 leurres du même massif ou les plus proches), 2 essais, 30/15 pts ; compte dans la série en jaune depuis le 27/11/2026 (comme le classique, sur l'étape du jour) ; servi à la demande par `POST /api/facile`
 - [x] **Indices au choix avec points** : difficulté (catégorie) −10, massif −15, sommet −20, départ −40. Score : 100/70/40 selon l'essai, plancher 5, 0 si raté. Points en jeu affichés en direct.
 - [x] **Carte du col à la révélation** (la carte postale à timbre a été abandonnée : la photo doit primer) : la plus belle photo en grand, « Le rétro-pédalage », « Radio-Tour », P.-S. manuscrit du créateur. Colonne de droite élargie en fin de partie.
   - Photos : le pipeline (`pipeline/photos.py`) parcourt la catégorie Commons du col (Wikidata P373) et ses sous-catégories, puis classe : labels Featured / Quality / Valued, définition, paysage ; panneaux, cartes, profils et statues écartés. Choix manuel possible dans `data/photos.json` (`{ "<id>": "<fichier Commons>" }`), à partir de `/labo/photos`.
