@@ -5,7 +5,7 @@ export type Totaux = {
 	visites: number; // toutes pages
 	visitesJeu: number; // pages de jeu (étape du jour et étapes précédentes)
 	debuts: number;
-	debutsFacile: number;
+	finsFacile: number; // parties finies en gruppetto, y compris celles commencées en classique
 	fins: number;
 	trouves: number;
 	abandons: number; // voiture-balai : fin sans avoir épuisé les essais

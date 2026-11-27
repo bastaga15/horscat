@@ -21,7 +21,7 @@ export async function lireTableau(periode: number): Promise<Tableau | null> {
 			count(*) FILTER (WHERE type = 'visite')::int AS visites,
 			count(*) FILTER (WHERE type = 'visite' AND page = 'jeu')::int AS "visitesJeu",
 			count(*) FILTER (WHERE type = 'debut')::int AS debuts,
-			count(*) FILTER (WHERE type = 'debut' AND mode = 'facile')::int AS "debutsFacile",
+			count(*) FILTER (WHERE type = 'fin' AND mode = 'facile')::int AS "finsFacile",
 			count(*) FILTER (WHERE type = 'fin')::int AS fins,
 			count(*) FILTER (WHERE type = 'fin' AND trouve)::int AS trouves,
 			count(*) FILTER (WHERE type = 'fin' AND NOT trouve AND essais < CASE WHEN mode = 'facile' THEN 2 ELSE 3 END)::int AS abandons,
@@ -75,7 +75,7 @@ function apercu(periode: number): Tableau {
 	});
 	return {
 		periode,
-		totaux: { visites: 1240, visitesJeu: 1100, debuts: 690, debutsFacile: 110, fins: 560, trouves: 430, abandons: 85, partages: 190, finsAvecIndice: 240, dureeMediane: 148, dureeClassique: 171, dureeFacile: 52 },
+		totaux: { visites: 1240, visitesJeu: 1100, debuts: 690, finsFacile: 95, fins: 560, trouves: 430, abandons: 85, partages: 190, finsAvecIndice: 240, dureeMediane: 148, dureeClassique: 171, dureeFacile: 52 },
 		victoires: [58, 210, 162],
 		indices: [{ nom: 'Massif', n: 160 }, { nom: 'Difficulté', n: 120 }, { nom: 'Altitude', n: 84 }, { nom: 'Départ', n: 31 }],
 		origines: [{ nom: '(direct)', n: 420 }, { nom: 'l.instagram.com', n: 260 }, { nom: 'wa.me', n: 210 }, { nom: 'x.com', n: 90 }, { nom: 'google.com', n: 60 }],

@@ -5,7 +5,7 @@ Les événements anonymes arrivent dans la table `evenements` de la base Neon (r
 | Colonne | Contenu |
 |---|---|
 | `recu` | date et heure de réception |
-| `type` | `visite` (page ouverte), `debut` (1re action : essai, indice ou abandon), `fin`, `partage` |
+| `type` | `visite` (page ouverte), `debut` (1re action : essai, indice ou abandon ; pas de second `debut` quand on passe en gruppetto au milieu d'une partie classique, depuis le 27/11/2026), `fin`, `partage` |
 | `page`, `origine`, `appareil`, `pays` | visites seulement : page (`jeu`, `etapes`, `mentions`), site d'origine (nom de domaine, vide si accès direct), `mobile` ou `ordinateur`, pays (en-tête Vercel) |
 | `numero`, `du_jour` | l'étape, et si c'était l'étape du jour (calculé par le serveur) |
 | `mode` | `classique` ou `facile` (gruppetto) |

@@ -9,6 +9,7 @@ import {
 	statsApresPartie,
 	statsVides,
 	suggestions,
+	suiteDuClassique,
 	textePartage,
 	type Bonus,
 	type IndiceClient
@@ -141,5 +142,19 @@ describe('bilan par mode', () => {
 		const ps = [partie('classique', true, 2), partie('classique', false, 3), partie('facile', true, 1), partie('facile', true, 2), partie('facile', false, 1, false)];
 		expect(bilan(ps, 'classique', 3)).toEqual({ jouees: 2, trouvees: 1, parEssais: [0, 1, 0] });
 		expect(bilan(ps, 'facile', 2)).toEqual({ jouees: 2, trouvees: 2, parEssais: [1, 1] });
+	});
+});
+
+describe('passage en gruppetto', () => {
+	const classique = (essais: number, bonus: number, finie: boolean) =>
+		({ numero: 1, mode: 'classique', essais: Array(essais).fill({}), bonus: Array(bonus).fill({}), revelation: finie ? {} : null }) as never;
+	it('une partie classique commencée puis passée en gruppetto ne compte qu’une fois', () => {
+		expect(suiteDuClassique('facile', classique(1, 0, false))).toBe(true);
+		expect(suiteDuClassique('facile', classique(0, 1, false))).toBe(true);
+	});
+	it('nouvelle partie : classique jamais commencé, déjà fini, ou on joue en classique', () => {
+		expect(suiteDuClassique('facile', classique(0, 0, false))).toBe(false);
+		expect(suiteDuClassique('facile', classique(3, 0, true))).toBe(false);
+		expect(suiteDuClassique('classique', classique(1, 0, false))).toBe(false);
 	});
 });

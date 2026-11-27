@@ -164,6 +164,9 @@ export function chargerPartie(numero: number, mode: Mode = 'classique'): Partie 
 	return { numero, mode, essais: p?.essais ?? [], bonus, revelation: p?.revelation ?? null };
 }
 export const sauverPartie = (p: Partie) => ecrire(clePartie(p.numero, p.mode), p);
+/** Passer en gruppetto au milieu d'une partie classique, c'est la même partie : elle a déjà été comptée à son début (stats du créateur). */
+export const suiteDuClassique = (mode: Mode, classique: Partie) =>
+	mode === 'facile' && !classique.revelation && (classique.essais.length > 0 || classique.bonus.length > 0);
 export function effacerPartie(numero: number, mode: Mode = 'classique') {
 	try {
 		localStorage.removeItem(clePartie(numero, mode));

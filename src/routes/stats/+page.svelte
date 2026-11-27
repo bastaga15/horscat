@@ -135,8 +135,8 @@
 					</div>
 					<div>
 						<dt>Gruppetto</dt>
-						<dd>{pourcent(t.totaux.debutsFacile, t.totaux.debuts)}</dd>
-						<dd class="sous">des parties commencées</dd>
+						<dd>{pourcent(t.totaux.finsFacile, t.totaux.fins)}</dd>
+						<dd class="sous">des parties finies</dd>
 					</div>
 				</dl>
 

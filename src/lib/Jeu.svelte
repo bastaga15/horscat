@@ -16,6 +16,7 @@
 		points,
 		remettreAZero,
 		sauverPartie,
+		suiteDuClassique,
 		textePartage,
 		type Bonus,
 		type IndiceClient,
@@ -163,7 +164,7 @@
 	function commencer() {
 		if (essais.length || bonus.length) return;
 		debutPartie = Date.now();
-		signaler('debut');
+		if (!suiteDuClassique(mode, chargerPartie(data.numero, 'classique'))) signaler('debut');
 	}
 
 	function terminer(r: Revelation, trouve: boolean) {
