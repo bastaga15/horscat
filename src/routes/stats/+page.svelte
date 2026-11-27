@@ -13,6 +13,7 @@
 	];
 	const n = (v: number) => v.toLocaleString('fr-FR');
 	const regions = new Intl.DisplayNames(['fr'], { type: 'region' });
+	const NIVEAUX = ['', 'Facile', 'Moyen', 'Expert'];
 	const nomPays = (code: string) => (code.length === 2 ? (regions.of(code) ?? code) : code);
 	const nomAppareil = (a: string) => ({ mobile: 'Mobile', ordinateur: 'Ordinateur' })[a] ?? 'Inconnu';
 	const jourCourt = (j: string) => new Date(`${j}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'numeric', timeZone: 'UTC' });
@@ -189,13 +190,14 @@
 						<div class="defile">
 							<table>
 								<thead>
-									<tr><th scope="col">Étape</th><th scope="col">Col</th><th scope="col">Débuts</th><th scope="col">Finies</th><th scope="col">Trouvées</th><th scope="col">Durée</th><th scope="col">Indices</th></tr>
+									<tr><th scope="col">Étape</th><th scope="col">Col</th><th scope="col">Niveau</th><th scope="col">Débuts</th><th scope="col">Finies</th><th scope="col">Trouvées</th><th scope="col">Durée</th><th scope="col">Indices</th></tr>
 								</thead>
 								<tbody>
 									{#each t.parEtape as e (e.numero)}
 										<tr>
 											<th scope="row">{e.numero}</th>
 											<td class="gauche">{e.nom}</td>
+											<td class="niveau" title={NIVEAUX[e.niveau]}><span class="sr-only">{NIVEAUX[e.niveau]}</span><span aria-hidden="true">{'▲'.repeat(e.niveau)}<span class="vide">{'▲'.repeat(3 - e.niveau)}</span></span></td>
 											<td>{n(e.debuts)}</td>
 											<td>{n(e.fins)}</td>
 											<td>{pourcent(e.trouves, e.fins)}</td>
@@ -559,7 +561,15 @@
 	td.gauche {
 		text-align: start;
 	}
-	thead th:nth-child(2) {
+	td.niveau {
+		color: var(--encre-douce);
+		white-space: nowrap;
+	}
+	td.niveau .vide {
+		color: var(--filet);
+	}
+	thead th:nth-child(2),
+	thead th:nth-child(3) {
 		text-align: start;
 	}
 

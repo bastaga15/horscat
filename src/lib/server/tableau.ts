@@ -36,7 +36,7 @@ export async function lireTableau(periode: number): Promise<Tableau | null> {
 		sql`SELECT coalesce(origine, '(direct)') AS nom, count(*)::int AS n FROM evenements WHERE type = 'visite' AND page = 'jeu' AND recu > now() - (${jours}::int * interval '1 day') AND recu >= ${DEPUIS}::timestamptz GROUP BY 1 ORDER BY 2 DESC LIMIT 8`,
 		sql`SELECT coalesce(appareil, 'inconnu') AS nom, count(*)::int AS n FROM evenements WHERE type = 'visite' AND page = 'jeu' AND recu > now() - (${jours}::int * interval '1 day') AND recu >= ${DEPUIS}::timestamptz GROUP BY 1 ORDER BY 2 DESC`,
 		sql`SELECT coalesce(pays, 'inconnu') AS nom, count(*)::int AS n FROM evenements WHERE type = 'visite' AND page = 'jeu' AND recu > now() - (${jours}::int * interval '1 day') AND recu >= ${DEPUIS}::timestamptz GROUP BY 1 ORDER BY 2 DESC LIMIT 6`,
-		sql`SELECT serie, count(*)::int AS n FROM evenements WHERE type = 'fin' AND du_jour AND mode = 'classique' AND rejouee IS NOT TRUE AND serie IS NOT NULL AND recu > now() - (${jours}::int * interval '1 day') AND recu >= ${DEPUIS}::timestamptz GROUP BY serie`,
+		sql`SELECT serie, count(*)::int AS n FROM evenements WHERE type = 'fin' AND du_jour AND rejouee IS NOT TRUE AND serie IS NOT NULL AND recu > now() - (${jours}::int * interval '1 day') AND recu >= ${DEPUIS}::timestamptz GROUP BY serie`,
 		sql`SELECT to_char(recu AT TIME ZONE 'Europe/Paris', 'YYYY-MM-DD') AS jour,
 			count(*) FILTER (WHERE type = 'visite' AND page = 'jeu')::int AS visites,
 			count(*) FILTER (WHERE type = 'debut')::int AS debuts,
@@ -62,7 +62,7 @@ export async function lireTableau(periode: number): Promise<Tableau | null> {
 		pays: pays as Tableau['pays'],
 		series: tranchesSeries(series as { serie: number; n: number }[]),
 		parJour: remplirJours(parJour as Tableau['parJour'], aujourdhui, nbJours),
-		parEtape: (parEtape as { numero: number }[]).map((e) => ({ ...(e as object), nom: colDuNumero(e.numero)?.nom ?? '?' })) as Tableau['parEtape']
+		parEtape: (parEtape as { numero: number }[]).map((e) => ({ ...(e as object), nom: colDuNumero(e.numero)?.nom ?? '?', niveau: colDuNumero(e.numero)?.difficulte ?? 0 })) as Tableau['parEtape']
 	};
 }
 
@@ -83,6 +83,6 @@ function apercu(periode: number): Tableau {
 		pays: [{ nom: 'FR', n: 1010 }, { nom: 'BE', n: 40 }, { nom: 'CH', n: 28 }, { nom: 'US', n: 12 }],
 		series: [{ nom: '0', n: 70 }, { nom: '1', n: 95 }, { nom: '2', n: 60 }, { nom: '3', n: 41 }, { nom: '4 à 6', n: 52 }, { nom: '7 et plus', n: 18 }],
 		parJour,
-		parEtape: [28, 27, 26, 25, 24].map((numero, i) => ({ numero, nom: colDuNumero(((numero - 1) % 5) + 1).nom, debuts: 40 - i * 5, fins: 31 - i * 4, trouves: 24 - i * 3, duree: 160 - i * 12, indices: 0.9 - i * 0.1 }))
+		parEtape: [28, 27, 26, 25, 24].map((numero, i) => ({ numero, nom: colDuNumero(((numero - 1) % 5) + 1).nom, niveau: (numero % 3) + 1, debuts: 40 - i * 5, fins: 31 - i * 4, trouves: 24 - i * 3, duree: 160 - i * 12, indices: 0.9 - i * 0.1 }))
 	};
 }

@@ -30,7 +30,7 @@ export type Tableau = {
 	pays: Barre[];
 	series: Barre[];
 	parJour: { jour: string; visites: number; debuts: number; fins: number }[];
-	parEtape: { numero: number; nom: string; debuts: number; fins: number; trouves: number; duree: number | null; indices: number | null }[];
+	parEtape: { numero: number; nom: string; niveau: number; debuts: number; fins: number; trouves: number; duree: number | null; indices: number | null }[];
 };
 
 /** Séries de victoires regroupées en tranches lisibles : 0 (série perdue), 1, 2, 3, 4 à 6, 7 et plus. */
