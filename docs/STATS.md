@@ -6,14 +6,16 @@ Les événements anonymes arrivent dans la table `evenements` de la base Neon (r
 |---|---|
 | `recu` | date et heure de réception |
 | `type` | `visite` (page ouverte), `debut` (1re action : essai, indice ou abandon ; pas de second `debut` quand on passe en gruppetto au milieu d'une partie classique, depuis le 27/11/2026), `fin`, `partage` |
-| `page`, `origine`, `appareil`, `pays` | visites seulement : page (`jeu`, `etapes`, `mentions`), site d'origine (nom de domaine, vide si accès direct), `mobile` ou `ordinateur`, pays (en-tête Vercel) |
+| `page`, `origine`, `appareil`, `pays` | visites seulement : page (`jeu`, `etapes`, `mentions`), origine (nom de domaine du site, ou `reddit` / `linkedin` pour les liens courts ci-dessous ; vide si accès direct), `mobile` ou `ordinateur`, pays (en-tête Vercel) |
 | `numero`, `du_jour` | l'étape, et si c'était l'étape du jour (calculé par le serveur) |
 | `mode` | `classique` ou `facile` (gruppetto) |
 | `trouve`, `essais` | résultat (`fin`, `partage`) |
 | `indices` | clés des indices pris : `difficulte`, `massif`, `sommet`, `depart` |
 | `duree_s` | du premier geste à la fin ; vide si la partie a repris après un rechargement |
-| `serie` | la série du joueur après cette étape (étape du jour en classique seulement) |
+| `serie` | la série du joueur après cette étape (étape du jour seulement, classique ou gruppetto depuis le 27/11/2026) |
 | `rejouee` | partie du jour rejouée (ne compte pas dans les stats du joueur) |
+
+**Liens courts** : `horscat.fr/reddit` et `horscat.fr/linkedin` redirigent vers le jeu (`/?o=reddit`), la page note la source dans `origine` (elle prime sur le site d'origine) puis efface `?o=` de l'adresse. Pas de cookie, rien de personnel : c'est le seul moyen de distinguer ces clics, les applications n'envoyant pas de site d'origine. Autres sources : compléter `SOURCES` dans `src/lib/site.ts` ; sans lien court, la visite reste « (direct) ».
 
 **Robots** : `POST /api/evenement` lit le navigateur (User-Agent) pour écarter les robots connus (aperçus de liens, captures, moteurs, scripts) et répond `x-stats: robot` sans rien enregistrer. Le navigateur n'est jamais stocké. Les visites de robots déjà en base ne se distinguent pas : repérer des visites groupées sur quelques secondes, sans partie commencée.
 
@@ -43,7 +45,7 @@ GROUP BY numero ORDER BY numero DESC;
 **Combien tiennent une série**
 ```sql
 SELECT serie, count(*) FROM evenements
-WHERE type = 'fin' AND du_jour AND mode = 'classique' AND NOT rejouee
+WHERE type = 'fin' AND du_jour AND NOT rejouee
   AND recu > now() - interval '7 days'
 GROUP BY serie ORDER BY serie;
 ```

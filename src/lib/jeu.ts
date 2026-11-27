@@ -115,6 +115,14 @@ export type Revelation = {
 	clinDoeil: string | null;
 };
 
+import { SOURCES } from '#lib/site.ts';
+
+/** Source d'un lien court : /reddit renvoie vers /?o=reddit. Seules les sources connues passent, le reste est ignoré. */
+export function sourceDuLien(recherche: string): string | undefined {
+	const o = new URLSearchParams(recherche).get('o') ?? '';
+	return (SOURCES as readonly string[]).includes(o) ? o : undefined;
+}
+
 // --- Persistance locale (stats, partie en cours) ---------------------------------
 export type Bonus = { cle: string; libelle: string; valeur: string; cout: number };
 export type Partie = { numero: number; mode: Mode; essais: IndiceClient[]; bonus: Bonus[]; revelation: Revelation | null };

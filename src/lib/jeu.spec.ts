@@ -9,6 +9,7 @@ import {
 	statsApresPartie,
 	statsVides,
 	suggestions,
+	sourceDuLien,
 	suiteDuClassique,
 	textePartage,
 	type Bonus,
@@ -156,5 +157,16 @@ describe('passage en gruppetto', () => {
 		expect(suiteDuClassique('facile', classique(0, 0, false))).toBe(false);
 		expect(suiteDuClassique('facile', classique(3, 0, true))).toBe(false);
 		expect(suiteDuClassique('classique', classique(1, 0, false))).toBe(false);
+	});
+});
+
+describe('liens courts', () => {
+	it('garde une source connue, ignore le reste', () => {
+		expect(sourceDuLien('?o=reddit')).toBe('reddit');
+		expect(sourceDuLien('?o=linkedin&x=1')).toBe('linkedin');
+		expect(sourceDuLien('?o=facebook')).toBeUndefined();
+		expect(sourceDuLien('?o=')).toBeUndefined();
+		expect(sourceDuLien('')).toBeUndefined();
+		expect(sourceDuLien('?o=Reddit')).toBeUndefined(); // casse exacte : le lien court est en minuscules
 	});
 });

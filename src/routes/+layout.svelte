@@ -1,21 +1,33 @@
 <script lang="ts">
 	import '../app.css';
 	import { page } from '$app/state';
-	import { envoyerEvenement } from '#lib/jeu.ts';
+	import { goto } from '$app/navigation';
+	import { envoyerEvenement, sourceDuLien } from '#lib/jeu.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
 	const PAGES: Record<string, string> = { '/': 'jeu', '/archives/[numero]': 'jeu', '/archives': 'etapes', '/mentions-legales': 'mentions' };
 	let premiere = true;
+	let derniere = ''; // dernière visite envoyée : effacer ?o= de l'adresse relance l'effet, sans nouvelle page
 
 	// Visite anonyme (lib/server/stats.ts) : page, appareil et site d'origine ; ni identifiant, ni cookie.
 	$effect(() => {
 		const nom = PAGES[page.route.id ?? ''];
 		if (!nom) return;
 		const numero = Number(page.params.numero) || undefined;
+		if (derniere === `${nom}:${numero}`) return;
+		derniere = `${nom}:${numero}`;
 		// document.referrer ne décrit que l'arrivée sur le site : pas les pages visitées ensuite
-		const origine = premiere && document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : undefined;
+		const referent = premiere && document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : undefined;
+		// lien court (horscat.fr/reddit) : la source prime sur le référent, puis on la retire de l'adresse affichée
+		const source = premiere ? sourceDuLien(location.search) : undefined;
+		if (source) {
+			const u = new URL(location.href);
+			u.searchParams.delete('o');
+			goto(u.pathname + u.search + u.hash, { state: page.state, shallow: true, replace: true });
+		}
+		const origine = source ?? referent;
 		premiere = false;
 		envoyerEvenement({
 			type: 'visite',
