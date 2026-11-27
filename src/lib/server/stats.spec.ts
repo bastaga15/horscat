@@ -16,6 +16,11 @@ describe('statistiques anonymes', () => {
 		expect(lireEvenement(null, 6)).toBeNull();
 	});
 
+	it('garde le partage tel que le bouton « Partager mon score » l’envoie', () => {
+		const partage = { type: 'partage', numero: 6, mode: 'classique', trouve: false, essais: 0 };
+		expect(lireEvenement(partage, 6)).toMatchObject({ ...partage, du_jour: true, indices: null, duree_s: null });
+	});
+
 	it('borne les nombres aberrants au lieu de les croire', () => {
 		const e = lireEvenement({ ...fin, essais: 99, serie: -1, duree_s: 1e9 }, 6)!;
 		expect([e.essais, e.serie, e.duree_s]).toEqual([null, null, 86_400]);
