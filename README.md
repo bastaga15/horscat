@@ -10,12 +10,6 @@
 
 The game and its texts are in French. This README is in English; the working notes in the repository (`docs/*.md`, `CLAUDE.md`) are written in French.
 
-## What is interesting here
-
-- **The answer never reaches the client.** The full list of passes and their profiles stays in `src/lib/server/`. The browser only receives today's profile relative to the foot of the climb (no coordinates, no absolute altitude). Guesses are checked by `POST /api/essai`, and the reveal is returned only when the pass is found, on the last try, or on give-up.
-- **The data is built from open data by a Python pipeline**, not typed in: Wikipedia lists, BRouter routing, then IGN altimetry, with outlier correction and a cross-check against Wikipedia (see below).
-- **A frozen calendar.** `data/calendrier.json` assigns a pass to each day. Past days never move, so adding or re-ranking passes cannot change an answer that was already played. Upcoming days are scheduled by weekday difficulty, easier early in the week and harder on weekends.
-- **Tested and accessible.** Unit tests with Vitest on the client and server logic, pytest on the pipeline. The search field is an ARIA combobox (listbox, `aria-activedescendant`, keyboard navigation).
 
 ## Getting started
 
