@@ -21,7 +21,7 @@ Les événements anonymes arrivent dans la table `evenements` de la base Neon (r
 
 ## Le tableau de bord
 
-`/stats` sur le site (ex. https://horscat.vercel.app/stats) : entonnoir visites, parties, victoires, partages ; durée médiane ; indices ; origines ; appareils et pays ; séries ; jour par jour ; étape par étape. Période au choix (24 h, 7 jours, 30 jours, tout).
+`/stats` sur le site (`/stats`) : entonnoir visites, parties, victoires, partages ; durée médiane ; indices ; origines ; appareils et pays ; séries ; jour par jour ; étape par étape. Période au choix (24 h, 7 jours, 30 jours, tout).
 
 Pour l'activer en ligne : Vercel, projet horscat, Settings, Environment Variables, ajouter `STATS_MOT_DE_PASSE` (un mot de passe long, pour Production), puis redéployer. Le navigateur demande un identifiant (n'importe lequel) et ce mot de passe. Sans la variable, la page répond 404.
 
